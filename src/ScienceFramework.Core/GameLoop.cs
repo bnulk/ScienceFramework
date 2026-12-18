@@ -1,4 +1,6 @@
-﻿namespace ScienceFramework.Core
+﻿using System;
+
+namespace ScienceFramework.Core
 {
     /// <summary>
     /// 主循环实现：采样时钟、计算帧间隔、执行更新与绘制，直到收到退出请求。
@@ -21,10 +23,19 @@
         /// <summary>单帧最多执行的固定步长更新次数。</summary>
         private const int MaxUpdatesPerFrame = 8;
 
+        /// <summary>
+        /// 帧率平滑的时间常数（秒）。数值越大，显示的帧率越稳但反应越慢。
+        /// 0.5 秒意味着大约半秒内跟随一次明显变化。
+        /// </summary>
+        private const double FpsSmoothingTimeConstantSeconds = 0.5;
+
         private readonly ScienceApplication application;
         private readonly IApplicationHost host;
         private readonly IFrameClock clock;
         private readonly AppConfig config;
+
+        private double smoothedFramesPerSecond;
+        private bool hasFramesPerSecondSample;
 
         /// <summary>
         /// 创建主循环。
@@ -39,6 +50,8 @@
             this.host = host;
             this.clock = clock;
             this.config = config;
+            this.smoothedFramesPerSecond = 0.0;
+            this.hasFramesPerSecondSample = false;
         }
 
         /// <summary>
@@ -48,7 +61,7 @@
         {
             double previousSeconds = this.clock.ElapsedSeconds;
             double accumulatorSeconds = 0.0;
-            int frameIndex = 0;
+            long frameIndex = 0;
 
             while (true)
             {
@@ -84,16 +97,21 @@
                     deltaSeconds = MaxFrameDeltaSeconds;
                 }
 
+                this.UpdateFramesPerSecond(deltaSeconds);
+
                 if (this.config.UseFixedTimestep)
                 {
-                    accumulatorSeconds = this.StepFixed(accumulatorSeconds, deltaSeconds);
+                    accumulatorSeconds = this.StepFixed(accumulatorSeconds, deltaSeconds, nowSeconds, frameIndex);
                 }
                 else
                 {
-                    this.application.Tick(deltaSeconds);
+                    FrameTime updateTime = new FrameTime(deltaSeconds, nowSeconds, frameIndex, this.smoothedFramesPerSecond);
+                    this.application.Tick(updateTime);
                 }
 
-                this.application.Render();
+                // 绘制始终使用真实帧间隔，即使更新使用的是固定步长。
+                FrameTime renderTime = new FrameTime(deltaSeconds, nowSeconds, frameIndex, this.smoothedFramesPerSecond);
+                this.application.Render(renderTime);
                 this.host.Present();
 
                 frameIndex = frameIndex + 1;
@@ -105,8 +123,10 @@
         /// </summary>
         /// <param name="accumulatorSeconds">进入本帧时尚未结算的时间（秒）。</param>
         /// <param name="deltaSeconds">本帧真实耗时（秒），已钳制。</param>
+        /// <param name="nowSeconds">本帧的累计时间（秒），同一帧内的多次更新共享该值。</param>
+        /// <param name="frameIndex">当前帧序号。</param>
         /// <returns>结算后剩余的时间（秒）。</returns>
-        private double StepFixed(double accumulatorSeconds, double deltaSeconds)
+        private double StepFixed(double accumulatorSeconds, double deltaSeconds, double nowSeconds, long frameIndex)
         {
             double stepSeconds = this.config.FixedTimestepSeconds;
             double remainingSeconds = accumulatorSeconds + deltaSeconds;
@@ -114,7 +134,8 @@
 
             while (remainingSeconds >= stepSeconds && updateCount < MaxUpdatesPerFrame)
             {
-                this.application.Tick(stepSeconds);
+                FrameTime updateTime = new FrameTime(stepSeconds, nowSeconds, frameIndex, this.smoothedFramesPerSecond);
+                this.application.Tick(updateTime);
                 remainingSeconds = remainingSeconds - stepSeconds;
                 updateCount = updateCount + 1;
             }
@@ -127,6 +148,38 @@
             }
 
             return remainingSeconds;
+        }
+
+        /// <summary>
+        /// 更新平滑帧率。
+        /// <para>
+        /// 使用指数移动平均的连续形式：alpha = 1 - exp(-dt / tau)。
+        /// 相比固定 alpha 的写法，这种形式保证平滑程度与帧率无关：
+        /// 无论 30 帧还是 144 帧，同样的时间常数产生同样的响应速度。
+        /// </para>
+        /// </summary>
+        /// <param name="deltaSeconds">本帧真实耗时（秒）。</param>
+        private void UpdateFramesPerSecond(double deltaSeconds)
+        {
+            if (deltaSeconds <= 0.0)
+            {
+                // 时间为 0 时瞬时帧率无定义，保持上一次的平滑值。
+                return;
+            }
+
+            double instantFramesPerSecond = 1.0 / deltaSeconds;
+
+            if (this.hasFramesPerSecondSample == false)
+            {
+                // 第一帧没有历史可平滑，直接采用瞬时值，避免启动时长时间显示 0。
+                this.smoothedFramesPerSecond = instantFramesPerSecond;
+                this.hasFramesPerSecondSample = true;
+                return;
+            }
+
+            double alpha = 1.0 - Math.Exp(-deltaSeconds / FpsSmoothingTimeConstantSeconds);
+            this.smoothedFramesPerSecond =
+                this.smoothedFramesPerSecond + (instantFramesPerSecond - this.smoothedFramesPerSecond) * alpha;
         }
     }
 }

@@ -131,19 +131,21 @@ namespace ScienceFramework.Core
 
         /// <summary>
         /// 更新一帧逻辑。
+        /// <para>
+        /// 固定步长模式下，一帧内可能被调用多次，每次的 <see cref="FrameTime.DeltaSeconds"/>
+        /// 都等于 <see cref="AppConfig.FixedTimestepSeconds"/>；可变步长模式下每帧调用一次。
+        /// </para>
         /// </summary>
-        /// <param name="deltaSeconds">
-        /// 本帧的时间增量（秒）。固定步长模式下恒等于 <see cref="AppConfig.FixedTimestepSeconds"/>，
-        /// 且一帧内可能被调用多次；可变步长模式下为真实帧间隔，已被主循环钳制上限。
-        /// </param>
-        protected virtual void OnUpdate(double deltaSeconds)
+        /// <param name="time">本帧的时间信息。</param>
+        protected virtual void OnUpdate(FrameTime time)
         {
         }
 
         /// <summary>
         /// 绘制一帧画面。每帧在全部 <see cref="OnUpdate"/> 之后调用一次。
         /// </summary>
-        protected virtual void OnRender()
+        /// <param name="time">本帧的时间信息，其中 <see cref="FrameTime.DeltaSeconds"/> 始终是真实帧间隔。</param>
+        protected virtual void OnRender(FrameTime time)
         {
         }
 
@@ -168,18 +170,19 @@ namespace ScienceFramework.Core
         /// <summary>
         /// 驱动一次逻辑更新。由主循环调用，把受保护的钩子暴露给同程序集内的循环实现。
         /// </summary>
-        /// <param name="deltaSeconds">本帧的时间增量（秒）。</param>
-        internal void Tick(double deltaSeconds)
+        /// <param name="time">本帧的时间信息。</param>
+        internal void Tick(FrameTime time)
         {
-            this.OnUpdate(deltaSeconds);
+            this.OnUpdate(time);
         }
 
         /// <summary>
         /// 驱动一次绘制。由主循环调用。
         /// </summary>
-        internal void Render()
+        /// <param name="time">本帧的时间信息。</param>
+        internal void Render(FrameTime time)
         {
-            this.OnRender();
+            this.OnRender(time);
         }
     }
 }
