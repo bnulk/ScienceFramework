@@ -13,4 +13,7 @@
     <Project Path="src/ScienceFramework.Resource/ScienceFramework.Resource.csproj" />
     <Project Path="src/ScienceFramework.UI/ScienceFramework.UI.csproj" />
   </Folder>
+  <Folder Name="/解决方案项/">
+    <File Path="README.md" />
+  </Folder>
 </Solution>
