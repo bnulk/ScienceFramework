@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/ScienceFramework.Samples.HelloWorld/ScienceFramework.Samples.HelloWorld.csproj" />
+    <Project Path="samples/ScienceFramework.Samples.ScienceAtlas/ScienceFramework.Samples.ScienceAtlas.csproj" />
+    <Project Path="samples/ScienceFramework.Samples.SimpleCanvas/ScienceFramework.Samples.SimpleCanvas.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ScienceFramework.Core/ScienceFramework.Core.csproj" />
+    <Project Path="src/ScienceFramework.Data/ScienceFramework.Data.csproj" />
+    <Project Path="src/ScienceFramework.Graphics/ScienceFramework.Graphics.csproj" />
+    <Project Path="src/ScienceFramework.Input/ScienceFramework.Input.csproj" />
+    <Project Path="src/ScienceFramework.Platform.SDL/ScienceFramework.Platform.SDL.csproj" />
+    <Project Path="src/ScienceFramework.Resource/ScienceFramework.Resource.csproj" />
+    <Project Path="src/ScienceFramework.UI/ScienceFramework.UI.csproj" />
+  </Folder>
+</Solution>
