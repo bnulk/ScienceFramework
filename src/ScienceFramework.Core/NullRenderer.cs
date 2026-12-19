@@ -1,0 +1,55 @@
+﻿namespace ScienceFramework.Core
+{
+    /// <summary>
+    /// 不做任何实际绘制的渲染器，供无窗口宿主与测试使用。
+    /// <para>
+    /// 有了它，应用代码不必到处判断"有没有渲染器"：
+    /// 无窗口运行时调用 <see cref="Clear"/> 只会被静默忽略。
+    /// </para>
+    /// </summary>
+    public sealed class NullRenderer : IRenderer
+    {
+        /// <summary>帧缓冲宽度；无窗口时为 0。</summary>
+        public int PixelWidth
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        /// <summary>帧缓冲高度；无窗口时为 0。</summary>
+        public int PixelHeight
+        {
+            get
+            {
+                return 0;
+            }
+        }
+
+        /// <summary>空渲染器没有垂直同步，恒为 false。</summary>
+        public bool IsVSyncEnabled
+        {
+            get
+            {
+                return false;
+            }
+        }
+
+        /// <summary>空操作。</summary>
+        public void BeginFrame()
+        {
+        }
+
+        /// <summary>空操作。</summary>
+        /// <param name="color">被忽略的颜色。</param>
+        public void Clear(Color color)
+        {
+        }
+
+        /// <summary>空操作。</summary>
+        public void EndFrame()
+        {
+        }
+    }
+}

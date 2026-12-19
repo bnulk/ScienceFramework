@@ -22,6 +22,7 @@ namespace ScienceFramework.Platform.SDL
 
         private bool sdlInitialized;
         private SdlWindow? window;
+        private SdlRenderer? renderer;
         private string baseTitle;
         private double titleElapsedSeconds;
 
@@ -46,6 +47,24 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// 当前渲染器。初始化完成后可用；在此之前的访问会抛异常。
+        /// </summary>
+        /// <exception cref="InvalidOperationException">尚未初始化时抛出。</exception>
+        public IRenderer Renderer
+        {
+            get
+            {
+                SdlRenderer? current = this.renderer;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("渲染器只在 Initialize 之后可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
         /// 初始化 SDL 视频子系统并创建窗口。
         /// </summary>
         /// <param name="config">已校验的应用配置。</param>
@@ -64,9 +83,22 @@ namespace ScienceFramework.Platform.SDL
             try
             {
                 this.window = new SdlWindow(config);
+                this.renderer = new SdlRenderer(this.window, config.VSync);
             }
             catch (Exception)
             {
+                if (this.renderer != null)
+                {
+                    this.renderer.Dispose();
+                    this.renderer = null;
+                }
+
+                if (this.window != null)
+                {
+                    this.window.Dispose();
+                    this.window = null;
+                }
+
                 SDL3.SDL_Quit();
                 this.sdlInitialized = false;
                 throw;
@@ -121,6 +153,11 @@ namespace ScienceFramework.Platform.SDL
                 return;
             }
 
+            if (this.renderer != null)
+            {
+                this.renderer.EndFrame();
+            }
+
             this.titleElapsedSeconds = this.titleElapsedSeconds + time.DeltaSeconds;
             if (this.titleElapsedSeconds < TitleRefreshIntervalSeconds)
             {
@@ -137,6 +174,12 @@ namespace ScienceFramework.Platform.SDL
         /// </summary>
         public void Shutdown()
         {
+            if (this.renderer != null)
+            {
+                this.renderer.Dispose();
+                this.renderer = null;
+            }
+
             if (this.window != null)
             {
                 this.window.Dispose();

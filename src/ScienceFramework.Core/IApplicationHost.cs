@@ -32,6 +32,12 @@
         bool IsExitRequested { get; }
 
         /// <summary>
+        /// 当前渲染器。宿主必须始终返回可用实例：无窗口宿主返回空渲染器，
+        /// 因此应用在 <see cref="ScienceApplication.OnRender"/> 中不需要判空。
+        /// </summary>
+        IRenderer Renderer { get; }
+
+        /// <summary>
         /// 呈现本帧画面。每帧在 <see cref="ScienceApplication.OnRender"/> 之后调用一次。
         /// </summary>
         /// <param name="time">本帧的时间信息，宿主可用它在标题栏显示帧率或做统计。</param>

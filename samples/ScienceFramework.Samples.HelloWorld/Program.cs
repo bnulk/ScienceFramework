@@ -102,6 +102,13 @@ namespace ScienceFramework.Samples.HelloWorld
                 Console.WriteLine("[OnLoad]      无窗口模式");
                 this.Logger.LogInformation("无窗口模式启动");
             }
+
+            Console.WriteLine(
+                "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
+                " 像素，垂直同步 " + this.Renderer.IsVSyncEnabled.ToString());
+            this.Logger.LogInformation(
+                "渲染器：{Width}x{Height} 像素，垂直同步 {VSync}",
+                this.Renderer.PixelWidth, this.Renderer.PixelHeight, this.Renderer.IsVSyncEnabled);
         }
 
         /// <summary>更新阶段。</summary>
@@ -116,6 +123,15 @@ namespace ScienceFramework.Samples.HelloWorld
         protected override void OnRender(FrameTime time)
         {
             this.renderCount = this.renderCount + 1;
+
+            this.Renderer.BeginFrame();
+
+            // 背景色随时间缓慢脉动：肉眼可见的"渲染管线确实在跑"的证据。
+            double pulse = (Math.Sin(time.TotalSeconds * 2.0) + 1.0) * 0.5;
+            byte red = (byte)(20.0 + pulse * 40.0);
+            byte green = (byte)(30.0 + pulse * 30.0);
+            byte blue = (byte)(80.0 + pulse * 80.0);
+            this.Renderer.Clear(new Color(red, green, blue, 255));
 
             if (this.renderCount % 60 == 0)
             {

@@ -16,6 +16,7 @@
     public sealed class HeadlessHost : IApplicationHost
     {
         private int framesPresented;
+        private readonly NullRenderer renderer = new NullRenderer();
         private bool initialized;
 
         /// <summary>已呈现的帧数，可用于验证主循环是否按预期推进。</summary>
@@ -55,6 +56,15 @@
             get
             {
                 return false;
+            }
+        }
+
+        /// <summary>空渲染器：所有绘制调用都会被静默忽略。</summary>
+        public IRenderer Renderer
+        {
+            get
+            {
+                return this.renderer;
             }
         }
 

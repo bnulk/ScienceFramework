@@ -258,6 +258,17 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// SDL 窗口句柄，仅供同程序集的渲染器使用。
+        /// </summary>
+        public SDL_Window* Handle
+        {
+            get
+            {
+                return this.handle;
+            }
+        }
+
+        /// <summary>
         /// 销毁窗口。重复调用安全。
         /// </summary>
         public void Dispose()

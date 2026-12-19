@@ -27,6 +27,7 @@ namespace ScienceFramework.Core
         private bool hasRun;
         private ILoggerFactory? loggerFactory;
         private ILogger? logger;
+        private IRenderer? renderer;
 
         /// <summary>
         /// 创建应用实例，同时创建默认配置对象。
@@ -63,6 +64,28 @@ namespace ScienceFramework.Core
                 if (current == null)
                 {
                     throw new InvalidOperationException("日志器只在 Run 执行期间可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
+        /// 本帧使用的渲染器。仅在 <see cref="Run"/> 执行期间可用。
+        /// <para>
+        /// 无窗口宿主提供的是空渲染器：调用不会报错也不会绘制，
+        /// 因此应用代码不需要判断“当前有没有窗口”。
+        /// </para>
+        /// </summary>
+        /// <exception cref="InvalidOperationException">在 Run 之外访问时抛出。</exception>
+        protected IRenderer Renderer
+        {
+            get
+            {
+                IRenderer? current = this.renderer;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("渲染器只在 Run 执行期间可用。");
                 }
 
                 return current;
@@ -123,6 +146,7 @@ namespace ScienceFramework.Core
                 this.config.Validate();
 
                 host.Initialize(this.config);
+                this.renderer = host.Renderer;
 
                 try
                 {
@@ -156,6 +180,7 @@ namespace ScienceFramework.Core
             }
             finally
             {
+                this.renderer = null;
                 this.loggerFactory.Dispose();
                 this.loggerFactory = null;
                 this.logger = null;
