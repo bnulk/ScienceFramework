@@ -191,6 +191,54 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// 切换裁剪矩形。切换前先提交当前批次，避免已攒的图元被新裁剪影响。
+        /// </summary>
+        /// <param name="rectangle">裁剪矩形（屏幕像素），null 表示取消裁剪。</param>
+        public void SetClipRectangle(RectF? rectangle)
+        {
+            if (this.disposed)
+            {
+                return;
+            }
+
+            this.Flush();
+
+            if (rectangle == null)
+            {
+                bool cleared = SDL3.SDL_SetRenderClipRect(this.handle, null);
+                if (cleared == false)
+                {
+                    throw new InvalidOperationException("清除裁剪失败：" + SDL3.SDL_GetError());
+                }
+
+                return;
+            }
+
+            RectF rect = rectangle.Value;
+            SDL_Rect clip = default(SDL_Rect);
+            clip.x = (int)MathF.Floor(rect.X);
+            clip.y = (int)MathF.Floor(rect.Y);
+            clip.w = (int)MathF.Ceiling(rect.Right) - clip.x;
+            clip.h = (int)MathF.Ceiling(rect.Bottom) - clip.y;
+
+            if (clip.w < 0)
+            {
+                clip.w = 0;
+            }
+
+            if (clip.h < 0)
+            {
+                clip.h = 0;
+            }
+
+            bool applied = SDL3.SDL_SetRenderClipRect(this.handle, &clip);
+            if (applied == false)
+            {
+                throw new InvalidOperationException("设置裁剪失败：" + SDL3.SDL_GetError());
+            }
+        }
+
+        /// <summary>
         /// 提交剩余图元并呈现到窗口。
         /// </summary>
         public void EndFrame()

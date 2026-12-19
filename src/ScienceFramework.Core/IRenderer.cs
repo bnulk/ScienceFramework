@@ -47,6 +47,16 @@ namespace ScienceFramework.Core
         void DrawTriangles(ReadOnlySpan<Vertex> vertices, ReadOnlySpan<int> indices);
 
         /// <summary>
+        /// 设置裁剪矩形（屏幕逻辑像素）；传 null 表示取消裁剪。
+        /// <para>
+        /// 裁剪属于渲染器的全局状态：实现应在切换裁剪前先提交已攒的图元，
+        /// 保证批次边界与绘制顺序一致。
+        /// </para>
+        /// </summary>
+        /// <param name="rectangle">裁剪矩形，或 null。</param>
+        void SetClipRectangle(RectF? rectangle);
+
+        /// <summary>
         /// 提交本帧，把结果显示到窗口。由宿主在帧末调用。
         /// </summary>
         void EndFrame();

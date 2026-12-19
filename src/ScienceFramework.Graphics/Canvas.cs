@@ -26,6 +26,10 @@ namespace ScienceFramework.Graphics
         private readonly List<int> indices;
         private readonly List<Vector2> transformedPoints;
 
+        /// <summary>圆角连接使用的固定段数。</summary>
+        private const int JoinSegments = 8;
+
+        private readonly Stack<RectF> clips;
         private int[] triangulationIndices;
 
         /// <summary>
@@ -46,6 +50,7 @@ namespace ScienceFramework.Graphics
             this.vertices = new List<Vertex>();
             this.indices = new List<int>();
             this.transformedPoints = new List<Vector2>();
+            this.clips = new Stack<RectF>();
             this.triangulationIndices = new int[48];
         }
 
@@ -74,6 +79,8 @@ namespace ScienceFramework.Graphics
         {
             this.transforms.Clear();
             this.transforms.Push(Matrix3x2.Identity);
+            this.clips.Clear();
+            this.renderer.SetClipRectangle(null);
         }
 
         /// <summary>
@@ -100,6 +107,45 @@ namespace ScienceFramework.Graphics
             }
 
             this.transforms.Pop();
+        }
+
+        /// <summary>
+        /// 压入裁剪矩形（屏幕逻辑像素）。与当前裁剪区域求交后生效，
+        /// 因此子区域的裁剪不会超出父区域。
+        /// </summary>
+        /// <param name="rectangle">新的裁剪矩形。</param>
+        public void PushClip(RectF rectangle)
+        {
+            RectF effective = rectangle;
+            if (this.clips.Count > 0)
+            {
+                effective = Intersect(this.clips.Peek(), rectangle);
+            }
+
+            this.clips.Push(effective);
+            this.renderer.SetClipRectangle(effective);
+        }
+
+        /// <summary>
+        /// 弹出最近压入的裁剪矩形。栈空表示回到无裁剪状态。
+        /// </summary>
+        /// <exception cref="InvalidOperationException">裁剪栈为空时抛出。</exception>
+        public void PopClip()
+        {
+            if (this.clips.Count == 0)
+            {
+                throw new InvalidOperationException("裁剪栈为空，不能继续弹出。");
+            }
+
+            this.clips.Pop();
+
+            if (this.clips.Count == 0)
+            {
+                this.renderer.SetClipRectangle(null);
+                return;
+            }
+
+            this.renderer.SetClipRectangle(this.clips.Peek());
         }
 
         /// <summary>
@@ -144,6 +190,12 @@ namespace ScienceFramework.Graphics
             this.AddThickSegment(Vector2.Transform(topRight, this.Transform), Vector2.Transform(bottomRight, this.Transform), thickness, color);
             this.AddThickSegment(Vector2.Transform(bottomRight, this.Transform), Vector2.Transform(bottomLeft, this.Transform), thickness, color);
             this.AddThickSegment(Vector2.Transform(bottomLeft, this.Transform), Vector2.Transform(topLeft, this.Transform), thickness, color);
+
+            float joinRadius = thickness * 0.5f;
+            this.AddRoundJoin(Vector2.Transform(topLeft, this.Transform), joinRadius, color);
+            this.AddRoundJoin(Vector2.Transform(topRight, this.Transform), joinRadius, color);
+            this.AddRoundJoin(Vector2.Transform(bottomRight, this.Transform), joinRadius, color);
+            this.AddRoundJoin(Vector2.Transform(bottomLeft, this.Transform), joinRadius, color);
 
             this.Submit();
         }
@@ -372,6 +424,77 @@ namespace ScienceFramework.Graphics
             {
                 this.AddThickSegment(points[points.Count - 1], points[0], thickness, color);
             }
+
+            float joinRadius = thickness * 0.5f;
+
+            if (closed)
+            {
+                for (int index = 0; index < points.Count; index++)
+                {
+                    this.AddRoundJoin(points[index], joinRadius, color);
+                }
+
+                return;
+            }
+
+            for (int index = 1; index < points.Count - 1; index++)
+            {
+                this.AddRoundJoin(points[index], joinRadius, color);
+            }
+        }
+
+        /// <summary>
+        /// 在折线拐角处追加一个圆形连接，避免粗线在拐角出现缺口。
+        /// </summary>
+        /// <param name="center">拐角位置（屏幕坐标）。</param>
+        /// <param name="radius">连接圆半径（通常为线宽的一半）。</param>
+        /// <param name="color">颜色。</param>
+        private void AddRoundJoin(Vector2 center, float radius, Color color)
+        {
+            if (radius <= 0.0f)
+            {
+                return;
+            }
+
+            int centerIndex = this.vertices.Count;
+            this.AddVertex(center, color);
+
+            for (int index = 0; index < JoinSegments; index++)
+            {
+                float angle = 2.0f * MathF.PI * index / JoinSegments;
+                Vector2 rim = new Vector2(
+                    center.X + MathF.Cos(angle) * radius,
+                    center.Y + MathF.Sin(angle) * radius);
+                this.AddVertex(rim, color);
+            }
+
+            for (int index = 0; index < JoinSegments; index++)
+            {
+                this.indices.Add(centerIndex);
+                this.indices.Add(centerIndex + 1 + index);
+                this.indices.Add(centerIndex + 1 + (index + 1) % JoinSegments);
+            }
+        }
+
+        /// <summary>
+        /// 计算两个矩形的交集；无交集时返回宽高为 0 的空矩形。
+        /// </summary>
+        /// <param name="a">第一个矩形。</param>
+        /// <param name="b">第二个矩形。</param>
+        /// <returns>交集矩形。</returns>
+        private static RectF Intersect(RectF a, RectF b)
+        {
+            float x = MathF.Max(a.X, b.X);
+            float y = MathF.Max(a.Y, b.Y);
+            float right = MathF.Min(a.Right, b.Right);
+            float bottom = MathF.Min(a.Bottom, b.Bottom);
+
+            if (right <= x || bottom <= y)
+            {
+                return new RectF(x, y, 0.0f, 0.0f);
+            }
+
+            return new RectF(x, y, right - x, bottom - y);
         }
 
         /// <summary>

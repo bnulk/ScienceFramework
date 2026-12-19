@@ -57,6 +57,12 @@ namespace ScienceFramework.Core
         }
 
         /// <summary>空操作。</summary>
+        /// <param name="rectangle">被忽略的裁剪矩形。</param>
+        public void SetClipRectangle(RectF? rectangle)
+        {
+        }
+
+        /// <summary>空操作。</summary>
         public void EndFrame()
         {
         }
