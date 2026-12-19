@@ -2,9 +2,11 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Numerics;
 using Microsoft.Extensions.Logging;
 using ScienceFramework.Core;
 using ScienceFramework.Core.Logging;
+using ScienceFramework.Graphics;
 using ScienceFramework.Platform.SDL;
 
 namespace ScienceFramework.Samples.HelloWorld
@@ -23,6 +25,12 @@ namespace ScienceFramework.Samples.HelloWorld
         private readonly int frameLimit;
         private int updateCount;
         private int renderCount;
+
+        /// <summary>星形折线的顶点数（五角星：10 个顶点）。</summary>
+        private const int StarPointCount = 10;
+
+        private readonly Vector2[] starPoints = new Vector2[StarPointCount];
+        private Canvas? canvas;
         private IWindow? window;
 
         /// <summary>
@@ -103,6 +111,8 @@ namespace ScienceFramework.Samples.HelloWorld
                 this.Logger.LogInformation("无窗口模式启动");
             }
 
+            this.canvas = new Canvas(this.Renderer);
+
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
                 " 像素，垂直同步 " + this.Renderer.IsVSyncEnabled.ToString());
@@ -132,6 +142,36 @@ namespace ScienceFramework.Samples.HelloWorld
             byte green = (byte)(30.0 + pulse * 30.0);
             byte blue = (byte)(80.0 + pulse * 80.0);
             this.Renderer.Clear(new Color(red, green, blue, 255));
+            // 用 Canvas 画一组图形：填充圆、圆环与旋转的五角星。
+            Canvas? canvas = this.canvas;
+            if (canvas != null)
+            {
+                canvas.Reset();
+
+                float centerX = this.Renderer.PixelWidth * 0.5f;
+                float centerY = this.Renderer.PixelHeight * 0.5f;
+                Vector2 center = new Vector2(centerX, centerY);
+
+                canvas.FillCircle(center, 220.0f, new Color(40, 52, 96, 255));
+                canvas.DrawCircle(center, 220.0f, 3.0f, new Color(200, 210, 255, 255));
+
+                float rotation = (float)(time.TotalSeconds * 1.2);
+                for (int index = 0; index < StarPointCount; index++)
+                {
+                    float radius = 200.0f;
+                    if (index % 2 == 1)
+                    {
+                        radius = 80.0f;
+                    }
+
+                    float angle = rotation + index * (MathF.PI / 5.0f);
+                    this.starPoints[index] = new Vector2(
+                        centerX + MathF.Cos(angle) * radius,
+                        centerY + MathF.Sin(angle) * radius);
+                }
+
+                canvas.DrawPolyline(this.starPoints, 4.0f, new Color(245, 226, 130, 255), true);
+            }
 
             if (this.renderCount % 60 == 0)
             {

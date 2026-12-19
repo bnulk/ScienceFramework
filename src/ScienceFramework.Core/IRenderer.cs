@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+﻿using System;
 
 namespace ScienceFramework.Core
 {
@@ -34,6 +34,17 @@ namespace ScienceFramework.Core
         /// </summary>
         /// <param name="color">背景颜色。</param>
         void Clear(Color color);
+
+        /// <summary>
+        /// 提交一组三角形。
+        /// <para>
+        /// 顶点与索引都是瞬时数据：实现既可以立即绘制，也可以攒批后统一提交。
+        /// 上层不需要关心批次边界。
+        /// </para>
+        /// </summary>
+        /// <param name="vertices">顶点数据。</param>
+        /// <param name="indices">索引，每三个一组构成一个三角形。</param>
+        void DrawTriangles(ReadOnlySpan<Vertex> vertices, ReadOnlySpan<int> indices);
 
         /// <summary>
         /// 提交本帧，把结果显示到窗口。由宿主在帧末调用。

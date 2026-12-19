@@ -1,29 +1,36 @@
 ﻿using System;
+using System.Collections.Generic;
 using SDL;
 using ScienceFramework.Core;
 
 namespace ScienceFramework.Platform.SDL
 {
     /// <summary>
-    /// <see cref="IRenderer"/> 的 SDL 实现：包装 <c>SDL_Renderer</c>。
+    /// <see cref="IRenderer"/> 的 SDL 实现：把三角形攒批后统一提交。
     /// <para>
-    /// 本里程碑只承担"清屏 + 呈现"两件事；具体图元绘制由 M2 的 Canvas 建立在其上。
-    /// 垂直同步在创建时设置，并回读实际状态：某些驱动（例如 dummy）会拒绝开启，
-    /// 此时 <see cref="IsVSyncEnabled"/> 如实返回 false。
+    /// 批处理的目的不是"少写代码"，而是减少 draw call：一条曲线、一个多边形、
+    /// 一万个点，最终都变成若干次 <c>SDL_RenderGeometry</c> 调用。
+    /// </para>
+    /// <para>
+    /// 提交时机有两个：顶点数达到 <see cref="MaxVerticesPerBatch"/>，或本帧结束。
+    /// 纹理切换时的批次分隔在 M2 的纹理里程碑中加入。
     /// </para>
     /// </summary>
     internal sealed unsafe class SdlRenderer : IRenderer, IDisposable
     {
+        /// <summary>单批最多容纳的顶点数。超过后先提交当前批。</summary>
+        private const int MaxVerticesPerBatch = 8192;
+
         private readonly SdlWindow window;
+        private readonly List<Vertex> vertexBuffer;
+        private readonly List<int> indexBuffer;
 
-        /// <summary>SDL 渲染器句柄；释放后为 null。</summary>
         private SDL_Renderer* handle;
-
-        /// <summary>垂直同步是否真正生效。</summary>
+        private SDL_Vertex[] vertexScratch;
+        private int[] indexScratch;
         private bool vsyncEnabled;
-
-        /// <summary>是否已释放。</summary>
         private bool disposed;
+        private int flushCount;
 
         /// <summary>
         /// 在已创建的窗口上建立渲染器。
@@ -40,6 +47,10 @@ namespace ScienceFramework.Platform.SDL
             }
 
             this.window = window;
+            this.vertexBuffer = new List<Vertex>();
+            this.indexBuffer = new List<int>();
+            this.vertexScratch = new SDL_Vertex[256];
+            this.indexScratch = new int[256];
 
             // 传 null 表示让 SDL 自行选择当前平台最合适的渲染驱动。
             Utf8String noName = default(Utf8String);
@@ -61,6 +72,13 @@ namespace ScienceFramework.Platform.SDL
             int actual = 0;
             bool readOk = SDL3.SDL_GetRenderVSync(this.handle, &actual);
             this.vsyncEnabled = readOk && actual != 0;
+
+            // 顶点颜色带 alpha，必须开启混合才能看到半透明效果。
+            bool blendOk = SDL3.SDL_SetRenderDrawBlendMode(this.handle, SDL_BlendMode.SDL_BLENDMODE_BLEND);
+            if (blendOk == false)
+            {
+                throw new InvalidOperationException("设置混合模式失败：" + SDL3.SDL_GetError());
+            }
         }
 
         /// <summary>帧缓冲宽度（物理像素）。</summary>
@@ -90,16 +108,22 @@ namespace ScienceFramework.Platform.SDL
             }
         }
 
-        /// <summary>
-        /// 开始一帧。当前无批处理状态需要重置，保留该调用以保证上层代码在
-        /// 后续引入批处理时无需修改。
-        /// </summary>
+        /// <summary>已提交的绘制批次数，用于诊断与测试。</summary>
+        internal int FlushCount
+        {
+            get
+            {
+                return this.flushCount;
+            }
+        }
+
+        /// <summary>开始一帧。上一帧的批次已在 <see cref="EndFrame"/> 中清空。</summary>
         public void BeginFrame()
         {
         }
 
         /// <summary>
-        /// 设置清屏颜色并清空当前帧。
+        /// 设置清屏颜色并清空当前帧。若有未提交的图元，先提交以保证绘制顺序。
         /// </summary>
         /// <param name="color">背景颜色。</param>
         public void Clear(Color color)
@@ -108,6 +132,8 @@ namespace ScienceFramework.Platform.SDL
             {
                 return;
             }
+
+            this.Flush();
 
             bool colorOk = SDL3.SDL_SetRenderDrawColor(this.handle, color.R, color.G, color.B, color.A);
             if (colorOk == false)
@@ -123,7 +149,49 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
-        /// 提交本帧到窗口。
+        /// 把三角形追加到当前批次；超过上限时先提交。
+        /// </summary>
+        /// <param name="vertices">顶点数据。</param>
+        /// <param name="indices">索引数据。</param>
+        /// <exception cref="ArgumentOutOfRangeException">索引超出顶点范围时抛出。</exception>
+        public void DrawTriangles(ReadOnlySpan<Vertex> vertices, ReadOnlySpan<int> indices)
+        {
+            if (this.disposed)
+            {
+                return;
+            }
+
+            if (vertices.Length < 3 || indices.Length < 3)
+            {
+                return;
+            }
+
+            if (this.vertexBuffer.Count + vertices.Length > MaxVerticesPerBatch)
+            {
+                this.Flush();
+            }
+
+            int offset = this.vertexBuffer.Count;
+
+            for (int index = 0; index < vertices.Length; index++)
+            {
+                this.vertexBuffer.Add(vertices[index]);
+            }
+
+            for (int index = 0; index < indices.Length; index++)
+            {
+                int vertexIndex = indices[index];
+                if (vertexIndex < 0 || vertexIndex >= vertices.Length)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(indices), vertexIndex, "索引超出顶点范围。");
+                }
+
+                this.indexBuffer.Add(offset + vertexIndex);
+            }
+        }
+
+        /// <summary>
+        /// 提交剩余图元并呈现到窗口。
         /// </summary>
         public void EndFrame()
         {
@@ -131,6 +199,8 @@ namespace ScienceFramework.Platform.SDL
             {
                 return;
             }
+
+            this.Flush();
 
             bool presentOk = SDL3.SDL_RenderPresent(this.handle);
             if (presentOk == false)
@@ -140,7 +210,87 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
-        /// 销毁渲染器。重复调用安全。
+        /// 提交当前批次。没有待提交数据时什么也不做。
+        /// </summary>
+        private void Flush()
+        {
+            int vertexCount = this.vertexBuffer.Count;
+            if (vertexCount == 0)
+            {
+                return;
+            }
+
+            int indexCount = this.indexBuffer.Count;
+            this.EnsureScratchCapacity(vertexCount, indexCount);
+
+            for (int index = 0; index < vertexCount; index++)
+            {
+                this.vertexScratch[index] = ToSdlVertex(this.vertexBuffer[index]);
+            }
+
+            for (int index = 0; index < indexCount; index++)
+            {
+                this.indexScratch[index] = this.indexBuffer[index];
+            }
+
+            fixed (SDL_Vertex* vertices = this.vertexScratch)
+            {
+                fixed (int* indices = this.indexScratch)
+                {
+                    // 本里程碑还没有纹理，纹理参数传 null。
+                    SDL_Texture* noTexture = null;
+                    bool ok = SDL3.SDL_RenderGeometry(this.handle, noTexture, vertices, vertexCount, indices, indexCount);
+                    if (ok == false)
+                    {
+                        throw new InvalidOperationException("提交几何图元失败：" + SDL3.SDL_GetError());
+                    }
+                }
+            }
+
+            this.vertexBuffer.Clear();
+            this.indexBuffer.Clear();
+            this.flushCount = this.flushCount + 1;
+        }
+
+        /// <summary>
+        /// 确保转换缓冲区足够大。
+        /// </summary>
+        /// <param name="vertexCount">所需顶点数。</param>
+        /// <param name="indexCount">所需索引数。</param>
+        private void EnsureScratchCapacity(int vertexCount, int indexCount)
+        {
+            if (this.vertexScratch.Length < vertexCount)
+            {
+                this.vertexScratch = new SDL_Vertex[vertexCount];
+            }
+
+            if (this.indexScratch.Length < indexCount)
+            {
+                this.indexScratch = new int[indexCount];
+            }
+        }
+
+        /// <summary>
+        /// 把框架顶点转换为 SDL 顶点（颜色从 0..255 转为 0..1）。
+        /// </summary>
+        /// <param name="vertex">框架顶点。</param>
+        /// <returns>SDL 顶点。</returns>
+        private static SDL_Vertex ToSdlVertex(Vertex vertex)
+        {
+            SDL_Vertex result = default(SDL_Vertex);
+            result.position.x = vertex.Position.X;
+            result.position.y = vertex.Position.Y;
+            result.color.r = vertex.Color.R / 255.0f;
+            result.color.g = vertex.Color.G / 255.0f;
+            result.color.b = vertex.Color.B / 255.0f;
+            result.color.a = vertex.Color.A / 255.0f;
+            result.tex_coord.x = vertex.TextureCoordinate.X;
+            result.tex_coord.y = vertex.TextureCoordinate.Y;
+            return result;
+        }
+
+        /// <summary>
+        /// 丢弃未提交的图元并销毁渲染器。重复调用安全。
         /// </summary>
         public void Dispose()
         {
@@ -150,6 +300,8 @@ namespace ScienceFramework.Platform.SDL
             }
 
             this.disposed = true;
+            this.vertexBuffer.Clear();
+            this.indexBuffer.Clear();
 
             if (this.handle != null)
             {

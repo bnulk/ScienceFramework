@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ScienceFramework.Core\ScienceFramework.Core.csproj" />
+  </ItemGroup>
+
 </Project>

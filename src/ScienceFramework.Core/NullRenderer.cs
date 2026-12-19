@@ -1,4 +1,6 @@
-﻿namespace ScienceFramework.Core
+﻿using System;
+
+namespace ScienceFramework.Core
 {
     /// <summary>
     /// 不做任何实际绘制的渲染器，供无窗口宿主与测试使用。
@@ -44,6 +46,13 @@
         /// <summary>空操作。</summary>
         /// <param name="color">被忽略的颜色。</param>
         public void Clear(Color color)
+        {
+        }
+
+        /// <summary>空操作。</summary>
+        /// <param name="vertices">被忽略的顶点。</param>
+        /// <param name="indices">被忽略的索引。</param>
+        public void DrawTriangles(ReadOnlySpan<Vertex> vertices, ReadOnlySpan<int> indices)
         {
         }
 
