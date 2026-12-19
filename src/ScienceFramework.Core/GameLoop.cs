@@ -112,7 +112,7 @@ namespace ScienceFramework.Core
                 // 绘制始终使用真实帧间隔，即使更新使用的是固定步长。
                 FrameTime renderTime = new FrameTime(deltaSeconds, nowSeconds, frameIndex, this.smoothedFramesPerSecond);
                 this.application.Render(renderTime);
-                this.host.Present();
+                this.host.Present(renderTime);
 
                 frameIndex = frameIndex + 1;
             }

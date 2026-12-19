@@ -4,12 +4,17 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="ppy.SDL3-CS" Version="2026.1217.0" />
     <PackageReference Include="ppy.SDL3_image-CS" Version="2026.1217.0" />
     <PackageReference Include="ppy.SDL3_ttf-CS" Version="2026.1217.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScienceFramework.Core\ScienceFramework.Core.csproj" />
   </ItemGroup>
 
 </Project>

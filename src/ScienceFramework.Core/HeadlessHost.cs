@@ -58,8 +58,9 @@
             }
         }
 
-        /// <summary>累计已呈现帧数。</summary>
-        public void Present()
+        /// <summary>累计已呈现帧数。无窗口，帧时间被忽略。</summary>
+        /// <param name="time">本帧的时间信息。</param>
+        public void Present(FrameTime time)
         {
             this.framesPresented = this.framesPresented + 1;
         }

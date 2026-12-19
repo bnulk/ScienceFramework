@@ -1,23 +1,43 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using Microsoft.Extensions.Logging;
 using ScienceFramework.Core;
+using ScienceFramework.Core.Logging;
+using ScienceFramework.Platform.SDL;
 
 namespace ScienceFramework.Samples.HelloWorld
 {
     /// <summary>
-    /// 演示 <see cref="ScienceApplication"/> 生命周期的最小应用：只打印各阶段，不做实际工作。
+    /// 演示 <see cref="ScienceApplication"/> 生命周期的示例。
     /// <para>
-    /// 子类只覆盖关心的阶段即可运行——这是本示例要验证的核心结论。
+    /// 默认打开真实窗口（SDL 宿主），可用 --headless 切换到无窗口宿主，
+    /// 用 --frames N 限制帧数以便自动化运行。
     /// </para>
     /// </summary>
     internal sealed class HelloWorldApplication : ScienceApplication
     {
         private readonly Stopwatch elapsed = new Stopwatch();
+        private readonly SdlHost? platformHost;
+        private readonly int frameLimit;
         private int updateCount;
         private int renderCount;
+        private IWindow? window;
 
         /// <summary>
-        /// 填写配置。这里把帧数限制为 120：当前没有窗口，必须有终止条件。
+        /// 创建示例应用。
+        /// </summary>
+        /// <param name="platformHost">窗口宿主；无窗口模式下为 null。</param>
+        /// <param name="frameLimit">帧数上限；0 表示直到用户关闭。</param>
+        public HelloWorldApplication(SdlHost? platformHost, int frameLimit)
+        {
+            this.platformHost = platformHost;
+            this.frameLimit = frameLimit;
+        }
+
+        /// <summary>
+        /// 填写配置并打印启动信息。
         /// </summary>
         /// <param name="config">待填写的配置对象。</param>
         protected override void OnConfigure(AppConfig config)
@@ -28,44 +48,81 @@ namespace ScienceFramework.Samples.HelloWorld
             config.Resizable = true;
             config.VSync = true;
             config.UseFixedTimestep = false;
-            config.MaxFrames = 120;
 
-            Console.WriteLine("=== ScienceFramework M1 · 生命周期示例（无窗口）===");
+            if (this.frameLimit > 0)
+            {
+                config.MaxFrames = this.frameLimit;
+            }
+
+            Console.WriteLine("=== ScienceFramework M1 · 生命周期示例 ===");
             Console.WriteLine(
-                "[OnConfigure] 尺寸=" + config.Width.ToString() + "x" + config.Height.ToString() +
+                "[OnConfigure] 尺寸=" + config.Width.ToString(CultureInfo.InvariantCulture) + "x" + config.Height.ToString(CultureInfo.InvariantCulture) +
                 "，可缩放=" + config.Resizable.ToString() +
                 "，垂直同步=" + config.VSync.ToString() +
                 "，固定步长=" + config.UseFixedTimestep.ToString() +
-                "，帧数上限=" + config.MaxFrames.ToString());
+                "，帧数上限=" + config.MaxFrames.ToString(CultureInfo.InvariantCulture));
         }
 
-        /// <summary>装载阶段：此时平台资源已就绪，真实应用会在这里加载数据与贴图。</summary>
+        /// <summary>
+        /// 日志配置：同时写控制台与程序目录下的 logs 文件夹。
+        /// </summary>
+        /// <returns>日志配置。</returns>
+        protected override LogOptions CreateLogOptions()
+        {
+            LogOptions options = new LogOptions();
+            options.MinimumLevel = LogLevel.Debug;
+            options.WriteToConsole = true;
+            options.LogDirectory = Path.Combine(AppContext.BaseDirectory, "logs");
+            options.FileNamePrefix = "helloworld";
+            return options;
+        }
+
+        /// <summary>装载阶段：此时平台资源已就绪。</summary>
         protected override void OnLoad()
         {
             this.elapsed.Start();
-            Console.WriteLine("[OnLoad]      应用已装载");
+
+            if (this.platformHost != null)
+            {
+                this.window = this.platformHost.Window;
+            }
+
+            if (this.window != null)
+            {
+                Console.WriteLine(
+                    "[OnLoad]      窗口已创建：" + this.window.Width.ToString(CultureInfo.InvariantCulture) + "x" + this.window.Height.ToString(CultureInfo.InvariantCulture) +
+                    " 逻辑像素，" + this.window.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.window.PixelHeight.ToString(CultureInfo.InvariantCulture) +
+                    " 物理像素，DPI 缩放 " + this.window.DpiScale.ToString("F2", CultureInfo.InvariantCulture));
+                this.Logger.LogInformation(
+                    "窗口已创建：{Width}x{Height}，物理 {PixelWidth}x{PixelHeight}，DPI {Scale}",
+                    this.window.Width, this.window.Height, this.window.PixelWidth, this.window.PixelHeight, this.window.DpiScale);
+            }
+            else
+            {
+                Console.WriteLine("[OnLoad]      无窗口模式");
+                this.Logger.LogInformation("无窗口模式启动");
+            }
         }
 
-        /// <summary>更新阶段：真实应用会在这里推进模拟、处理输入。</summary>
+        /// <summary>更新阶段。</summary>
         /// <param name="time">本帧的时间信息。</param>
         protected override void OnUpdate(FrameTime time)
         {
             this.updateCount = this.updateCount + 1;
         }
 
-        /// <summary>绘制阶段：真实应用会在这里提交绘制命令。</summary>
+        /// <summary>绘制阶段。当前没有渲染器，只打印进度。</summary>
         /// <param name="time">本帧的时间信息。</param>
         protected override void OnRender(FrameTime time)
         {
             this.renderCount = this.renderCount + 1;
 
-            // 每 30 帧打一行，避免刷屏，同时能看出循环确实在推进。
-            if (this.renderCount % 30 == 0)
+            if (this.renderCount % 60 == 0)
             {
                 Console.WriteLine(
-                    "[OnRender]    第 " + (time.FrameIndex + 1).ToString() + " 帧" +
-                    "，累计 " + time.TotalSeconds.ToString("F3") + " s" +
-                    "，FPS " + time.FramesPerSecond.ToString("F0"));
+                    "[OnRender]    第 " + this.renderCount.ToString(CultureInfo.InvariantCulture) + " 帧" +
+                    "，累计 " + time.TotalSeconds.ToString("F3", CultureInfo.InvariantCulture) + " s" +
+                    "，FPS " + time.FramesPerSecond.ToString("F0", CultureInfo.InvariantCulture));
             }
         }
 
@@ -74,27 +131,57 @@ namespace ScienceFramework.Samples.HelloWorld
         {
             this.elapsed.Stop();
             Console.WriteLine(
-                "[OnShutdown]  更新 " + this.updateCount.ToString() + " 次 / 绘制 " + this.renderCount.ToString() +
-                " 次 / 用时 " + this.elapsed.Elapsed.TotalMilliseconds.ToString("F3") + " ms");
-            Console.WriteLine("说明：无窗口宿主不限帧率，因此 FPS 数值会非常高，这是预期行为。");
+                "[OnShutdown]  更新 " + this.updateCount.ToString(CultureInfo.InvariantCulture) + " 次 / 绘制 " + this.renderCount.ToString(CultureInfo.InvariantCulture) +
+                " 次 / 用时 " + this.elapsed.Elapsed.TotalMilliseconds.ToString("F3", CultureInfo.InvariantCulture) + " ms");
+            this.Logger.LogInformation(
+                "结束：更新 {Updates} 次，绘制 {Renders} 次，用时 {ElapsedMs:F3} 毫秒",
+                this.updateCount, this.renderCount, this.elapsed.Elapsed.TotalMilliseconds);
         }
     }
 
     /// <summary>
-    /// 示例入口。显式 Main 是本仓库的硬性约定（禁止顶层语句，见 docs/CONVENTIONS.md）。
+    /// 示例入口。显式 Main 是本仓库的硬性约定（禁止顶层语句）。
     /// </summary>
     internal static class Program
     {
         /// <summary>
         /// 应用程序入口。
         /// </summary>
-        /// <param name="args">命令行参数，当前版本未使用。</param>
-        /// <returns>进程退出码，0 表示正常结束。</returns>
+        /// <param name="args">命令行参数：--headless 使用无窗口宿主，--frames N 限制帧数。</param>
+        /// <returns>进程退出码。</returns>
         private static int Main(string[] args)
         {
-            HelloWorldApplication application = new HelloWorldApplication();
-            HeadlessHost host = new HeadlessHost();
-            return application.Run(host);
+            bool headless = false;
+            int frameLimit = 0;
+
+            for (int index = 0; index < args.Length; index++)
+            {
+                if (string.Equals(args[index], "--headless", StringComparison.Ordinal))
+                {
+                    headless = true;
+                }
+                else if (string.Equals(args[index], "--frames", StringComparison.Ordinal) && index + 1 < args.Length)
+                {
+                    frameLimit = int.Parse(args[index + 1], CultureInfo.InvariantCulture);
+                    index = index + 1;
+                }
+            }
+
+            if (headless)
+            {
+                if (frameLimit <= 0)
+                {
+                    frameLimit = 120;
+                }
+
+                HelloWorldApplication headlessApplication = new HelloWorldApplication(null, frameLimit);
+                HeadlessHost headlessHost = new HeadlessHost();
+                return headlessApplication.Run(headlessHost);
+            }
+
+            SdlHost sdlHost = new SdlHost();
+            HelloWorldApplication windowApplication = new HelloWorldApplication(sdlHost, frameLimit);
+            return windowApplication.Run(sdlHost);
         }
     }
 }

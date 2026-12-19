@@ -34,7 +34,8 @@
         /// <summary>
         /// 呈现本帧画面。每帧在 <see cref="ScienceApplication.OnRender"/> 之后调用一次。
         /// </summary>
-        void Present();
+        /// <param name="time">本帧的时间信息，宿主可用它在标题栏显示帧率或做统计。</param>
+        void Present(FrameTime time);
 
         /// <summary>
         /// 释放平台资源。无论正常运行结束还是异常退出都会被调用一次。

@@ -1,4 +1,6 @@
 ﻿using System;
+using Microsoft.Extensions.Logging;
+using ScienceFramework.Core.Logging;
 
 namespace ScienceFramework.Core
 {
@@ -23,6 +25,8 @@ namespace ScienceFramework.Core
         private readonly AppConfig config;
         private bool exitRequested;
         private bool hasRun;
+        private ILoggerFactory? loggerFactory;
+        private ILogger? logger;
 
         /// <summary>
         /// 创建应用实例，同时创建默认配置对象。
@@ -42,6 +46,40 @@ namespace ScienceFramework.Core
             {
                 return this.config;
             }
+        }
+
+        /// <summary>
+        /// 运行期间可用的日志器，分类名取自应用类型的全名。
+        /// <para>
+        /// 只在 <see cref="Run"/> 执行期间可用；在此之前或之后访问会抛出异常。
+        /// </para>
+        /// </summary>
+        /// <exception cref="InvalidOperationException">在 Run 之外访问时抛出。</exception>
+        protected ILogger Logger
+        {
+            get
+            {
+                ILogger? current = this.logger;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("日志器只在 Run 执行期间可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
+        /// 创建日志配置。默认写控制台、级别 Information、不写文件。
+        /// <para>
+        /// 需要文件日志时覆盖此方法并给出目录；框架不硬编码任何路径，
+        /// 具体目录由应用按平台决定（桌面可为程序目录，移动端应为应用私有目录）。
+        /// </para>
+        /// </summary>
+        /// <returns>日志配置。</returns>
+        protected virtual LogOptions CreateLogOptions()
+        {
+            return new LogOptions();
         }
 
         /// <summary>
@@ -65,34 +103,63 @@ namespace ScienceFramework.Core
 
             this.hasRun = true;
 
-            // 先让应用填写配置，再统一校验：此时还没有分配任何平台资源，失败代价最小。
-            this.OnConfigure(this.config);
-            this.config.Validate();
+            // 日志先于一切初始化：配置阶段的失败也必须留下痕迹。
+            this.loggerFactory = AppLogging.CreateFactory(this.CreateLogOptions());
+            string? applicationTypeName = this.GetType().FullName;
+            string categoryName = "ScienceFramework";
+            if (applicationTypeName != null)
+            {
+                categoryName = applicationTypeName;
+            }
 
-            host.Initialize(this.config);
+            this.logger = this.loggerFactory.CreateLogger(categoryName);
 
             try
             {
-                this.OnLoad();
+                this.logger.LogInformation("应用启动：{ApplicationType}", this.GetType().FullName);
 
-                GameLoop loop = new GameLoop(this, host, this.CreateFrameClock(), this.config);
-                loop.Run();
-            }
-            finally
-            {
-                // 即使 OnLoad 或主循环抛出异常，也必须执行清理：
-                // 已分配的资源不释放，比吞掉异常更难排查。
+                // 先让应用填写配置，再统一校验：此时还没有分配任何平台资源，失败代价最小。
+                this.OnConfigure(this.config);
+                this.config.Validate();
+
+                host.Initialize(this.config);
+
                 try
                 {
-                    this.OnShutdown();
+                    this.OnLoad();
+
+                    GameLoop loop = new GameLoop(this, host, this.CreateFrameClock(), this.config);
+                    loop.Run();
                 }
                 finally
                 {
-                    host.Shutdown();
+                    // 即使 OnLoad 或主循环抛出异常，也必须执行清理：
+                    // 已分配的资源不释放，比吞掉异常更难排查。
+                    try
+                    {
+                        this.OnShutdown();
+                    }
+                    finally
+                    {
+                        host.Shutdown();
+                    }
                 }
-            }
 
-            return 0;
+                this.logger.LogInformation("应用正常结束。");
+                return 0;
+            }
+            catch (Exception exception)
+            {
+                // Critical 级别会在文件 sink 上立即刷新，因此崩溃信息不会因为进程退出而丢失。
+                this.logger.LogCritical(exception, "应用因未处理异常而终止。");
+                throw;
+            }
+            finally
+            {
+                this.loggerFactory.Dispose();
+                this.loggerFactory = null;
+                this.logger = null;
+            }
         }
 
         /// <summary>
