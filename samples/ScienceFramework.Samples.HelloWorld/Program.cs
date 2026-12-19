@@ -31,6 +31,7 @@ namespace ScienceFramework.Samples.HelloWorld
 
         private readonly Vector2[] starPoints = new Vector2[StarPointCount];
         private Canvas? canvas;
+        private Camera2D? camera;
         private IWindow? window;
 
         /// <summary>
@@ -113,6 +114,9 @@ namespace ScienceFramework.Samples.HelloWorld
 
             this.canvas = new Canvas(this.Renderer);
 
+            this.camera = new Camera2D();
+            this.camera.SetViewport(this.Renderer.PixelWidth, this.Renderer.PixelHeight);
+
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
                 " 像素，垂直同步 " + this.Renderer.IsVSyncEnabled.ToString());
@@ -147,6 +151,23 @@ namespace ScienceFramework.Samples.HelloWorld
             if (canvas != null)
             {
                 canvas.Reset();
+
+                // 世界坐标网格：由相机把 y 向上的世界映射到屏幕。
+                Camera2D? camera = this.camera;
+                if (camera != null)
+                {
+                    camera.Zoom = 0.8f + 0.5f * MathF.Sin((float)time.TotalSeconds * 0.5f);
+                    canvas.PushTransform(camera.GetTransform());
+
+                    for (int step = -5; step <= 5; step++)
+                    {
+                        float offset = step * 100.0f;
+                        canvas.DrawLine(new Vector2(offset, -500.0f), new Vector2(offset, 500.0f), 1.0f, new Color(90, 110, 160, 120));
+                        canvas.DrawLine(new Vector2(-500.0f, offset), new Vector2(500.0f, offset), 1.0f, new Color(90, 110, 160, 120));
+                    }
+
+                    canvas.PopTransform();
+                }
 
                 float centerX = this.Renderer.PixelWidth * 0.5f;
                 float centerY = this.Renderer.PixelHeight * 0.5f;
