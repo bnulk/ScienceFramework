@@ -239,6 +239,61 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// 把纹理绘制到目标矩形。绘制前先提交已攒的图元，避免批次跨越纹理状态。
+        /// </summary>
+        /// <param name="texture">纹理。</param>
+        /// <param name="destination">目标矩形（屏幕逻辑像素）。</param>
+        /// <param name="tint">染色；白色表示原样。</param>
+        /// <exception cref="ArgumentException">纹理不是 SDL 纹理时抛出。</exception>
+        public void DrawTexture(ITexture texture, RectF destination, Color tint)
+        {
+            if (this.disposed)
+            {
+                return;
+            }
+
+            SdlTexture? sdlTexture = texture as SdlTexture;
+            if (sdlTexture == null)
+            {
+                throw new ArgumentException("纹理不是 SDL 实现。", nameof(texture));
+            }
+
+            this.Flush();
+
+            SDL3.SDL_SetTextureColorMod(sdlTexture.Handle, tint.R, tint.G, tint.B);
+            SDL3.SDL_SetTextureAlphaMod(sdlTexture.Handle, tint.A);
+
+            SDL_FRect destinationRect = default(SDL_FRect);
+            destinationRect.x = destination.X;
+            destinationRect.y = destination.Y;
+            destinationRect.w = destination.Width;
+            destinationRect.h = destination.Height;
+
+            bool ok = SDL3.SDL_RenderTexture(this.handle, sdlTexture.Handle, null, &destinationRect);
+            if (ok == false)
+            {
+                throw new InvalidOperationException("绘制纹理失败：" + SDL3.SDL_GetError());
+            }
+        }
+
+        /// <summary>
+        /// 从像素表面创建纹理，供字体等模块使用。
+        /// </summary>
+        /// <param name="surface">SDL 表面。</param>
+        /// <returns>包装后的纹理。</returns>
+        /// <exception cref="InvalidOperationException">创建失败时抛出。</exception>
+        internal SdlTexture CreateTextureFromSurface(SDL_Surface* surface)
+        {
+            SDL_Texture* texture = SDL3.SDL_CreateTextureFromSurface(this.handle, surface);
+            if (texture == null)
+            {
+                throw new InvalidOperationException("创建纹理失败：" + SDL3.SDL_GetError());
+            }
+
+            return new SdlTexture(texture);
+        }
+
+        /// <summary>
         /// 提交剩余图元并呈现到窗口。
         /// </summary>
         public void EndFrame()

@@ -57,6 +57,14 @@ namespace ScienceFramework.Core
         void SetClipRectangle(RectF? rectangle);
 
         /// <summary>
+        /// 把纹理绘制到目标矩形。纹理由平台后端创建（文字、图片等）。
+        /// </summary>
+        /// <param name="texture">纹理句柄。</param>
+        /// <param name="destination">目标矩形（屏幕逻辑像素）。</param>
+        /// <param name="tint">染色；白色表示原样绘制。</param>
+        void DrawTexture(ITexture texture, RectF destination, Color tint);
+
+        /// <summary>
         /// 提交本帧，把结果显示到窗口。由宿主在帧末调用。
         /// </summary>
         void EndFrame();

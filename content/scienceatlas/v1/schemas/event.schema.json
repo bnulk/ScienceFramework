@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - events file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Entity" }
+    }
+  },
+  "$defs": {
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "time", "kind", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sf:event:[a-z0-9][a-z0-9-]{0,63}$" },
+        "title": { "$ref": "common.schema.json#/$defs/LocalizedText" },
+        "time": { "$ref": "common.schema.json#/$defs/TimeInterval" },
+        "kind": {
+          "enum": [
+            "birth",
+            "death",
+            "discovery",
+            "publication",
+            "appointment",
+            "award",
+            "institution-founding",
+            "correspondence",
+            "other"
+          ]
+        },
+        "people": { "$ref": "common.schema.json#/$defs/PersonRefList" },
+        "organisations": { "$ref": "common.schema.json#/$defs/OrgRefList" },
+        "place": {
+          "anyOf": [
+            { "type": "string", "pattern": "^sf:place:[a-z0-9][a-z0-9-]{0,63}$" },
+            { "type": "null" }
+          ]
+        },
+        "summary": { "$ref": "common.schema.json#/$defs/LocalizedText" },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+      }
+    }
+  }
+}

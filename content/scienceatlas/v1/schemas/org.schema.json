@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - organisations file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Entity" }
+    }
+  },
+  "$defs": {
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "names", "kind", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sf:org:[a-z0-9][a-z0-9-]{0,63}$" },
+        "names": { "$ref": "common.schema.json#/$defs/LocalizedText" },
+        "kind": { "enum": ["university", "institute", "academy", "society", "company", "other"] },
+        "founded": { "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }] },
+        "dissolved": { "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }] },
+        "places": { "$ref": "common.schema.json#/$defs/PlaceRefList" },
+        "parent": {
+          "anyOf": [
+            { "type": "string", "pattern": "^sf:org:[a-z0-9][a-z0-9-]{0,63}$" },
+            { "type": "null" }
+          ]
+        },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+      }
+    }
+  }
+}

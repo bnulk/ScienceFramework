@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - merged dataset file (optional convenience format)",
+  "description": "Validates a single file that embeds every entity list. Per-entity files remain the primary format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "scientists": {
+      "type": "array",
+      "items": { "$ref": "scientist.schema.json#/$defs/Entity" }
+    },
+    "organisations": {
+      "type": "array",
+      "items": { "$ref": "org.schema.json#/$defs/Entity" }
+    },
+    "places": {
+      "type": "array",
+      "items": { "$ref": "place.schema.json#/$defs/Entity" }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "event.schema.json#/$defs/Entity" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "relation.schema.json#/$defs/Entity" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "source.schema.json#/$defs/Entity" }
+    }
+  }
+}

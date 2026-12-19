@@ -9,6 +9,16 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+	<!-- References the platform project so that native SDL binaries land in bin/. -->
+	<ItemGroup>
+		<Content Include="..\..\content\fonts\**\*">
+			<Link>content\fonts\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+
+	
   <ItemGroup>
     <ProjectReference Include="..\..\src\ScienceFramework.Core\ScienceFramework.Core.csproj" />
     <ProjectReference Include="..\..\src\ScienceFramework.Data\ScienceFramework.Data.csproj" />

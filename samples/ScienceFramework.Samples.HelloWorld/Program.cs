@@ -32,6 +32,7 @@ namespace ScienceFramework.Samples.HelloWorld
         private readonly Vector2[] starPoints = new Vector2[StarPointCount];
         private Canvas? canvas;
         private Camera2D? camera;
+        private SdlFont? font;
         private IWindow? window;
 
         /// <summary>
@@ -117,6 +118,13 @@ namespace ScienceFramework.Samples.HelloWorld
             this.camera = new Camera2D();
             this.camera.SetViewport(this.Renderer.PixelWidth, this.Renderer.PixelHeight);
 
+            if (this.window != null)
+            {
+                //string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "NotoSansSC-Variable.ttf");
+                string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "chinese.ttf");
+                this.font = new SdlFont(this.Renderer, fontPath, 28.0f, this.window.DpiScale);
+            }
+
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
                 " 像素，垂直同步 " + this.Renderer.IsVSyncEnabled.ToString());
@@ -192,6 +200,11 @@ namespace ScienceFramework.Samples.HelloWorld
                 }
 
                 canvas.DrawPolyline(this.starPoints, 4.0f, new Color(245, 226, 130, 255), true);
+
+                if (this.font != null)
+                {
+                    canvas.DrawText("ScienceFramework 科学框架", new Vector2(40.0f, 40.0f), this.font, new Color(235, 240, 255, 255));
+                }
             }
 
             if (this.renderCount % 60 == 0)
@@ -207,6 +220,12 @@ namespace ScienceFramework.Samples.HelloWorld
         protected override void OnShutdown()
         {
             this.elapsed.Stop();
+
+            if (this.font != null)
+            {
+                this.font.Dispose();
+                this.font = null;
+            }
             Console.WriteLine(
                 "[OnShutdown]  更新 " + this.updateCount.ToString(CultureInfo.InvariantCulture) + " 次 / 绘制 " + this.renderCount.ToString(CultureInfo.InvariantCulture) +
                 " 次 / 用时 " + this.elapsed.Elapsed.TotalMilliseconds.ToString("F3", CultureInfo.InvariantCulture) + " ms");

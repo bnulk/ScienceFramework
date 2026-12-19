@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - places file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Entity" }
+    }
+  },
+  "$defs": {
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "names", "kind", "coordinates", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sf:place:[a-z0-9][a-z0-9-]{0,63}$" },
+        "names": { "$ref": "common.schema.json#/$defs/LocalizedText" },
+        "kind": { "enum": ["city", "region", "country", "site", "other"] },
+        "coordinates": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lat", "lon"],
+              "properties": {
+                "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+                "uncertaintyKm": { "type": "number", "minimum": 0 }
+              }
+            },
+            { "type": "null" }
+          ],
+          "description": "WGS84. null is allowed for places that cannot be located (e.g. lost settlements)."
+        },
+        "parent": {
+          "anyOf": [
+            { "type": "string", "pattern": "^sf:place:[a-z0-9][a-z0-9-]{0,63}$" },
+            { "type": "null" }
+          ]
+        },
+        "namingPeriod": {
+          "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }],
+          "description": "When the historical name in 'names' was in use. Place names change; honesty matters."
+        },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+      }
+    }
+  }
+}

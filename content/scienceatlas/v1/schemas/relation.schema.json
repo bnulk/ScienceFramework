@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - relations file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Entity" }
+    }
+  },
+  "$defs": {
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "kind", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sf:rel:[a-z0-9][a-z0-9-]{0,63}$" },
+        "from": { "$ref": "common.schema.json#/$defs/Id" },
+        "to": { "$ref": "common.schema.json#/$defs/Id" },
+        "kind": {
+          "enum": [
+            "supervised-by",
+            "collaborated-with",
+            "corresponded-with",
+            "influenced",
+            "adversarial",
+            "member-of",
+            "employed-by"
+          ],
+          "description": "Direction is from the actor to the target; see README for the reading of each kind."
+        },
+        "time": { "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }] },
+        "note": { "$ref": "common.schema.json#/$defs/LocalizedText" },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+      }
+    }
+  }
+}

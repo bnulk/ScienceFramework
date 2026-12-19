@@ -351,6 +351,33 @@ namespace ScienceFramework.Graphics
         }
 
         /// <summary>
+        /// 绘制一行文字。文字按逻辑像素排版，不随变换栈的缩放变化（v0.1 限制）。
+        /// </summary>
+        /// <param name="text">文本；空字符串直接返回。</param>
+        /// <param name="position">左上角位置（屏幕逻辑像素）。</param>
+        /// <param name="font">字体。</param>
+        /// <param name="color">颜色（对白色字形染色）。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="font"/> 为 null 时抛出。</exception>
+        public void DrawText(string text, Vector2 position, IFont font, Color color)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            if (font == null)
+            {
+                throw new ArgumentNullException(nameof(font));
+            }
+
+            ITexture texture = font.GetTexture(text);
+            float width = texture.PixelWidth / font.PixelScale;
+            float height = texture.PixelHeight / font.PixelScale;
+            Vector2 origin = Vector2.Transform(position, this.Transform);
+            this.renderer.DrawTexture(texture, new RectF(origin.X, origin.Y, width, height), color);
+        }
+
+        /// <summary>
         /// 追加一个顶点；位置已经是屏幕坐标。
         /// </summary>
         /// <param name="position">屏幕坐标。</param>

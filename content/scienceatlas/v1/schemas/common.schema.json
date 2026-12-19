@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Shared value types for the ScienceAtlas v1 data format. No data lives here.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^sf:(person|org|place|event|rel|source):[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Namespaced stable identifier. Never derived from array index or display name."
+    },
+    "LocalizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Date": {
+      "type": "string",
+      "pattern": "^-?[0-9]{3,4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+      "description": "ISO 8601 style date with optional truncated precision (yyyy, yyyy-MM, yyyy-MM-dd). Negative years are BCE."
+    },
+    "TimeInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "certainty"],
+      "properties": {
+        "start": { "$ref": "#/$defs/Date" },
+        "end": { "anyOf": [{ "$ref": "#/$defs/Date" }, { "type": "null" }] },
+        "certainty": {
+          "enum": ["exact", "circa", "year-only", "disputed"],
+          "description": "How confident the dating is. 'circa' is required for approximate dates instead of inventing precision."
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SourceRefList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Every historical claim must be traceable to at least one source.",
+      "items": { "type": "string", "pattern": "^sf:source:[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "OrgRefList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^sf:org:[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "PlaceRefList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^sf:place:[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "EventRefList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^sf:event:[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "PersonRefList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^sf:person:[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "FileEnvelope": {
+      "type": "object",
+      "required": ["schemaVersion", "items"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "items": { "type": "array" }
+      }
+    }
+  }
+}
