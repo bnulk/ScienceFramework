@@ -29,6 +29,7 @@ namespace ScienceFramework.UI
         private readonly Canvas canvas;
         private readonly RectF viewport;
         private readonly float dpiScale;
+        private UiTheme theme;
         private readonly Stack<ulong> idStack;
         private readonly Stack<float> zStack;
         private readonly Stack<RectF> clipStack;
@@ -56,6 +57,21 @@ namespace ScienceFramework.UI
         /// <exception cref="ArgumentNullException">任一依赖为 null 时抛出。</exception>
         /// <exception cref="ArgumentOutOfRangeException">视口或 DPI 非法时抛出。</exception>
         public UiContext(Canvas canvas, InputState input, Vector2 viewportSize, float dpiScale)
+            : this(canvas, input, viewportSize, dpiScale, UiTheme.Light)
+        {
+        }
+
+        /// <summary>
+        /// 创建 UI 上下文并指定初始主题。
+        /// </summary>
+        /// <param name="canvas">绘制画布。</param>
+        /// <param name="input">当前输入快照。</param>
+        /// <param name="viewportSize">UI 视口逻辑尺寸。</param>
+        /// <param name="dpiScale">DPI 缩放比例，必须大于 0。</param>
+        /// <param name="theme">初始主题。</param>
+        /// <exception cref="ArgumentNullException">任一依赖或主题为 null 时抛出。</exception>
+        /// <exception cref="ArgumentOutOfRangeException">视口或 DPI 非法时抛出。</exception>
+        public UiContext(Canvas canvas, InputState input, Vector2 viewportSize, float dpiScale, UiTheme theme)
         {
             if (canvas == null)
             {
@@ -77,10 +93,16 @@ namespace ScienceFramework.UI
                 throw new ArgumentOutOfRangeException(nameof(dpiScale), dpiScale, "DPI 缩放必须大于 0。");
             }
 
+            if (theme == null)
+            {
+                throw new ArgumentNullException(nameof(theme));
+            }
+
             this.canvas = canvas;
             this.input = input;
             this.viewport = new RectF(0.0f, 0.0f, viewportSize.X, viewportSize.Y);
             this.dpiScale = dpiScale;
+            this.theme = theme;
             this.idStack = new Stack<ulong>();
             this.zStack = new Stack<float>();
             this.clipStack = new Stack<RectF>();
@@ -106,6 +128,26 @@ namespace ScienceFramework.UI
             get
             {
                 return this.dpiScale;
+            }
+        }
+
+        /// <summary>当前 UI 主题。可在帧间切换以支持深色/浅色。</summary>
+        /// <exception cref="ArgumentNullException">赋值为 null 时抛出。</exception>
+        public UiTheme Theme
+        {
+            get
+            {
+                return this.theme;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(this.Theme));
+                }
+
+                this.theme = value;
             }
         }
 
