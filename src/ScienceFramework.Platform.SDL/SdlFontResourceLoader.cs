@@ -4,6 +4,7 @@ using ScienceFramework.Resource;
 
 namespace ScienceFramework.Platform.SDL
 {
+
     /// <summary>
     /// 把 <see cref="SdlFont"/> 接入 <see cref="ResourceManager"/> 的字体加载器。
     /// </summary>
