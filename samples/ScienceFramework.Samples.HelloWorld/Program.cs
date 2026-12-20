@@ -8,6 +8,8 @@ using ScienceFramework.Core;
 using ScienceFramework.Core.Logging;
 using ScienceFramework.Core.Events;
 using ScienceFramework.Graphics;
+using ScienceFramework.Input;
+using ScienceFramework.Input.Events;
 using ScienceFramework.Platform.SDL;
 
 namespace ScienceFramework.Samples.HelloWorld
@@ -36,6 +38,8 @@ namespace ScienceFramework.Samples.HelloWorld
         private SdlFont? font;
         private IDisposable? keySubscription;
         private IDisposable? textSubscription;
+        private ActionMap? actionMap;
+        private IDisposable? actionSubscription;
         private IWindow? window;
 
         /// <summary>
@@ -119,7 +123,17 @@ namespace ScienceFramework.Samples.HelloWorld
             this.canvas = new Canvas(this.Renderer);
 
             this.camera = new Camera2D();
-            this.camera.SetViewport(this.Renderer.PixelWidth, this.Renderer.PixelHeight);
+            float viewportWidth = this.Renderer.PixelWidth;
+            float viewportHeight = this.Renderer.PixelHeight;
+            if (viewportWidth <= 0.0f || viewportHeight <= 0.0f)
+            {
+                // 无窗口宿主没有真实帧缓冲，用配置尺寸保持相机状态有效；
+                // 此时不会产生可视输出，但生命周期仍可完整运行。
+                viewportWidth = this.Config.Width;
+                viewportHeight = this.Config.Height;
+            }
+
+            this.camera.SetViewport(viewportWidth, viewportHeight);
 
             if (this.window != null)
             {
@@ -129,6 +143,13 @@ namespace ScienceFramework.Samples.HelloWorld
 
             this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
             this.textSubscription = this.EventBus.Subscribe<TextInputEvent>(this.OnTextInput);
+
+            // 动作映射：键位与行为解耦（滚轮上下、Home 复位）。
+            this.actionMap = new ActionMap(this.EventBus);
+            this.actionMap.Bind("ZoomIn", InputBinding.CreateWheel(true));
+            this.actionMap.Bind("ZoomOut", InputBinding.CreateWheel(false));
+            this.actionMap.Bind("ResetView", InputBinding.FromKey(KeyCode.Home, KeyModifiers.None));
+            this.actionSubscription = this.EventBus.Subscribe<ActionTriggeredEvent>(this.OnAction);
 
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
@@ -143,23 +164,6 @@ namespace ScienceFramework.Samples.HelloWorld
         protected override void OnUpdate(FrameTime time)
         {
             this.updateCount = this.updateCount + 1;
-
-            // 滚轮缩放：以鼠标位置为锚点，鼠标指向哪里就放大哪里。
-            Camera2D? camera = this.camera;
-            if (camera != null)
-            {
-                float wheel = this.Input.WheelDelta;
-                if (wheel != 0.0f)
-                {
-                    float factor = 1.0f + wheel * 0.1f;
-                    if (factor < 0.1f)
-                    {
-                        factor = 0.1f;
-                    }
-
-                    camera.ZoomAt(this.Input.MousePosition, factor);
-                }
-            }
         }
 
         /// <summary>绘制阶段。当前没有渲染器，只打印进度。</summary>
@@ -265,6 +269,37 @@ namespace ScienceFramework.Samples.HelloWorld
             Console.WriteLine("[Text] 上屏：" + eventData.Text);
         }
 
+        /// <summary>
+        /// 处理逻辑动作：键位与行为解耦，改键不需要改这里。
+        /// </summary>
+        /// <param name="eventData">动作事件。</param>
+        private void OnAction(ActionTriggeredEvent eventData)
+        {
+            Camera2D? camera = this.camera;
+            if (camera == null)
+            {
+                return;
+            }
+
+            if (string.Equals(eventData.Action, "ZoomIn", StringComparison.Ordinal))
+            {
+                camera.ZoomAt(this.Input.MousePosition, 1.1f);
+                return;
+            }
+
+            if (string.Equals(eventData.Action, "ZoomOut", StringComparison.Ordinal))
+            {
+                camera.ZoomAt(this.Input.MousePosition, 1.0f / 1.1f);
+                return;
+            }
+
+            if (string.Equals(eventData.Action, "ResetView", StringComparison.Ordinal))
+            {
+                camera.Position = Vector2.Zero;
+                camera.Zoom = 1.0f;
+            }
+        }
+
         /// <summary>收尾阶段：释放资源并打印汇总。</summary>
         protected override void OnShutdown()
         {
@@ -280,6 +315,18 @@ namespace ScienceFramework.Samples.HelloWorld
             {
                 this.textSubscription.Dispose();
                 this.textSubscription = null;
+            }
+
+            if (this.actionSubscription != null)
+            {
+                this.actionSubscription.Dispose();
+                this.actionSubscription = null;
+            }
+
+            if (this.actionMap != null)
+            {
+                this.actionMap.Dispose();
+                this.actionMap = null;
             }
 
             if (this.font != null)

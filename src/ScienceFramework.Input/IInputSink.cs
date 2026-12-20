@@ -1,6 +1,6 @@
 using ScienceFramework.Core.Events;
 
-namespace ScienceFramework.Core.Input
+namespace ScienceFramework.Input
 {
     /// <summary>
     /// 输入消费者：UI 控件或场景都可以实现它。

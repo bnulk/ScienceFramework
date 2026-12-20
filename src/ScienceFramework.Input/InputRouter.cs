@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using ScienceFramework.Core.Events;
 
-namespace ScienceFramework.Core.Input
+namespace ScienceFramework.Input
 {
     /// <summary>
     /// 输入路由：把事件先交给 <see cref="PrimarySink"/>（通常是 UI），
