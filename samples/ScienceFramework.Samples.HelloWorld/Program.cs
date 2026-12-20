@@ -120,8 +120,7 @@ namespace ScienceFramework.Samples.HelloWorld
 
             if (this.window != null)
             {
-                //string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "NotoSansSC-Variable.ttf");
-                string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "chinese.ttf");
+                string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "NotoSansSC-Variable.ttf");
                 this.font = new SdlFont(this.Renderer, fontPath, 28.0f, this.window.DpiScale);
             }
 

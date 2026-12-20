@@ -60,8 +60,9 @@ namespace ScienceFramework.Core
         /// <summary>空操作。</summary>
         /// <param name="texture">被忽略的纹理。</param>
         /// <param name="destination">被忽略的目标矩形。</param>
+        /// <param name="source">被忽略的源矩形。</param>
         /// <param name="tint">被忽略的染色。</param>
-        public void DrawTexture(ITexture texture, RectF destination, Color tint)
+        public void DrawTexture(ITexture texture, RectF? source, RectF destination, Color tint)
         {
         }
 

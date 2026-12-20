@@ -131,6 +131,19 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// 判断字体是否包含某个字符的字形。用于验证中文、日文与符号覆盖。
+        /// </summary>
+        /// <param name="character">字符。</param>
+        /// <returns>包含字形时为 true。</returns>
+        /// <exception cref="ObjectDisposedException">字体已释放时抛出。</exception>
+        public bool HasGlyph(char character)
+        {
+            this.ThrowIfDisposed();
+            bool ok = SDL3_ttf.TTF_FontHasGlyph(this.handle, character);
+            return ok;
+        }
+
+        /// <summary>
         /// 取得文本纹理（白色字形），按文本缓存。
         /// </summary>
         /// <param name="text">非空文本。</param>

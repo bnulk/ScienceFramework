@@ -244,8 +244,9 @@ namespace ScienceFramework.Platform.SDL
         /// <param name="texture">纹理。</param>
         /// <param name="destination">目标矩形（屏幕逻辑像素）。</param>
         /// <param name="tint">染色；白色表示原样。</param>
+        /// <param name="source">源矩形（纹理像素）；null 表示整张。</param>
         /// <exception cref="ArgumentException">纹理不是 SDL 纹理时抛出。</exception>
-        public void DrawTexture(ITexture texture, RectF destination, Color tint)
+        public void DrawTexture(ITexture texture, RectF? source, RectF destination, Color tint)
         {
             if (this.disposed)
             {
@@ -263,13 +264,29 @@ namespace ScienceFramework.Platform.SDL
             SDL3.SDL_SetTextureColorMod(sdlTexture.Handle, tint.R, tint.G, tint.B);
             SDL3.SDL_SetTextureAlphaMod(sdlTexture.Handle, tint.A);
 
+            SDL_FRect sourceRect = default(SDL_FRect);
+            if (source != null)
+            {
+                RectF region = source.Value;
+                sourceRect.x = region.X;
+                sourceRect.y = region.Y;
+                sourceRect.w = region.Width;
+                sourceRect.h = region.Height;
+            }
+
+            SDL_FRect* sourcePointer = null;
+            if (source != null)
+            {
+                sourcePointer = &sourceRect;
+            }
+
             SDL_FRect destinationRect = default(SDL_FRect);
             destinationRect.x = destination.X;
             destinationRect.y = destination.Y;
             destinationRect.w = destination.Width;
             destinationRect.h = destination.Height;
 
-            bool ok = SDL3.SDL_RenderTexture(this.handle, sdlTexture.Handle, null, &destinationRect);
+            bool ok = SDL3.SDL_RenderTexture(this.handle, sdlTexture.Handle, sourcePointer, &destinationRect);
             if (ok == false)
             {
                 throw new InvalidOperationException("绘制纹理失败：" + SDL3.SDL_GetError());
@@ -288,6 +305,13 @@ namespace ScienceFramework.Platform.SDL
             if (texture == null)
             {
                 throw new InvalidOperationException("创建纹理失败：" + SDL3.SDL_GetError());
+            }
+
+            bool blendOk = SDL3.SDL_SetTextureBlendMode(texture, SDL_BlendMode.SDL_BLENDMODE_BLEND);
+            if (blendOk == false)
+            {
+                SDL3.SDL_DestroyTexture(texture);
+                throw new InvalidOperationException("设置纹理混合模式失败：" + SDL3.SDL_GetError());
             }
 
             return new SdlTexture(texture);

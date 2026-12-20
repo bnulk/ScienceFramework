@@ -351,6 +351,49 @@ namespace ScienceFramework.Graphics
         }
 
         /// <summary>
+        /// 绘制整张图片。
+        /// </summary>
+        /// <param name="texture">图片纹理。</param>
+        /// <param name="destination">目标矩形（屏幕逻辑像素）。</param>
+        /// <param name="tint">染色；白色表示原样。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="texture"/> 为 null 时抛出。</exception>
+        public void DrawImage(ITexture texture, RectF destination, Color tint)
+        {
+            this.DrawImage(texture, null, destination, tint);
+        }
+
+        /// <summary>
+        /// 绘制图片的指定区域。图片只支持平移与缩放（经由变换栈映射两个角点），不支持旋转。
+        /// </summary>
+        /// <param name="texture">图片纹理。</param>
+        /// <param name="source">源矩形（纹理像素）；null 表示整张。</param>
+        /// <param name="destination">目标矩形（屏幕逻辑像素）。</param>
+        /// <param name="tint">染色；白色表示原样。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="texture"/> 为 null 时抛出。</exception>
+        public void DrawImage(ITexture texture, RectF? source, RectF destination, Color tint)
+        {
+            if (texture == null)
+            {
+                throw new ArgumentNullException(nameof(texture));
+            }
+
+            if (destination.IsEmpty)
+            {
+                return;
+            }
+
+            Vector2 topLeft = Vector2.Transform(new Vector2(destination.X, destination.Y), this.Transform);
+            Vector2 bottomRight = Vector2.Transform(new Vector2(destination.Right, destination.Bottom), this.Transform);
+
+            float x = MathF.Min(topLeft.X, bottomRight.X);
+            float y = MathF.Min(topLeft.Y, bottomRight.Y);
+            float width = MathF.Abs(bottomRight.X - topLeft.X);
+            float height = MathF.Abs(bottomRight.Y - topLeft.Y);
+
+            this.renderer.DrawTexture(texture, source, new RectF(x, y, width, height), tint);
+        }
+
+        /// <summary>
         /// 绘制一行文字。文字按逻辑像素排版，不随变换栈的缩放变化（v0.1 限制）。
         /// </summary>
         /// <param name="text">文本；空字符串直接返回。</param>
@@ -374,7 +417,7 @@ namespace ScienceFramework.Graphics
             float width = texture.PixelWidth / font.PixelScale;
             float height = texture.PixelHeight / font.PixelScale;
             Vector2 origin = Vector2.Transform(position, this.Transform);
-            this.renderer.DrawTexture(texture, new RectF(origin.X, origin.Y, width, height), color);
+            this.renderer.DrawTexture(texture, null, new RectF(origin.X, origin.Y, width, height), color);
         }
 
         /// <summary>
