@@ -1,14 +1,16 @@
-﻿using System;
+using System;
 using SDL;
 using ScienceFramework.Core;
+using ScienceFramework.Graphics;
 
 namespace ScienceFramework.Platform.SDL
 {
     /// <summary>
     /// 图片加载：用 SDL_image 解码文件并转换为纹理。
     /// <para>
-    /// 支持 PNG、JPG 等 SDL_image 支持的格式。纹理创建时自动开启 alpha 混合，
-    /// 因此带透明通道的图片可以直接叠加。
+    /// 支持 SDL_image 的现代与旧格式，包括 PNG、JPG、BMP、GIF、TGA、PCX、LBM、
+    /// PNM、XPM、XCF 等（取决于随包分发的原生 SDL3_image 编译选项）。
+    /// 纹理创建时自动开启 alpha 混合，因此带透明通道的图片可以直接叠加。
     /// </para>
     /// </summary>
     public static unsafe class SdlTextureLoader
@@ -23,6 +25,22 @@ namespace ScienceFramework.Platform.SDL
         /// <exception cref="ArgumentException"><paramref name="path"/> 为空，或渲染器不是 SDL 实现时抛出。</exception>
         /// <exception cref="InvalidOperationException">解码或创建纹理失败时抛出。</exception>
         public static ITexture LoadTexture(IRenderer renderer, string path)
+        {
+            return LoadTexture(renderer, path, TexturePowerOfTwoMode.None);
+        }
+
+        /// <summary>
+        /// 从文件加载图片纹理，并按需要转换为 POT 尺寸。
+        /// </summary>
+        /// <param name="renderer">SDL 渲染器。</param>
+        /// <param name="path">图片文件路径。</param>
+        /// <param name="powerOfTwoMode">非 POT 图像的处理方式。</param>
+        /// <returns>纹理句柄。</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="renderer"/> 为 null 时抛出。</exception>
+        /// <exception cref="ArgumentException"><paramref name="path"/> 为空，或渲染器不是 SDL 实现时抛出。</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="powerOfTwoMode"/> 非法时抛出。</exception>
+        /// <exception cref="InvalidOperationException">解码、缩放或创建纹理失败时抛出。</exception>
+        public static ITexture LoadTexture(IRenderer renderer, string path, TexturePowerOfTwoMode powerOfTwoMode)
         {
             if (renderer == null)
             {
@@ -40,6 +58,11 @@ namespace ScienceFramework.Platform.SDL
                 throw new ArgumentException("图片路径不能为空。", nameof(path));
             }
 
+            if (powerOfTwoMode != TexturePowerOfTwoMode.None && powerOfTwoMode != TexturePowerOfTwoMode.Scale)
+            {
+                throw new ArgumentOutOfRangeException(nameof(powerOfTwoMode), powerOfTwoMode, "未知的 POT 处理方式。");
+            }
+
             SDL_Surface* surface = SDL3_image.IMG_Load(path);
             if (surface == null)
             {
@@ -48,6 +71,27 @@ namespace ScienceFramework.Platform.SDL
 
             try
             {
+                if (powerOfTwoMode == TexturePowerOfTwoMode.Scale)
+                {
+                    int targetWidth = PowerOfTwoSize.Next(surface->w);
+                    int targetHeight = PowerOfTwoSize.Next(surface->h);
+                    if (targetWidth != surface->w || targetHeight != surface->h)
+                    {
+                        SDL_Surface* scaledSurface = SDL3.SDL_ScaleSurface(
+                            surface,
+                            targetWidth,
+                            targetHeight,
+                            SDL_ScaleMode.SDL_SCALEMODE_NEAREST);
+                        if (scaledSurface == null)
+                        {
+                            throw new InvalidOperationException("缩放 POT 纹理失败：" + SDL3.SDL_GetError() + "，路径：" + path);
+                        }
+
+                        SDL3.SDL_DestroySurface(surface);
+                        surface = scaledSurface;
+                    }
+                }
+
                 return sdlRenderer.CreateTextureFromSurface(surface);
             }
             finally
