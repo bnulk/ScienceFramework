@@ -37,7 +37,8 @@ namespace ScienceFramework.Samples.HelloWorld
         private readonly Vector2[] starPoints = new Vector2[StarPointCount];
         private Canvas? canvas;
         private Camera2D? camera;
-        private SdlFont? font;
+        private IFont? font;
+        private ResourceManager? resourceManager;
         private IDisposable? keySubscription;
         private IDisposable? textSubscription;
         private IDisposable? resizeSubscription;
@@ -128,6 +129,7 @@ namespace ScienceFramework.Samples.HelloWorld
             this.canvas = new Canvas(this.Renderer);
             Console.WriteLine("[OnLoad]      内容根：" + this.contentRoot.RootPath);
             this.Logger.LogInformation("内容根：{ContentRoot}", this.contentRoot.RootPath);
+            this.resourceManager = new ResourceManager(this.contentRoot);
 
             this.camera = new Camera2D();
             float viewportWidth = this.Renderer.PixelWidth;
@@ -144,8 +146,9 @@ namespace ScienceFramework.Samples.HelloWorld
 
             if (this.window != null)
             {
-                string fontPath = this.contentRoot.Resolve("assets://fonts/NotoSansSC-Variable.ttf");
-                this.font = new SdlFont(this.Renderer, fontPath, 28.0f, this.window.DpiScale);
+                this.resourceManager.Register<ITexture>(new SdlTextureResourceLoader(this.Renderer));
+                this.resourceManager.Register<IFont>(new SdlFontResourceLoader(this.Renderer, 28.0f, this.window.DpiScale));
+                this.font = this.resourceManager.Load<IFont>("assets://fonts/NotoSansSC-Variable.ttf");
             }
 
             this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
@@ -392,9 +395,10 @@ namespace ScienceFramework.Samples.HelloWorld
                 this.actionMap = null;
             }
 
-            if (this.font != null)
+            if (this.resourceManager != null)
             {
-                this.font.Dispose();
+                this.resourceManager.Dispose();
+                this.resourceManager = null;
                 this.font = null;
             }
             Console.WriteLine(
