@@ -38,6 +38,7 @@ namespace ScienceFramework.Samples.HelloWorld
         private SdlFont? font;
         private IDisposable? keySubscription;
         private IDisposable? textSubscription;
+        private IDisposable? resizeSubscription;
         private ActionMap? actionMap;
         private IDisposable? actionSubscription;
         private IWindow? window;
@@ -143,12 +144,14 @@ namespace ScienceFramework.Samples.HelloWorld
 
             this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
             this.textSubscription = this.EventBus.Subscribe<TextInputEvent>(this.OnTextInput);
+            this.resizeSubscription = this.EventBus.Subscribe<WindowResizedEvent>(this.OnWindowResized);
 
-            // 动作映射：键位与行为解耦（滚轮上下、Home 复位）。
+            // 动作映射：键位与行为解耦（滚轮上下、Home 复位、Alt+Enter 全屏）。
             this.actionMap = new ActionMap(this.EventBus);
             this.actionMap.Bind("ZoomIn", InputBinding.CreateWheel(true));
             this.actionMap.Bind("ZoomOut", InputBinding.CreateWheel(false));
             this.actionMap.Bind("ResetView", InputBinding.FromKey(KeyCode.Home, KeyModifiers.None));
+            this.actionMap.Bind("ToggleFullscreen", InputBinding.FromKey(KeyCode.Enter, KeyModifiers.Alt));
             this.actionSubscription = this.EventBus.Subscribe<ActionTriggeredEvent>(this.OnAction);
 
             Console.WriteLine(
@@ -270,11 +273,59 @@ namespace ScienceFramework.Samples.HelloWorld
         }
 
         /// <summary>
+        /// 窗口尺寸变化时同步相机视口，保证鼠标坐标与世界坐标换算一致。
+        /// </summary>
+        /// <param name="eventData">窗口尺寸事件。</param>
+        private void OnWindowResized(WindowResizedEvent eventData)
+        {
+            this.UpdateCameraViewport(eventData.Width, eventData.Height);
+        }
+
+        /// <summary>
+        /// 用渲染器当前物理尺寸更新相机视口；无帧缓冲时退回窗口逻辑尺寸。
+        /// </summary>
+        /// <param name="fallbackWidth">回退宽度。</param>
+        /// <param name="fallbackHeight">回退高度。</param>
+        private void UpdateCameraViewport(int fallbackWidth, int fallbackHeight)
+        {
+            Camera2D? camera = this.camera;
+            if (camera == null)
+            {
+                return;
+            }
+
+            float width = this.Renderer.PixelWidth;
+            float height = this.Renderer.PixelHeight;
+            if (width <= 0.0f || height <= 0.0f)
+            {
+                width = fallbackWidth;
+                height = fallbackHeight;
+            }
+
+            if (width > 0.0f && height > 0.0f)
+            {
+                camera.SetViewport(width, height);
+            }
+        }
+
+        /// <summary>
         /// 处理逻辑动作：键位与行为解耦，改键不需要改这里。
         /// </summary>
         /// <param name="eventData">动作事件。</param>
         private void OnAction(ActionTriggeredEvent eventData)
         {
+            if (string.Equals(eventData.Action, "ToggleFullscreen", StringComparison.Ordinal))
+            {
+                IWindow? currentWindow = this.window;
+                if (currentWindow != null)
+                {
+                    currentWindow.SetFullscreen(currentWindow.IsFullscreen == false);
+                    this.UpdateCameraViewport(currentWindow.Width, currentWindow.Height);
+                }
+
+                return;
+            }
+
             Camera2D? camera = this.camera;
             if (camera == null)
             {
@@ -315,6 +366,12 @@ namespace ScienceFramework.Samples.HelloWorld
             {
                 this.textSubscription.Dispose();
                 this.textSubscription = null;
+            }
+
+            if (this.resizeSubscription != null)
+            {
+                this.resizeSubscription.Dispose();
+                this.resizeSubscription = null;
             }
 
             if (this.actionSubscription != null)

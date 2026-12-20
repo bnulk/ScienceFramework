@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using SDL;
 using ScienceFramework.Core;
 
@@ -131,6 +131,21 @@ namespace ScienceFramework.Platform.SDL
             }
         }
 
+        /// <summary>窗口当前是否处于全屏状态。</summary>
+        public bool IsFullscreen
+        {
+            get
+            {
+                if (this.disposed)
+                {
+                    return false;
+                }
+
+                SDL_WindowFlags flags = SDL3.SDL_GetWindowFlags(this.handle);
+                return (flags & SDL_WindowFlags.SDL_WINDOW_FULLSCREEN) == SDL_WindowFlags.SDL_WINDOW_FULLSCREEN;
+            }
+        }
+
         /// <summary>是否已请求关闭。</summary>
         public bool IsCloseRequested
         {
@@ -163,6 +178,28 @@ namespace ScienceFramework.Platform.SDL
         }
 
         /// <summary>
+        /// 切换窗口全屏状态。
+        /// </summary>
+        /// <param name="fullscreen">true 表示进入全屏，false 表示退出全屏。</param>
+        /// <exception cref="ObjectDisposedException">窗口已释放时抛出。</exception>
+        /// <exception cref="InvalidOperationException">SDL 拒绝切换时抛出。</exception>
+        public void SetFullscreen(bool fullscreen)
+        {
+            if (this.disposed)
+            {
+                throw new ObjectDisposedException(nameof(SdlWindow));
+            }
+
+            bool applied = SDL3.SDL_SetWindowFullscreen(this.handle, fullscreen);
+            if (applied == false)
+            {
+                throw new InvalidOperationException("切换全屏失败：" + SDL3.SDL_GetError());
+            }
+
+            this.RefreshMetrics();
+        }
+
+        /// <summary>
         /// 处理一条 SDL 事件：关闭请求、ESC、尺寸与缩放变化。
         /// </summary>
         /// <param name="windowEvent">事件副本。</param>
@@ -183,6 +220,12 @@ namespace ScienceFramework.Platform.SDL
             }
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_RESIZED)
+            {
+                this.RefreshMetrics();
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_ENTER_FULLSCREEN || eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_LEAVE_FULLSCREEN)
             {
                 this.RefreshMetrics();
                 return;
