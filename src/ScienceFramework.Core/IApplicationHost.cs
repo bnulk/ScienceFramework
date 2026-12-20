@@ -38,6 +38,11 @@
         IRenderer Renderer { get; }
 
         /// <summary>
+        /// 每帧的输入快照。无窗口宿主返回永远为空的状态，应用无需判空。
+        /// </summary>
+        InputState Input { get; }
+
+        /// <summary>
         /// 呈现本帧画面。每帧在 <see cref="ScienceApplication.OnRender"/> 之后调用一次。
         /// </summary>
         /// <param name="time">本帧的时间信息，宿主可用它在标题栏显示帧率或做统计。</param>

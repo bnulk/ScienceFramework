@@ -137,6 +137,23 @@ namespace ScienceFramework.Samples.HelloWorld
         protected override void OnUpdate(FrameTime time)
         {
             this.updateCount = this.updateCount + 1;
+
+            // 滚轮缩放：以鼠标位置为锚点，鼠标指向哪里就放大哪里。
+            Camera2D? camera = this.camera;
+            if (camera != null)
+            {
+                float wheel = this.Input.WheelDelta;
+                if (wheel != 0.0f)
+                {
+                    float factor = 1.0f + wheel * 0.1f;
+                    if (factor < 0.1f)
+                    {
+                        factor = 0.1f;
+                    }
+
+                    camera.ZoomAt(this.Input.MousePosition, factor);
+                }
+            }
         }
 
         /// <summary>绘制阶段。当前没有渲染器，只打印进度。</summary>
@@ -163,7 +180,6 @@ namespace ScienceFramework.Samples.HelloWorld
                 Camera2D? camera = this.camera;
                 if (camera != null)
                 {
-                    camera.Zoom = 0.8f + 0.5f * MathF.Sin((float)time.TotalSeconds * 0.5f);
                     canvas.PushTransform(camera.GetTransform());
 
                     for (int step = -5; step <= 5; step++)
@@ -203,6 +219,11 @@ namespace ScienceFramework.Samples.HelloWorld
                 if (this.font != null)
                 {
                     canvas.DrawText("ScienceFramework 科学框架", new Vector2(40.0f, 40.0f), this.font, new Color(235, 240, 255, 255));
+
+                    if (this.window != null)
+                    {
+                        canvas.FillCircle(this.Input.MousePosition, 5.0f, new Color(255, 180, 90, 220));
+                    }
                 }
             }
 

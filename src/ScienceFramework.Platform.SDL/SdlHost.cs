@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Numerics;
 using SDL;
 using ScienceFramework.Core;
 
@@ -23,6 +24,7 @@ namespace ScienceFramework.Platform.SDL
         private bool sdlInitialized;
         private SdlWindow? window;
         private SdlRenderer? renderer;
+        private readonly InputState input = new InputState();
         private string baseTitle;
         private double titleElapsedSeconds;
 
@@ -61,6 +63,15 @@ namespace ScienceFramework.Platform.SDL
                 }
 
                 return current;
+            }
+        }
+
+        /// <summary>每帧的输入快照，由 PumpEvents 更新。</summary>
+        public InputState Input
+        {
+            get
+            {
+                return this.input;
             }
         }
 
@@ -110,6 +121,7 @@ namespace ScienceFramework.Platform.SDL
         /// </summary>
         public void PumpEvents()
         {
+            this.input.BeginFrame();
             if (this.window == null)
             {
                 return;
@@ -125,6 +137,7 @@ namespace ScienceFramework.Platform.SDL
                 }
 
                 this.window.HandleEvent(windowEvent);
+                this.HandleInputEvent(windowEvent);
             }
         }
 
@@ -167,6 +180,177 @@ namespace ScienceFramework.Platform.SDL
             this.titleElapsedSeconds = 0.0;
             string frameRate = time.FramesPerSecond.ToString("F1", CultureInfo.InvariantCulture);
             this.window.SetTitle(this.baseTitle + "  |  " + frameRate + " FPS");
+        }
+
+        /// <summary>
+        /// 把输入相关事件写入 <see cref="Input"/>。非输入事件直接忽略。
+        /// </summary>
+        /// <param name="windowEvent">事件副本。</param>
+        private void HandleInputEvent(SDL_Event windowEvent)
+        {
+            uint eventType = windowEvent.type;
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_KEY_DOWN)
+            {
+                this.input.SetKey(MapKey(windowEvent.key.scancode), true);
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_KEY_UP)
+            {
+                this.input.SetKey(MapKey(windowEvent.key.scancode), false);
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_MOTION)
+            {
+                this.input.SetMousePosition(new Vector2(windowEvent.motion.x, windowEvent.motion.y));
+                this.input.AddMouseDelta(new Vector2(windowEvent.motion.xrel, windowEvent.motion.yrel));
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN || eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_BUTTON_UP)
+            {
+                MouseButton button;
+                if (TryMapMouseButton(windowEvent.button.button, out button))
+                {
+                    bool isDown = eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN;
+                    this.input.SetMouseButton(button, isDown);
+                }
+
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_WHEEL)
+            {
+                this.input.AddWheelDelta(windowEvent.wheel.y);
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_FOCUS_GAINED)
+            {
+                this.input.SetKeyboardFocus(true);
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_FOCUS_LOST)
+            {
+                this.input.SetKeyboardFocus(false);
+                this.input.ReleaseAllKeys();
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_MOUSE_ENTER)
+            {
+                this.input.SetMouseFocus(true);
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_MOUSE_LEAVE)
+            {
+                this.input.SetMouseFocus(false);
+            }
+        }
+
+        /// <summary>
+        /// 把 SDL 扫描码映射为框架按键。未知按键返回 <see cref="KeyCode.Unknown"/>。
+        /// </summary>
+        /// <param name="scancode">SDL 扫描码。</param>
+        /// <returns>框架按键。</returns>
+        private static KeyCode MapKey(SDL_Scancode scancode)
+        {
+            switch (scancode)
+            {
+                case SDL_Scancode.SDL_SCANCODE_A: return KeyCode.A;
+                case SDL_Scancode.SDL_SCANCODE_B: return KeyCode.B;
+                case SDL_Scancode.SDL_SCANCODE_C: return KeyCode.C;
+                case SDL_Scancode.SDL_SCANCODE_D: return KeyCode.D;
+                case SDL_Scancode.SDL_SCANCODE_E: return KeyCode.E;
+                case SDL_Scancode.SDL_SCANCODE_F: return KeyCode.F;
+                case SDL_Scancode.SDL_SCANCODE_G: return KeyCode.G;
+                case SDL_Scancode.SDL_SCANCODE_H: return KeyCode.H;
+                case SDL_Scancode.SDL_SCANCODE_I: return KeyCode.I;
+                case SDL_Scancode.SDL_SCANCODE_J: return KeyCode.J;
+                case SDL_Scancode.SDL_SCANCODE_K: return KeyCode.K;
+                case SDL_Scancode.SDL_SCANCODE_L: return KeyCode.L;
+                case SDL_Scancode.SDL_SCANCODE_M: return KeyCode.M;
+                case SDL_Scancode.SDL_SCANCODE_N: return KeyCode.N;
+                case SDL_Scancode.SDL_SCANCODE_O: return KeyCode.O;
+                case SDL_Scancode.SDL_SCANCODE_P: return KeyCode.P;
+                case SDL_Scancode.SDL_SCANCODE_Q: return KeyCode.Q;
+                case SDL_Scancode.SDL_SCANCODE_R: return KeyCode.R;
+                case SDL_Scancode.SDL_SCANCODE_S: return KeyCode.S;
+                case SDL_Scancode.SDL_SCANCODE_T: return KeyCode.T;
+                case SDL_Scancode.SDL_SCANCODE_U: return KeyCode.U;
+                case SDL_Scancode.SDL_SCANCODE_V: return KeyCode.V;
+                case SDL_Scancode.SDL_SCANCODE_W: return KeyCode.W;
+                case SDL_Scancode.SDL_SCANCODE_X: return KeyCode.X;
+                case SDL_Scancode.SDL_SCANCODE_Y: return KeyCode.Y;
+                case SDL_Scancode.SDL_SCANCODE_Z: return KeyCode.Z;
+                case SDL_Scancode.SDL_SCANCODE_0: return KeyCode.D0;
+                case SDL_Scancode.SDL_SCANCODE_1: return KeyCode.D1;
+                case SDL_Scancode.SDL_SCANCODE_2: return KeyCode.D2;
+                case SDL_Scancode.SDL_SCANCODE_3: return KeyCode.D3;
+                case SDL_Scancode.SDL_SCANCODE_4: return KeyCode.D4;
+                case SDL_Scancode.SDL_SCANCODE_5: return KeyCode.D5;
+                case SDL_Scancode.SDL_SCANCODE_6: return KeyCode.D6;
+                case SDL_Scancode.SDL_SCANCODE_7: return KeyCode.D7;
+                case SDL_Scancode.SDL_SCANCODE_8: return KeyCode.D8;
+                case SDL_Scancode.SDL_SCANCODE_9: return KeyCode.D9;
+                case SDL_Scancode.SDL_SCANCODE_ESCAPE: return KeyCode.Escape;
+                case SDL_Scancode.SDL_SCANCODE_RETURN: return KeyCode.Enter;
+                case SDL_Scancode.SDL_SCANCODE_TAB: return KeyCode.Tab;
+                case SDL_Scancode.SDL_SCANCODE_BACKSPACE: return KeyCode.Backspace;
+                case SDL_Scancode.SDL_SCANCODE_SPACE: return KeyCode.Space;
+                case SDL_Scancode.SDL_SCANCODE_LEFT: return KeyCode.Left;
+                case SDL_Scancode.SDL_SCANCODE_RIGHT: return KeyCode.Right;
+                case SDL_Scancode.SDL_SCANCODE_UP: return KeyCode.Up;
+                case SDL_Scancode.SDL_SCANCODE_DOWN: return KeyCode.Down;
+                case SDL_Scancode.SDL_SCANCODE_HOME: return KeyCode.Home;
+                case SDL_Scancode.SDL_SCANCODE_END: return KeyCode.End;
+                case SDL_Scancode.SDL_SCANCODE_PAGEUP: return KeyCode.PageUp;
+                case SDL_Scancode.SDL_SCANCODE_PAGEDOWN: return KeyCode.PageDown;
+                case SDL_Scancode.SDL_SCANCODE_INSERT: return KeyCode.Insert;
+                case SDL_Scancode.SDL_SCANCODE_DELETE: return KeyCode.Delete;
+                case SDL_Scancode.SDL_SCANCODE_LSHIFT: return KeyCode.LeftShift;
+                case SDL_Scancode.SDL_SCANCODE_RSHIFT: return KeyCode.RightShift;
+                case SDL_Scancode.SDL_SCANCODE_LCTRL: return KeyCode.LeftControl;
+                case SDL_Scancode.SDL_SCANCODE_RCTRL: return KeyCode.RightControl;
+                case SDL_Scancode.SDL_SCANCODE_LALT: return KeyCode.LeftAlt;
+                case SDL_Scancode.SDL_SCANCODE_RALT: return KeyCode.RightAlt;
+                case SDL_Scancode.SDL_SCANCODE_F1: return KeyCode.F1;
+                case SDL_Scancode.SDL_SCANCODE_F2: return KeyCode.F2;
+                case SDL_Scancode.SDL_SCANCODE_F3: return KeyCode.F3;
+                case SDL_Scancode.SDL_SCANCODE_F4: return KeyCode.F4;
+                case SDL_Scancode.SDL_SCANCODE_F5: return KeyCode.F5;
+                case SDL_Scancode.SDL_SCANCODE_F6: return KeyCode.F6;
+                case SDL_Scancode.SDL_SCANCODE_F7: return KeyCode.F7;
+                case SDL_Scancode.SDL_SCANCODE_F8: return KeyCode.F8;
+                case SDL_Scancode.SDL_SCANCODE_F9: return KeyCode.F9;
+                case SDL_Scancode.SDL_SCANCODE_F10: return KeyCode.F10;
+                case SDL_Scancode.SDL_SCANCODE_F11: return KeyCode.F11;
+                case SDL_Scancode.SDL_SCANCODE_F12: return KeyCode.F12;
+                default: return KeyCode.Unknown;
+            }
+        }
+
+        /// <summary>
+        /// 把 SDL 按钮编号映射为框架鼠标按键。
+        /// </summary>
+        /// <param name="button">SDL 按钮编号。</param>
+        /// <param name="mapped">映射结果。</param>
+        /// <returns>映射成功时为 true。</returns>
+        private static bool TryMapMouseButton(byte button, out MouseButton mapped)
+        {
+            switch (button)
+            {
+                case 1: mapped = MouseButton.Left; return true;
+                case 2: mapped = MouseButton.Middle; return true;
+                case 3: mapped = MouseButton.Right; return true;
+                case 4: mapped = MouseButton.X1; return true;
+                case 5: mapped = MouseButton.X2; return true;
+                default: mapped = MouseButton.Left; return false;
+            }
         }
 
         /// <summary>

@@ -28,6 +28,7 @@ namespace ScienceFramework.Core
         private ILoggerFactory? loggerFactory;
         private ILogger? logger;
         private IRenderer? renderer;
+        private InputState? input;
 
         /// <summary>
         /// 创建应用实例，同时创建默认配置对象。
@@ -93,6 +94,24 @@ namespace ScienceFramework.Core
         }
 
         /// <summary>
+        /// 每帧的输入快照。无窗口宿主返回永远为空的状态。
+        /// </summary>
+        /// <exception cref="InvalidOperationException">在 Run 之外访问时抛出。</exception>
+        protected InputState Input
+        {
+            get
+            {
+                InputState? current = this.input;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("输入状态只在 Run 执行期间可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
         /// 创建日志配置。默认写控制台、级别 Information、不写文件。
         /// <para>
         /// 需要文件日志时覆盖此方法并给出目录；框架不硬编码任何路径，
@@ -147,6 +166,7 @@ namespace ScienceFramework.Core
 
                 host.Initialize(this.config);
                 this.renderer = host.Renderer;
+                this.input = host.Input;
 
                 try
                 {
@@ -180,6 +200,7 @@ namespace ScienceFramework.Core
             }
             finally
             {
+                this.input = null;
                 this.renderer = null;
                 this.loggerFactory.Dispose();
                 this.loggerFactory = null;

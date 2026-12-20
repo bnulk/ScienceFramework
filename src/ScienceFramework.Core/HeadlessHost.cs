@@ -17,6 +17,7 @@
     {
         private int framesPresented;
         private readonly NullRenderer renderer = new NullRenderer();
+        private readonly InputState input = new InputState();
         private bool initialized;
 
         /// <summary>已呈现的帧数，可用于验证主循环是否按预期推进。</summary>
@@ -48,6 +49,7 @@
         /// <summary>无事件源，因此本方法不做任何事。</summary>
         public void PumpEvents()
         {
+            this.input.BeginFrame();
         }
 
         /// <summary>无窗口，因此永远不会由宿主发起退出。</summary>
@@ -65,6 +67,15 @@
             get
             {
                 return this.renderer;
+            }
+        }
+
+        /// <summary>无窗口时永远为空的输入状态。</summary>
+        public InputState Input
+        {
+            get
+            {
+                return this.input;
             }
         }
 
