@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.Extensions.Logging;
 using ScienceFramework.Core.Logging;
 using ScienceFramework.Core.Events;
@@ -31,6 +31,7 @@ namespace ScienceFramework.Core
         private IRenderer? renderer;
         private InputState? input;
         private EventBus? eventBus;
+        private TextInputState? textInput;
 
         /// <summary>
         /// 创建应用实例，同时创建默认配置对象。
@@ -132,6 +133,24 @@ namespace ScienceFramework.Core
         }
 
         /// <summary>
+        /// 文本输入状态：输入法预编辑串、选区与候选词。
+        /// </summary>
+        /// <exception cref="InvalidOperationException">在 Run 之外访问时抛出。</exception>
+        protected TextInputState TextInput
+        {
+            get
+            {
+                TextInputState? current = this.textInput;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("文本输入状态只在 Run 执行期间可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
         /// 创建日志配置。默认写控制台、级别 Information、不写文件。
         /// <para>
         /// 需要文件日志时覆盖此方法并给出目录；框架不硬编码任何路径，
@@ -188,6 +207,7 @@ namespace ScienceFramework.Core
                 this.renderer = host.Renderer;
                 this.input = host.Input;
                 this.eventBus = host.EventBus;
+                this.textInput = host.TextInput;
 
                 try
                 {
@@ -221,6 +241,7 @@ namespace ScienceFramework.Core
             }
             finally
             {
+                this.textInput = null;
                 this.eventBus = null;
                 this.input = null;
                 this.renderer = null;

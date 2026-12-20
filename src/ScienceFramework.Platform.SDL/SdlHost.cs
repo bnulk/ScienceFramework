@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -28,6 +28,7 @@ namespace ScienceFramework.Platform.SDL
         private SdlRenderer? renderer;
         private readonly InputState input = new InputState();
         private readonly EventBus eventBus = new EventBus();
+        private readonly TextInputState textInput = new TextInputState();
         private string baseTitle;
         private double titleElapsedSeconds;
 
@@ -84,6 +85,15 @@ namespace ScienceFramework.Platform.SDL
             get
             {
                 return this.eventBus;
+            }
+        }
+
+        /// <summary>文本输入状态：输入法预编辑串、选区与候选词。</summary>
+        public TextInputState TextInput
+        {
+            get
+            {
+                return this.textInput;
             }
         }
 
@@ -261,8 +271,64 @@ namespace ScienceFramework.Platform.SDL
             {
                 this.input.SetKeyboardFocus(true);
                 this.eventBus.Publish(new WindowFocusChangedEvent(true));
+
+                if (this.window != null)
+                {
+                    SDL3.SDL_StartTextInput(this.window.Handle);
+                }
                 return;
             }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_TEXT_INPUT)
+            {
+                string? committedText = Marshal.PtrToStringUTF8((IntPtr)windowEvent.text.text);
+                if (committedText != null && committedText.Length > 0)
+                {
+                    this.textInput.Clear();
+                    this.eventBus.Publish(new TextInputEvent(committedText));
+                }
+
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_TEXT_EDITING)
+            {
+                string? editingText = Marshal.PtrToStringUTF8((IntPtr)windowEvent.edit.text);
+                string effectiveText = string.Empty;
+                if (editingText != null)
+                {
+                    effectiveText = editingText;
+                }
+
+                this.textInput.SetComposition(effectiveText, windowEvent.edit.start, windowEvent.edit.length);
+                this.eventBus.Publish(new TextEditingEvent(effectiveText, windowEvent.edit.start, windowEvent.edit.length));
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_TEXT_EDITING_CANDIDATES)
+            {
+                int candidateCount = windowEvent.edit_candidates.num_candidates;
+                string[] candidates = new string[candidateCount];
+
+                for (int index = 0; index < candidateCount; index++)
+                {
+                    IntPtr pointer = (IntPtr)windowEvent.edit_candidates.candidates[index];
+                    string? candidate = Marshal.PtrToStringUTF8(pointer);
+                    if (candidate != null)
+                    {
+                        candidates[index] = candidate;
+                    }
+                    else
+                    {
+                        candidates[index] = string.Empty;
+                    }
+                }
+
+                this.textInput.SetCandidates(candidates, windowEvent.edit_candidates.selected_candidate);
+                this.eventBus.Publish(new TextEditingCandidatesEvent(candidates, windowEvent.edit_candidates.selected_candidate));
+                return;
+            }
+
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_RESIZED)
             {
@@ -291,6 +357,11 @@ namespace ScienceFramework.Platform.SDL
             {
                 this.input.SetKeyboardFocus(false);
                 this.eventBus.Publish(new WindowFocusChangedEvent(false));
+
+                if (this.window != null)
+                {
+                    SDL3.SDL_StopTextInput(this.window.Handle);
+                }
                 this.input.ReleaseAllKeys();
                 return;
             }
@@ -315,8 +386,7 @@ namespace ScienceFramework.Platform.SDL
         private static KeyCode MapKey(SDL_Scancode scancode)
         {
             switch (scancode)
-            {
-                case SDL_Scancode.SDL_SCANCODE_A: return KeyCode.A;
+            {                case SDL_Scancode.SDL_SCANCODE_A: return KeyCode.A;
                 case SDL_Scancode.SDL_SCANCODE_B: return KeyCode.B;
                 case SDL_Scancode.SDL_SCANCODE_C: return KeyCode.C;
                 case SDL_Scancode.SDL_SCANCODE_D: return KeyCode.D;

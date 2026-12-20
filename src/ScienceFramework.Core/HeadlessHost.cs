@@ -1,4 +1,4 @@
-﻿using ScienceFramework.Core.Events;
+using ScienceFramework.Core.Events;
 
 namespace ScienceFramework.Core
 {
@@ -21,6 +21,7 @@ namespace ScienceFramework.Core
         private readonly NullRenderer renderer = new NullRenderer();
         private readonly InputState input = new InputState();
         private readonly EventBus eventBus = new EventBus();
+        private readonly TextInputState textInput = new TextInputState();
         private bool initialized;
 
         /// <summary>已呈现的帧数，可用于验证主循环是否按预期推进。</summary>
@@ -88,6 +89,15 @@ namespace ScienceFramework.Core
             get
             {
                 return this.eventBus;
+            }
+        }
+
+        /// <summary>无窗口时永远为空的文本输入状态。</summary>
+        public TextInputState TextInput
+        {
+            get
+            {
+                return this.textInput;
             }
         }
 

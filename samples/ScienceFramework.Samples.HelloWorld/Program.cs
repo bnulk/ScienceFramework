@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -35,6 +35,7 @@ namespace ScienceFramework.Samples.HelloWorld
         private Camera2D? camera;
         private SdlFont? font;
         private IDisposable? keySubscription;
+        private IDisposable? textSubscription;
         private IWindow? window;
 
         /// <summary>
@@ -127,6 +128,7 @@ namespace ScienceFramework.Samples.HelloWorld
             }
 
             this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
+            this.textSubscription = this.EventBus.Subscribe<TextInputEvent>(this.OnTextInput);
 
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
@@ -224,10 +226,10 @@ namespace ScienceFramework.Samples.HelloWorld
                 {
                     canvas.DrawText("ScienceFramework 科学框架", new Vector2(40.0f, 40.0f), this.font, new Color(235, 240, 255, 255));
 
-                    if (this.window != null)
-                    {
-                        canvas.FillCircle(this.Input.MousePosition, 5.0f, new Color(255, 180, 90, 220));
-                    }
+                if (this.window != null)
+                {
+                    canvas.FillCircle(this.Input.MousePosition, 5.0f, new Color(255, 180, 90, 220));
+                }
                 }
             }
 
@@ -254,6 +256,15 @@ namespace ScienceFramework.Samples.HelloWorld
             Console.WriteLine("[Event] 按键：" + eventData.Key.ToString());
         }
 
+        /// <summary>
+        /// 演示文本上屏：输入法提交的文字会打印到控制台。
+        /// </summary>
+        /// <param name="eventData">文本事件。</param>
+        private void OnTextInput(TextInputEvent eventData)
+        {
+            Console.WriteLine("[Text] 上屏：" + eventData.Text);
+        }
+
         /// <summary>收尾阶段：释放资源并打印汇总。</summary>
         protected override void OnShutdown()
         {
@@ -263,6 +274,12 @@ namespace ScienceFramework.Samples.HelloWorld
             {
                 this.keySubscription.Dispose();
                 this.keySubscription = null;
+            }
+
+            if (this.textSubscription != null)
+            {
+                this.textSubscription.Dispose();
+                this.textSubscription = null;
             }
 
             if (this.font != null)
