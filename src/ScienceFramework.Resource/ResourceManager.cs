@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ScienceFramework.Resource
 {
@@ -22,7 +24,9 @@ namespace ScienceFramework.Resource
     public sealed class ResourceManager : IDisposable
     {
         private readonly ContentRoot contentRoot;
+        private readonly ILogger logger;
         private readonly Dictionary<Type, object> loaders;
+        private readonly Dictionary<Type, object> fallbacks;
         private readonly Dictionary<ResourceKey, CacheEntry> entries;
         private bool disposed;
 
@@ -32,14 +36,32 @@ namespace ScienceFramework.Resource
         /// <param name="contentRoot">内容根。</param>
         /// <exception cref="ArgumentNullException"><paramref name="contentRoot"/> 为 null 时抛出。</exception>
         public ResourceManager(ContentRoot contentRoot)
+            : this(contentRoot, NullLogger.Instance)
+        {
+        }
+
+        /// <summary>
+        /// 创建资源管理器并指定警告日志。
+        /// </summary>
+        /// <param name="contentRoot">内容根。</param>
+        /// <param name="logger">缺失资源回退时使用的日志。</param>
+        /// <exception cref="ArgumentNullException">任一参数为 null 时抛出。</exception>
+        public ResourceManager(ContentRoot contentRoot, ILogger logger)
         {
             if (contentRoot == null)
             {
                 throw new ArgumentNullException(nameof(contentRoot));
             }
 
+            if (logger == null)
+            {
+                throw new ArgumentNullException(nameof(logger));
+            }
+
             this.contentRoot = contentRoot;
+            this.logger = logger;
             this.loaders = new Dictionary<Type, object>();
+            this.fallbacks = new Dictionary<Type, object>();
             this.entries = new Dictionary<ResourceKey, CacheEntry>();
             this.Register<byte[]>(new ByteArrayResourceLoader());
             this.Register<JsonDocument>(new JsonDocumentResourceLoader());
@@ -80,6 +102,38 @@ namespace ScienceFramework.Resource
             }
 
             this.loaders.Add(resourceType, loader);
+        }
+
+        /// <summary>
+        /// 为某一资源类型设置缺失文件回退实例。默认没有回退，缺失资源会抛出异常。
+        /// <para>
+        /// 同一类型只能设置一次；回退实例由管理器持有，并在 Dispose 时统一释放。
+        /// 不要把已经由本管理器加载的缓存实例再次注册为回退。
+        /// </para>
+        /// </summary>
+        /// <typeparam name="TResource">资源类型。</typeparam>
+        /// <param name="fallback">缺失文件时返回的共享实例。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="fallback"/> 为 null 时抛出。</exception>
+        /// <exception cref="InvalidOperationException">该类型已设置回退，或管理器已释放时抛出。</exception>
+        public void SetFallback<TResource>(TResource fallback) where TResource : class
+        {
+            if (this.disposed)
+            {
+                throw new ObjectDisposedException(nameof(ResourceManager));
+            }
+
+            if (fallback == null)
+            {
+                throw new ArgumentNullException(nameof(fallback));
+            }
+
+            Type resourceType = typeof(TResource);
+            if (this.fallbacks.ContainsKey(resourceType))
+            {
+                throw new InvalidOperationException("资源类型已设置回退：" + resourceType.FullName);
+            }
+
+            this.fallbacks.Add(resourceType, fallback);
         }
 
         /// <summary>
@@ -135,6 +189,12 @@ namespace ScienceFramework.Resource
             FileInfo fileInfo = new FileInfo(fullPath);
             if (fileInfo.Exists == false)
             {
+                TResource? fallback;
+                if (this.TryGetFallback(virtualPath, out fallback) && fallback != null)
+                {
+                    return fallback;
+                }
+
                 throw new FileNotFoundException("资源文件不存在。", fullPath);
             }
 
@@ -185,8 +245,41 @@ namespace ScienceFramework.Resource
                 DisposeValue(pair.Value.Value);
             }
 
+            foreach (KeyValuePair<Type, object> pair in this.fallbacks)
+            {
+                DisposeValue(pair.Value);
+            }
+
             this.entries.Clear();
+            this.fallbacks.Clear();
             this.loaders.Clear();
+        }
+
+        /// <summary>
+        /// 尝试取得缺失资源的类型回退并记录警告。
+        /// </summary>
+        /// <typeparam name="TResource">资源类型。</typeparam>
+        /// <param name="virtualPath">原请求虚拟路径。</param>
+        /// <param name="fallback">取得的回退实例。</param>
+        /// <returns>找到回退时为 true。</returns>
+        private bool TryGetFallback<TResource>(string virtualPath, out TResource? fallback) where TResource : class
+        {
+            object? value;
+            if (this.fallbacks.TryGetValue(typeof(TResource), out value) && value != null)
+            {
+                fallback = value as TResource;
+                if (fallback != null)
+                {
+                    this.logger.LogWarning(
+                        "资源缺失，返回类型 {ResourceType} 的占位资源：{VirtualPath}",
+                        typeof(TResource).FullName,
+                        virtualPath);
+                    return true;
+                }
+            }
+
+            fallback = null;
+            return false;
         }
 
         /// <summary>

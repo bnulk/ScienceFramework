@@ -99,5 +99,61 @@ namespace ScienceFramework.Platform.SDL
                 SDL3.SDL_DestroySurface(surface);
             }
         }
+
+        /// <summary>
+        /// 创建一个纯洋红色的占位纹理，用于发布版缺失资源降级。
+        /// </summary>
+        /// <param name="renderer">SDL 渲染器。</param>
+        /// <param name="width">占位宽度（像素），必须大于 0。</param>
+        /// <param name="height">占位高度（像素），必须大于 0。</param>
+        /// <returns>占位纹理，调用方负责释放。</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="renderer"/> 为 null 时抛出。</exception>
+        /// <exception cref="ArgumentException">渲染器不是 SDL 实现时抛出。</exception>
+        /// <exception cref="ArgumentOutOfRangeException">宽或高小于等于 0 时抛出。</exception>
+        /// <exception cref="InvalidOperationException">创建表面或纹理失败时抛出。</exception>
+        public static ITexture CreatePlaceholderTexture(IRenderer renderer, int width, int height)
+        {
+            if (renderer == null)
+            {
+                throw new ArgumentNullException(nameof(renderer));
+            }
+
+            SdlRenderer? sdlRenderer = renderer as SdlRenderer;
+            if (sdlRenderer == null)
+            {
+                throw new ArgumentException("占位纹理需要 SDL 渲染器。", nameof(renderer));
+            }
+
+            if (width <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(width), width, "占位纹理宽度必须大于 0。");
+            }
+
+            if (height <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(height), height, "占位纹理高度必须大于 0。");
+            }
+
+            SDL_Surface* surface = SDL3.SDL_CreateSurface(width, height, SDL_PixelFormat.SDL_PIXELFORMAT_RGBA8888);
+            if (surface == null)
+            {
+                throw new InvalidOperationException("创建占位纹理表面失败：" + SDL3.SDL_GetError());
+            }
+
+            try
+            {
+                bool cleared = SDL3.SDL_ClearSurface(surface, 1.0f, 0.0f, 1.0f, 1.0f);
+                if (cleared == false)
+                {
+                    throw new InvalidOperationException("填充占位纹理颜色失败：" + SDL3.SDL_GetError());
+                }
+
+                return sdlRenderer.CreateTextureFromSurface(surface);
+            }
+            finally
+            {
+                SDL3.SDL_DestroySurface(surface);
+            }
+        }
     }
 }

@@ -129,7 +129,7 @@ namespace ScienceFramework.Samples.HelloWorld
             this.canvas = new Canvas(this.Renderer);
             Console.WriteLine("[OnLoad]      内容根：" + this.contentRoot.RootPath);
             this.Logger.LogInformation("内容根：{ContentRoot}", this.contentRoot.RootPath);
-            this.resourceManager = new ResourceManager(this.contentRoot);
+            this.resourceManager = new ResourceManager(this.contentRoot, this.Logger);
 
             this.camera = new Camera2D();
             float viewportWidth = this.Renderer.PixelWidth;
@@ -146,6 +146,8 @@ namespace ScienceFramework.Samples.HelloWorld
 
             if (this.window != null)
             {
+                ITexture placeholderTexture = SdlTextureLoader.CreatePlaceholderTexture(this.Renderer, 64, 64);
+                this.resourceManager.SetFallback<ITexture>(placeholderTexture);
                 this.resourceManager.Register<ITexture>(new SdlTextureResourceLoader(this.Renderer));
                 this.resourceManager.Register<IFont>(new SdlFontResourceLoader(this.Renderer, 28.0f, this.window.DpiScale));
                 this.font = this.resourceManager.Load<IFont>("assets://fonts/NotoSansSC-Variable.ttf");
