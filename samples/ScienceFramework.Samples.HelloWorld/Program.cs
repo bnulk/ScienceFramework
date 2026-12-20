@@ -11,6 +11,7 @@ using ScienceFramework.Graphics;
 using ScienceFramework.Input;
 using ScienceFramework.Input.Events;
 using ScienceFramework.Platform.SDL;
+using ScienceFramework.Resource;
 
 namespace ScienceFramework.Samples.HelloWorld
 {
@@ -25,6 +26,7 @@ namespace ScienceFramework.Samples.HelloWorld
     {
         private readonly Stopwatch elapsed = new Stopwatch();
         private readonly SdlHost? platformHost;
+        private readonly ContentRoot contentRoot;
         private readonly int frameLimit;
         private int updateCount;
         private int renderCount;
@@ -47,10 +49,12 @@ namespace ScienceFramework.Samples.HelloWorld
         /// 创建示例应用。
         /// </summary>
         /// <param name="platformHost">窗口宿主；无窗口模式下为 null。</param>
+        /// <param name="contentRoot">内容根。</param>
         /// <param name="frameLimit">帧数上限；0 表示直到用户关闭。</param>
-        public HelloWorldApplication(SdlHost? platformHost, int frameLimit)
+        public HelloWorldApplication(SdlHost? platformHost, ContentRoot contentRoot, int frameLimit)
         {
             this.platformHost = platformHost;
+            this.contentRoot = contentRoot;
             this.frameLimit = frameLimit;
         }
 
@@ -122,6 +126,8 @@ namespace ScienceFramework.Samples.HelloWorld
             }
 
             this.canvas = new Canvas(this.Renderer);
+            Console.WriteLine("[OnLoad]      内容根：" + this.contentRoot.RootPath);
+            this.Logger.LogInformation("内容根：{ContentRoot}", this.contentRoot.RootPath);
 
             this.camera = new Camera2D();
             float viewportWidth = this.Renderer.PixelWidth;
@@ -138,7 +144,7 @@ namespace ScienceFramework.Samples.HelloWorld
 
             if (this.window != null)
             {
-                string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "NotoSansSC-Variable.ttf");
+                string fontPath = this.contentRoot.Resolve("assets://fonts/NotoSansSC-Variable.ttf");
                 this.font = new SdlFont(this.Renderer, fontPath, 28.0f, this.window.DpiScale);
             }
 
@@ -408,10 +414,26 @@ namespace ScienceFramework.Samples.HelloWorld
         /// <summary>
         /// 应用程序入口。
         /// </summary>
-        /// <param name="args">命令行参数：--headless 使用无窗口宿主，--frames N 限制帧数。</param>
+        /// <param name="args">命令行参数：--headless 使用无窗口宿主，--frames N 限制帧数，--content-root PATH 覆盖内容根。</param>
         /// <returns>进程退出码。</returns>
         private static int Main(string[] args)
         {
+            ContentRoot contentRoot;
+            try
+            {
+                contentRoot = ContentRoot.FromCommandLine(args);
+            }
+            catch (ArgumentException exception)
+            {
+                Console.Error.WriteLine(exception.Message);
+                return 2;
+            }
+            catch (DirectoryNotFoundException exception)
+            {
+                Console.Error.WriteLine(exception.Message);
+                return 2;
+            }
+
             bool headless = false;
             int frameLimit = 0;
 
@@ -435,13 +457,13 @@ namespace ScienceFramework.Samples.HelloWorld
                     frameLimit = 120;
                 }
 
-                HelloWorldApplication headlessApplication = new HelloWorldApplication(null, frameLimit);
+                HelloWorldApplication headlessApplication = new HelloWorldApplication(null, contentRoot, frameLimit);
                 HeadlessHost headlessHost = new HeadlessHost();
                 return headlessApplication.Run(headlessHost);
             }
 
             SdlHost sdlHost = new SdlHost();
-            HelloWorldApplication windowApplication = new HelloWorldApplication(sdlHost, frameLimit);
+            HelloWorldApplication windowApplication = new HelloWorldApplication(sdlHost, contentRoot, frameLimit);
             return windowApplication.Run(sdlHost);
         }
     }
