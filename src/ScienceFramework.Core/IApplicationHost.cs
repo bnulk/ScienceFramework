@@ -1,4 +1,6 @@
-﻿namespace ScienceFramework.Core
+﻿using ScienceFramework.Core.Events;
+
+namespace ScienceFramework.Core
 {
     /// <summary>
     /// 应用宿主抽象：负责窗口、事件泵与画面呈现，是主循环之外唯一与平台打交道的地方。
@@ -41,6 +43,9 @@
         /// 每帧的输入快照。无窗口宿主返回永远为空的状态，应用无需判空。
         /// </summary>
         InputState Input { get; }
+
+        /// <summary>事件总线：宿主在泵事件时同步派发输入与窗口事件。</summary>
+        EventBus EventBus { get; }
 
         /// <summary>
         /// 呈现本帧画面。每帧在 <see cref="ScienceApplication.OnRender"/> 之后调用一次。

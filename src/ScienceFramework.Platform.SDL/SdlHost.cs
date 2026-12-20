@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Globalization;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using SDL;
 using ScienceFramework.Core;
+using ScienceFramework.Core.Events;
 
 namespace ScienceFramework.Platform.SDL
 {
@@ -25,6 +27,7 @@ namespace ScienceFramework.Platform.SDL
         private SdlWindow? window;
         private SdlRenderer? renderer;
         private readonly InputState input = new InputState();
+        private readonly EventBus eventBus = new EventBus();
         private string baseTitle;
         private double titleElapsedSeconds;
 
@@ -72,6 +75,15 @@ namespace ScienceFramework.Platform.SDL
             get
             {
                 return this.input;
+            }
+        }
+
+        /// <summary>事件总线：PumpEvents 期间同步派发输入与窗口事件。</summary>
+        public EventBus EventBus
+        {
+            get
+            {
+                return this.eventBus;
             }
         }
 
@@ -192,20 +204,35 @@ namespace ScienceFramework.Platform.SDL
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_KEY_DOWN)
             {
-                this.input.SetKey(MapKey(windowEvent.key.scancode), true);
+                KeyCode pressedKey = MapKey(windowEvent.key.scancode);
+                this.input.SetKey(pressedKey, true);
+
+                if (pressedKey != KeyCode.Unknown)
+                {
+                    bool isRepeat = windowEvent.key.repeat;
+                    this.eventBus.Publish(new KeyPressedEvent(pressedKey, isRepeat, this.input.Modifiers));
+                }
                 return;
             }
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_KEY_UP)
             {
-                this.input.SetKey(MapKey(windowEvent.key.scancode), false);
+                KeyCode releasedKey = MapKey(windowEvent.key.scancode);
+                this.input.SetKey(releasedKey, false);
+
+                if (releasedKey != KeyCode.Unknown)
+                {
+                    this.eventBus.Publish(new KeyReleasedEvent(releasedKey, this.input.Modifiers));
+                }
                 return;
             }
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_MOTION)
             {
                 this.input.SetMousePosition(new Vector2(windowEvent.motion.x, windowEvent.motion.y));
-                this.input.AddMouseDelta(new Vector2(windowEvent.motion.xrel, windowEvent.motion.yrel));
+                Vector2 motionDelta = new Vector2(windowEvent.motion.xrel, windowEvent.motion.yrel);
+                this.input.AddMouseDelta(motionDelta);
+                this.eventBus.Publish(new MouseMovedEvent(new Vector2(windowEvent.motion.x, windowEvent.motion.y), motionDelta));
                 return;
             }
 
@@ -216,6 +243,8 @@ namespace ScienceFramework.Platform.SDL
                 {
                     bool isDown = eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_BUTTON_DOWN;
                     this.input.SetMouseButton(button, isDown);
+                    Vector2 buttonPosition = new Vector2(windowEvent.button.x, windowEvent.button.y);
+                    this.eventBus.Publish(new MouseButtonEvent(button, isDown, buttonPosition));
                 }
 
                 return;
@@ -224,18 +253,44 @@ namespace ScienceFramework.Platform.SDL
             if (eventType == (uint)SDL_EventType.SDL_EVENT_MOUSE_WHEEL)
             {
                 this.input.AddWheelDelta(windowEvent.wheel.y);
+                this.eventBus.Publish(new MouseWheelEvent(windowEvent.wheel.y, new Vector2(windowEvent.wheel.mouse_x, windowEvent.wheel.mouse_y)));
                 return;
             }
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_FOCUS_GAINED)
             {
                 this.input.SetKeyboardFocus(true);
+                this.eventBus.Publish(new WindowFocusChangedEvent(true));
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_RESIZED)
+            {
+                if (this.window != null)
+                {
+                    this.eventBus.Publish(new WindowResizedEvent(this.window.Width, this.window.Height));
+                }
+
+                return;
+            }
+
+            if (eventType == (uint)SDL_EventType.SDL_EVENT_DROP_FILE)
+            {
+                string? droppedPath = Marshal.PtrToStringUTF8((IntPtr)windowEvent.drop.data);
+                if (droppedPath != null)
+                {
+                    string[] paths = new string[] { droppedPath };
+                    Vector2 dropPosition = new Vector2(windowEvent.drop.x, windowEvent.drop.y);
+                    this.eventBus.Publish(new FilesDroppedEvent(paths, dropPosition));
+                }
+
                 return;
             }
 
             if (eventType == (uint)SDL_EventType.SDL_EVENT_WINDOW_FOCUS_LOST)
             {
                 this.input.SetKeyboardFocus(false);
+                this.eventBus.Publish(new WindowFocusChangedEvent(false));
                 this.input.ReleaseAllKeys();
                 return;
             }

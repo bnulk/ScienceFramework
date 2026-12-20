@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Extensions.Logging;
 using ScienceFramework.Core.Logging;
+using ScienceFramework.Core.Events;
 
 namespace ScienceFramework.Core
 {
@@ -29,6 +30,7 @@ namespace ScienceFramework.Core
         private ILogger? logger;
         private IRenderer? renderer;
         private InputState? input;
+        private EventBus? eventBus;
 
         /// <summary>
         /// 创建应用实例，同时创建默认配置对象。
@@ -112,6 +114,24 @@ namespace ScienceFramework.Core
         }
 
         /// <summary>
+        /// 事件总线。宿主在泵事件时同步派发，应用在此订阅。
+        /// </summary>
+        /// <exception cref="InvalidOperationException">在 Run 之外访问时抛出。</exception>
+        protected EventBus EventBus
+        {
+            get
+            {
+                EventBus? current = this.eventBus;
+                if (current == null)
+                {
+                    throw new InvalidOperationException("事件总线只在 Run 执行期间可用。");
+                }
+
+                return current;
+            }
+        }
+
+        /// <summary>
         /// 创建日志配置。默认写控制台、级别 Information、不写文件。
         /// <para>
         /// 需要文件日志时覆盖此方法并给出目录；框架不硬编码任何路径，
@@ -167,6 +187,7 @@ namespace ScienceFramework.Core
                 host.Initialize(this.config);
                 this.renderer = host.Renderer;
                 this.input = host.Input;
+                this.eventBus = host.EventBus;
 
                 try
                 {
@@ -200,6 +221,7 @@ namespace ScienceFramework.Core
             }
             finally
             {
+                this.eventBus = null;
                 this.input = null;
                 this.renderer = null;
                 this.loggerFactory.Dispose();

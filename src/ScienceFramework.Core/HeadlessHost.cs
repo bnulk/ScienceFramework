@@ -1,4 +1,6 @@
-﻿namespace ScienceFramework.Core
+﻿using ScienceFramework.Core.Events;
+
+namespace ScienceFramework.Core
 {
     /// <summary>
     /// 无窗口宿主：不创建任何平台资源，只推进主循环。
@@ -18,6 +20,7 @@
         private int framesPresented;
         private readonly NullRenderer renderer = new NullRenderer();
         private readonly InputState input = new InputState();
+        private readonly EventBus eventBus = new EventBus();
         private bool initialized;
 
         /// <summary>已呈现的帧数，可用于验证主循环是否按预期推进。</summary>
@@ -76,6 +79,15 @@
             get
             {
                 return this.input;
+            }
+        }
+
+        /// <summary>无窗口宿主的事件总线：没有事件源，但应用仍可安全订阅。</summary>
+        public EventBus EventBus
+        {
+            get
+            {
+                return this.eventBus;
             }
         }
 

@@ -6,6 +6,7 @@ using System.Numerics;
 using Microsoft.Extensions.Logging;
 using ScienceFramework.Core;
 using ScienceFramework.Core.Logging;
+using ScienceFramework.Core.Events;
 using ScienceFramework.Graphics;
 using ScienceFramework.Platform.SDL;
 
@@ -33,6 +34,7 @@ namespace ScienceFramework.Samples.HelloWorld
         private Canvas? canvas;
         private Camera2D? camera;
         private SdlFont? font;
+        private IDisposable? keySubscription;
         private IWindow? window;
 
         /// <summary>
@@ -123,6 +125,8 @@ namespace ScienceFramework.Samples.HelloWorld
                 string fontPath = Path.Combine(AppContext.BaseDirectory, "content", "fonts", "NotoSansSC-Variable.ttf");
                 this.font = new SdlFont(this.Renderer, fontPath, 28.0f, this.window.DpiScale);
             }
+
+            this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
 
             Console.WriteLine(
                 "[OnLoad]      渲染器：" + this.Renderer.PixelWidth.ToString(CultureInfo.InvariantCulture) + "x" + this.Renderer.PixelHeight.ToString(CultureInfo.InvariantCulture) +
@@ -236,10 +240,30 @@ namespace ScienceFramework.Samples.HelloWorld
             }
         }
 
+        /// <summary>
+        /// 演示事件订阅：打印非重复的按键。
+        /// </summary>
+        /// <param name="eventData">按键事件。</param>
+        private void OnKeyPressed(KeyPressedEvent eventData)
+        {
+            if (eventData.IsRepeat)
+            {
+                return;
+            }
+
+            Console.WriteLine("[Event] 按键：" + eventData.Key.ToString());
+        }
+
         /// <summary>收尾阶段：释放资源并打印汇总。</summary>
         protected override void OnShutdown()
         {
             this.elapsed.Stop();
+
+            if (this.keySubscription != null)
+            {
+                this.keySubscription.Dispose();
+                this.keySubscription = null;
+            }
 
             if (this.font != null)
             {
