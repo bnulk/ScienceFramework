@@ -28,11 +28,15 @@ namespace ScienceFramework.Samples.HelloWorld
         private readonly SdlHost? platformHost;
         private readonly ContentRoot contentRoot;
         private readonly int frameLimit;
+        private readonly bool hotReload;
         private int updateCount;
         private int renderCount;
 
         /// <summary>星形折线的顶点数（五角星：10 个顶点）。</summary>
         private const int StarPointCount = 10;
+
+        /// <summary>字体资源虚拟路径。</summary>
+        private const string FontAssetPath = "assets://fonts/NotoSansSC-Variable.ttf";
 
         private readonly Vector2[] starPoints = new Vector2[StarPointCount];
         private Canvas? canvas;
@@ -52,11 +56,13 @@ namespace ScienceFramework.Samples.HelloWorld
         /// <param name="platformHost">窗口宿主；无窗口模式下为 null。</param>
         /// <param name="contentRoot">内容根。</param>
         /// <param name="frameLimit">帧数上限；0 表示直到用户关闭。</param>
-        public HelloWorldApplication(SdlHost? platformHost, ContentRoot contentRoot, int frameLimit)
+        /// <param name="hotReload">是否启用开发期资源热重载。</param>
+        public HelloWorldApplication(SdlHost? platformHost, ContentRoot contentRoot, int frameLimit, bool hotReload)
         {
             this.platformHost = platformHost;
             this.contentRoot = contentRoot;
             this.frameLimit = frameLimit;
+            this.hotReload = hotReload;
         }
 
         /// <summary>
@@ -130,6 +136,10 @@ namespace ScienceFramework.Samples.HelloWorld
             Console.WriteLine("[OnLoad]      内容根：" + this.contentRoot.RootPath);
             this.Logger.LogInformation("内容根：{ContentRoot}", this.contentRoot.RootPath);
             this.resourceManager = new ResourceManager(this.contentRoot, this.Logger);
+            if (this.hotReload)
+            {
+                this.resourceManager.EnableHotReload();
+            }
 
             this.camera = new Camera2D();
             float viewportWidth = this.Renderer.PixelWidth;
@@ -150,7 +160,7 @@ namespace ScienceFramework.Samples.HelloWorld
                 this.resourceManager.SetFallback<ITexture>(placeholderTexture);
                 this.resourceManager.Register<ITexture>(new SdlTextureResourceLoader(this.Renderer));
                 this.resourceManager.Register<IFont>(new SdlFontResourceLoader(this.Renderer, 28.0f, this.window.DpiScale));
-                this.font = this.resourceManager.Load<IFont>("assets://fonts/NotoSansSC-Variable.ttf");
+                this.font = this.resourceManager.Load<IFont>(FontAssetPath);
             }
 
             this.keySubscription = this.EventBus.Subscribe<KeyPressedEvent>(this.OnKeyPressed);
@@ -178,6 +188,16 @@ namespace ScienceFramework.Samples.HelloWorld
         protected override void OnUpdate(FrameTime time)
         {
             this.updateCount = this.updateCount + 1;
+            ResourceManager? manager = this.resourceManager;
+            if (manager != null)
+            {
+                manager.ProcessPendingInvalidations();
+                if (this.hotReload && this.window != null)
+                {
+                    // 示例每帧重新请求缓存；正常命中返回原实例，失效后才会重新加载字体。
+                    this.font = manager.Load<IFont>(FontAssetPath);
+                }
+            }
         }
 
         /// <summary>绘制阶段。当前没有渲染器，只打印进度。</summary>
@@ -420,7 +440,7 @@ namespace ScienceFramework.Samples.HelloWorld
         /// <summary>
         /// 应用程序入口。
         /// </summary>
-        /// <param name="args">命令行参数：--headless 使用无窗口宿主，--frames N 限制帧数，--content-root PATH 覆盖内容根。</param>
+        /// <param name="args">命令行参数：--headless、--frames N、--content-root PATH、--hot-reload。</param>
         /// <returns>进程退出码。</returns>
         private static int Main(string[] args)
         {
@@ -442,12 +462,17 @@ namespace ScienceFramework.Samples.HelloWorld
 
             bool headless = false;
             int frameLimit = 0;
+            bool hotReload = false;
 
             for (int index = 0; index < args.Length; index++)
             {
                 if (string.Equals(args[index], "--headless", StringComparison.Ordinal))
                 {
                     headless = true;
+                }
+                else if (string.Equals(args[index], "--hot-reload", StringComparison.Ordinal))
+                {
+                    hotReload = true;
                 }
                 else if (string.Equals(args[index], "--frames", StringComparison.Ordinal) && index + 1 < args.Length)
                 {
@@ -463,13 +488,13 @@ namespace ScienceFramework.Samples.HelloWorld
                     frameLimit = 120;
                 }
 
-                HelloWorldApplication headlessApplication = new HelloWorldApplication(null, contentRoot, frameLimit);
+                HelloWorldApplication headlessApplication = new HelloWorldApplication(null, contentRoot, frameLimit, hotReload);
                 HeadlessHost headlessHost = new HeadlessHost();
                 return headlessApplication.Run(headlessHost);
             }
 
             SdlHost sdlHost = new SdlHost();
-            HelloWorldApplication windowApplication = new HelloWorldApplication(sdlHost, contentRoot, frameLimit);
+            HelloWorldApplication windowApplication = new HelloWorldApplication(sdlHost, contentRoot, frameLimit, hotReload);
             return windowApplication.Run(sdlHost);
         }
     }

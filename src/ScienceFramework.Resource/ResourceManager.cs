@@ -28,6 +28,12 @@ namespace ScienceFramework.Resource
         private readonly Dictionary<Type, object> loaders;
         private readonly Dictionary<Type, object> fallbacks;
         private readonly Dictionary<ResourceKey, CacheEntry> entries;
+        private readonly object invalidationGate;
+        private readonly HashSet<string> pendingInvalidations;
+        private readonly StringComparer pathComparer;
+        private readonly StringComparison pathComparison;
+        private FileSystemWatcher? watcher;
+        private bool hotReloadEnabled;
         private bool disposed;
 
         /// <summary>
@@ -63,6 +69,16 @@ namespace ScienceFramework.Resource
             this.loaders = new Dictionary<Type, object>();
             this.fallbacks = new Dictionary<Type, object>();
             this.entries = new Dictionary<ResourceKey, CacheEntry>();
+            this.invalidationGate = new object();
+            this.pathComparer = StringComparer.Ordinal;
+            this.pathComparison = StringComparison.Ordinal;
+            if (OperatingSystem.IsWindows())
+            {
+                this.pathComparer = StringComparer.OrdinalIgnoreCase;
+                this.pathComparison = StringComparison.OrdinalIgnoreCase;
+            }
+
+            this.pendingInvalidations = new HashSet<string>(this.pathComparer);
             this.Register<byte[]>(new ByteArrayResourceLoader());
             this.Register<JsonDocument>(new JsonDocumentResourceLoader());
         }
@@ -73,6 +89,107 @@ namespace ScienceFramework.Resource
             get
             {
                 return this.entries.Count;
+            }
+        }
+
+        /// <summary>文件系统热重载是否已启用。</summary>
+        public bool IsHotReloadEnabled
+        {
+            get
+            {
+                return this.hotReloadEnabled;
+            }
+        }
+
+        /// <summary>
+        /// 启用开发期热重载。Watcher 只排队变更；资源释放由主线程的
+        /// <see cref="ProcessPendingInvalidations"/> 或下一次 <see cref="Load{TResource}"/> 完成。
+        /// </summary>
+        /// <exception cref="ObjectDisposedException">管理器已释放时抛出。</exception>
+        /// <exception cref="InvalidOperationException">热重载已经启用时抛出。</exception>
+        public void EnableHotReload()
+        {
+            if (this.disposed)
+            {
+                throw new ObjectDisposedException(nameof(ResourceManager));
+            }
+
+            if (this.hotReloadEnabled)
+            {
+                throw new InvalidOperationException("资源热重载已经启用。");
+            }
+
+            FileSystemWatcher newWatcher = new FileSystemWatcher(this.contentRoot.RootPath, "*");
+            newWatcher.IncludeSubdirectories = true;
+            newWatcher.NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.CreationTime;
+            newWatcher.Changed += this.OnWatcherChanged;
+            newWatcher.Created += this.OnWatcherChanged;
+            newWatcher.Deleted += this.OnWatcherChanged;
+            newWatcher.Renamed += this.OnWatcherRenamed;
+            newWatcher.Error += this.OnWatcherError;
+            newWatcher.EnableRaisingEvents = true;
+
+            this.watcher = newWatcher;
+            this.hotReloadEnabled = true;
+            this.logger.LogInformation("资源热重载已启用：{ContentRoot}", this.contentRoot.RootPath);
+        }
+
+        /// <summary>停止开发期热重载。重复调用安全。</summary>
+        public void DisableHotReload()
+        {
+            this.DisableHotReloadCore();
+        }
+
+        /// <summary>
+        /// 在主线程处理 Watcher 排队的失效路径，并释放对应缓存资源。
+        /// 可在每帧调用；没有待处理变更时开销很小。
+        /// </summary>
+        public void ProcessPendingInvalidations()
+        {
+            if (this.disposed)
+            {
+                return;
+            }
+
+            List<string> invalidatedPaths = new List<string>();
+            lock (this.invalidationGate)
+            {
+                if (this.pendingInvalidations.Count == 0)
+                {
+                    return;
+                }
+
+                foreach (string path in this.pendingInvalidations)
+                {
+                    invalidatedPaths.Add(path);
+                }
+
+                this.pendingInvalidations.Clear();
+            }
+
+            List<ResourceKey> keysToRemove = new List<ResourceKey>();
+            foreach (KeyValuePair<ResourceKey, CacheEntry> pair in this.entries)
+            {
+                if (this.IsInvalidated(pair.Key.FullPath, invalidatedPaths))
+                {
+                    keysToRemove.Add(pair.Key);
+                }
+            }
+
+            for (int index = 0; index < keysToRemove.Count; index++)
+            {
+                ResourceKey key = keysToRemove[index];
+                CacheEntry? entry;
+                if (this.entries.TryGetValue(key, out entry) && entry != null)
+                {
+                    DisposeValue(entry.Value);
+                    this.entries.Remove(key);
+                }
+            }
+
+            if (keysToRemove.Count > 0)
+            {
+                this.logger.LogInformation("资源热重载：失效 {Count} 个缓存资源", keysToRemove.Count);
             }
         }
 
@@ -172,6 +289,8 @@ namespace ScienceFramework.Resource
                 throw new ObjectDisposedException(nameof(ResourceManager));
             }
 
+            this.ProcessPendingInvalidations();
+
             Type resourceType = typeof(TResource);
             object? loaderObject;
             if (this.loaders.TryGetValue(resourceType, out loaderObject) == false || loaderObject == null)
@@ -239,6 +358,7 @@ namespace ScienceFramework.Resource
             }
 
             this.disposed = true;
+            this.DisableHotReloadCore();
 
             foreach (KeyValuePair<ResourceKey, CacheEntry> pair in this.entries)
             {
@@ -253,6 +373,96 @@ namespace ScienceFramework.Resource
             this.entries.Clear();
             this.fallbacks.Clear();
             this.loaders.Clear();
+        }
+
+        /// <summary>停止并释放文件系统监视器。</summary>
+        private void DisableHotReloadCore()
+        {
+            FileSystemWatcher? current = this.watcher;
+            if (current == null)
+            {
+                this.hotReloadEnabled = false;
+                return;
+            }
+
+            this.watcher = null;
+            this.hotReloadEnabled = false;
+            current.EnableRaisingEvents = false;
+            current.Changed -= this.OnWatcherChanged;
+            current.Created -= this.OnWatcherChanged;
+            current.Deleted -= this.OnWatcherChanged;
+            current.Renamed -= this.OnWatcherRenamed;
+            current.Error -= this.OnWatcherError;
+            current.Dispose();
+        }
+
+        /// <summary>文件变化时只排队路径，不在此线程释放资源。</summary>
+        /// <param name="sender">事件源。</param>
+        /// <param name="eventArgs">文件事件。</param>
+        private void OnWatcherChanged(object sender, FileSystemEventArgs eventArgs)
+        {
+            this.QueueInvalidation(eventArgs.FullPath);
+        }
+
+        /// <summary>重命名时同时失效旧路径和新路径。</summary>
+        /// <param name="sender">事件源。</param>
+        /// <param name="eventArgs">重命名事件。</param>
+        private void OnWatcherRenamed(object sender, RenamedEventArgs eventArgs)
+        {
+            this.QueueInvalidation(eventArgs.OldFullPath);
+            this.QueueInvalidation(eventArgs.FullPath);
+        }
+
+        /// <summary>Watcher 缓冲溢出等错误发生时失效全部缓存。</summary>
+        /// <param name="sender">事件源。</param>
+        /// <param name="eventArgs">错误事件。</param>
+        private void OnWatcherError(object sender, ErrorEventArgs eventArgs)
+        {
+            this.logger.LogWarning(eventArgs.GetException(), "文件监视器发生错误，将失效全部资源缓存。");
+            lock (this.invalidationGate)
+            {
+                this.pendingInvalidations.Add(string.Empty);
+            }
+        }
+
+        /// <summary>把规范化文件路径加入待失效集合。</summary>
+        /// <param name="path">文件或目录路径。</param>
+        private void QueueInvalidation(string path)
+        {
+            string fullPath = Path.GetFullPath(path);
+            lock (this.invalidationGate)
+            {
+                this.pendingInvalidations.Add(fullPath);
+            }
+        }
+
+        /// <summary>判断缓存路径是否命中待失效集合。</summary>
+        /// <param name="cachedPath">缓存绝对路径。</param>
+        /// <param name="invalidatedPaths">待失效路径。</param>
+        /// <returns>需要失效时为 true。</returns>
+        private bool IsInvalidated(string cachedPath, List<string> invalidatedPaths)
+        {
+            for (int index = 0; index < invalidatedPaths.Count; index++)
+            {
+                string invalidatedPath = invalidatedPaths[index];
+                if (invalidatedPath.Length == 0)
+                {
+                    return true;
+                }
+
+                if (string.Equals(cachedPath, invalidatedPath, this.pathComparison))
+                {
+                    return true;
+                }
+
+                string directoryPrefix = invalidatedPath + Path.DirectorySeparatorChar;
+                if (cachedPath.StartsWith(directoryPrefix, this.pathComparison))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -308,6 +518,15 @@ namespace ScienceFramework.Resource
             {
                 this.fullPath = fullPath;
                 this.resourceType = resourceType;
+            }
+
+            /// <summary>缓存文件的绝对路径。</summary>
+            public string FullPath
+            {
+                get
+                {
+                    return this.fullPath;
+                }
             }
 
             /// <summary>判断两个缓存键是否相同。</summary>
