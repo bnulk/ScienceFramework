@@ -3,6 +3,7 @@
     <Project Path="samples/ScienceFramework.Samples.HelloWorld/ScienceFramework.Samples.HelloWorld.csproj" />
     <Project Path="samples/ScienceFramework.Samples.ScienceAtlas/ScienceFramework.Samples.ScienceAtlas.csproj" />
     <Project Path="samples/ScienceFramework.Samples.SimpleCanvas/ScienceFramework.Samples.SimpleCanvas.csproj" />
+    <Project Path="samples/ScienceFramework.Samples.UiGallery/ScienceFramework.Samples.UiGallery.csproj" Id="7b002949-5f79-4b5d-b895-1679a32dfce6" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/ScienceFramework.Core/ScienceFramework.Core.csproj" />

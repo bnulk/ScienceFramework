@@ -9,6 +9,7 @@ namespace ScienceFramework.UI
         private readonly HashSet<string> expandedIds;
         private float offsetY;
         private string selectedId;
+        private int expansionVersion;
 
         /// <summary>创建空树状态。</summary>
         public TreeViewState()
@@ -16,6 +17,7 @@ namespace ScienceFramework.UI
             this.expandedIds = new HashSet<string>(StringComparer.Ordinal);
             this.offsetY = 0.0f;
             this.selectedId = string.Empty;
+            this.expansionVersion = 0;
         }
 
         /// <summary>垂直滚动偏移。</summary>
@@ -24,6 +26,15 @@ namespace ScienceFramework.UI
             get
             {
                 return this.offsetY;
+            }
+        }
+
+        /// <summary>展开集合版本号；每次切换后递增，供应用决定是否重建可见行。</summary>
+        public int ExpansionVersion
+        {
+            get
+            {
+                return this.expansionVersion;
             }
         }
 
@@ -63,10 +74,12 @@ namespace ScienceFramework.UI
             if (this.expandedIds.Contains(id))
             {
                 this.expandedIds.Remove(id);
+                this.expansionVersion = this.expansionVersion + 1;
             }
             else
             {
                 this.expandedIds.Add(id);
+                this.expansionVersion = this.expansionVersion + 1;
             }
         }
 

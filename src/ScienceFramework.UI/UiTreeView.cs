@@ -9,7 +9,7 @@ namespace ScienceFramework.UI
     /// <summary>只绘制传入可见行的虚拟化 TreeView。调用方负责按展开状态展平节点。</summary>
     public static class UiTreeView
     {
-        /// <summary>绘制树并处理滚动、选择和展开箭头。</summary>
+        /// <summary>绘制树并处理滚动、鼠标选择与键盘导航。</summary>
         /// <typeparam name="T">节点数据类型。</typeparam>
         /// <param name="ui">UI 上下文。</param>
         /// <param name="canvas">画布。</param>
@@ -66,11 +66,16 @@ namespace ScienceFramework.UI
 
             float contentHeight = visibleRows.Count * rowHeight;
             ui.PushId("viewport");
-            UiInteraction viewportInteraction = ui.Interact(bounds, false);
+            UiInteraction viewportInteraction = ui.Interact(bounds, true);
             ui.PopId();
             if (viewportInteraction.IsHot && ui.Input.WheelDelta != 0.0f)
             {
                 state.SetOffsetY(state.OffsetY - ui.Input.WheelDelta * 32.0f, contentHeight, bounds.Height);
+            }
+
+            if (viewportInteraction.IsFocused && ui.Input.HasKeyboardFocus)
+            {
+                ProcessKeyboard(ui, bounds, state, visibleRows, rowHeight, contentHeight);
             }
 
             state.SetOffsetY(state.OffsetY, contentHeight, bounds.Height);
@@ -96,9 +101,9 @@ namespace ScienceFramework.UI
                     ui.PushId(row.Id);
                     try
                     {
-                        UiInteraction interaction = ui.Interact(rowBounds, true);
+                        UiInteraction interaction = ui.Interact(rowBounds, false);
                         bool expanded = state.IsExpanded(row.Id);
-                        if (interaction.WasClicked || interaction.WasActivated)
+                        if (interaction.WasClicked)
                         {
                             Vector2 mouse = ui.Input.MousePosition;
                             float arrowSize = MathF.Max(8.0f, MathF.Min(14.0f, rowBounds.Height - 8.0f));
@@ -131,6 +136,152 @@ namespace ScienceFramework.UI
             }
 
             DrawScrollBar(ui, canvas, bounds, state.OffsetY, contentHeight);
+        }
+
+        /// <summary>处理方向键、分页键和树的左/右展开语义。</summary>
+        private static void ProcessKeyboard<T>(
+            UiContext ui,
+            RectF bounds,
+            TreeViewState state,
+            IReadOnlyList<TreeViewRow<T>> visibleRows,
+            float rowHeight,
+            float contentHeight)
+        {
+            if (visibleRows.Count == 0)
+            {
+                return;
+            }
+
+            int index = FindSelectedIndex(state, visibleRows);
+            int page = Math.Max(1, (int)MathF.Floor(bounds.Height / rowHeight) - 1);
+            if (ui.Input.WasKeyPressed(KeyCode.Down))
+            {
+                index = index < 0 ? 0 : index + 1;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.Up))
+            {
+                index = index < 0 ? visibleRows.Count - 1 : index - 1;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.PageDown))
+            {
+                index = index < 0 ? 0 : index + page;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.PageUp))
+            {
+                index = index < 0 ? visibleRows.Count - 1 : index - page;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.Home))
+            {
+                index = 0;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.End))
+            {
+                index = visibleRows.Count - 1;
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.Left))
+            {
+                if (index >= 0)
+                {
+                    TreeViewRow<T> current = visibleRows[index];
+                    if (current.HasChildren && state.IsExpanded(current.Id))
+                    {
+                        state.ToggleExpanded(current.Id);
+                    }
+                    else if (current.Depth > 0)
+                    {
+                        index = FindParentIndex(visibleRows, index, current.Depth);
+                    }
+                }
+
+                if (index < 0)
+                {
+                    return;
+                }
+            }
+            else if (ui.Input.WasKeyPressed(KeyCode.Right))
+            {
+                if (index < 0)
+                {
+                    index = 0;
+                }
+                else
+                {
+                    TreeViewRow<T> current = visibleRows[index];
+                    if (current.HasChildren)
+                    {
+                        if (state.IsExpanded(current.Id) == false)
+                        {
+                            state.ToggleExpanded(current.Id);
+                        }
+                        else if (index + 1 < visibleRows.Count && visibleRows[index + 1].Depth > current.Depth)
+                        {
+                            index = index + 1;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                return;
+            }
+
+            if (index < 0)
+            {
+                index = 0;
+            }
+            else if (index >= visibleRows.Count)
+            {
+                index = visibleRows.Count - 1;
+            }
+
+            state.Select(visibleRows[index].Id);
+            EnsureVisible(state, index, rowHeight, contentHeight, bounds.Height);
+        }
+
+        /// <summary>查找当前选中节点在可见行中的下标。</summary>
+        private static int FindSelectedIndex<T>(TreeViewState state, IReadOnlyList<TreeViewRow<T>> visibleRows)
+        {
+            for (int index = 0; index < visibleRows.Count; index++)
+            {
+                if (string.Equals(visibleRows[index].Id, state.SelectedId, StringComparison.Ordinal))
+                {
+                    return index;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>查找指定行的父节点可见行下标。</summary>
+        private static int FindParentIndex<T>(IReadOnlyList<TreeViewRow<T>> visibleRows, int index, int depth)
+        {
+            for (int parentIndex = index - 1; parentIndex >= 0; parentIndex--)
+            {
+                if (visibleRows[parentIndex].Depth < depth)
+                {
+                    return parentIndex;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>调整滚动偏移，使指定可见行完整进入视口。</summary>
+        private static void EnsureVisible(TreeViewState state, int index, float rowHeight, float contentHeight, float viewportHeight)
+        {
+            float rowTop = index * rowHeight;
+            float rowBottom = rowTop + rowHeight;
+            float offset = state.OffsetY;
+            if (rowTop < offset)
+            {
+                offset = rowTop;
+            }
+            else if (rowBottom > offset + viewportHeight)
+            {
+                offset = rowBottom - viewportHeight;
+            }
+
+            state.SetOffsetY(offset, contentHeight, viewportHeight);
         }
 
         /// <summary>绘制垂直滚动条。</summary>

@@ -59,7 +59,7 @@ namespace ScienceFramework.UI
         /// <exception cref="ArgumentNullException">任一依赖为 null 时抛出。</exception>
         /// <exception cref="ArgumentOutOfRangeException">视口或 DPI 非法时抛出。</exception>
         public UiContext(Canvas canvas, InputState input, Vector2 viewportSize, float dpiScale)
-            : this(canvas, input, viewportSize, dpiScale, UiTheme.Light)
+            : this(canvas, input, viewportSize, dpiScale, UiTheme.Light, new TextInputState())
         {
         }
 
@@ -74,6 +74,32 @@ namespace ScienceFramework.UI
         /// <exception cref="ArgumentNullException">任一依赖或主题为 null 时抛出。</exception>
         /// <exception cref="ArgumentOutOfRangeException">视口或 DPI 非法时抛出。</exception>
         public UiContext(Canvas canvas, InputState input, Vector2 viewportSize, float dpiScale, UiTheme theme)
+            : this(canvas, input, viewportSize, dpiScale, theme, new TextInputState())
+        {
+        }
+
+        /// <summary>
+        /// 创建 UI 上下文，并注入平台宿主维护的文本输入状态。
+        /// <para>
+        /// 传入宿主实例后，输入法的预编辑与上屏文本才能直接进入文本框。
+        /// 无窗口或测试环境可传入独立的 <see cref="TextInputState"/>。
+        /// </para>
+        /// </summary>
+        /// <param name="canvas">绘制画布。</param>
+        /// <param name="input">当前输入快照。</param>
+        /// <param name="viewportSize">UI 视口逻辑尺寸。</param>
+        /// <param name="dpiScale">DPI 缩放比例，必须大于 0。</param>
+        /// <param name="theme">初始主题。</param>
+        /// <param name="textInput">文本输入状态。</param>
+        /// <exception cref="ArgumentNullException">任一依赖、主题或文本输入状态为 null 时抛出。</exception>
+        /// <exception cref="ArgumentOutOfRangeException">视口或 DPI 非法时抛出。</exception>
+        public UiContext(
+            Canvas canvas,
+            InputState input,
+            Vector2 viewportSize,
+            float dpiScale,
+            UiTheme theme,
+            TextInputState textInput)
         {
             if (canvas == null)
             {
@@ -100,12 +126,17 @@ namespace ScienceFramework.UI
                 throw new ArgumentNullException(nameof(theme));
             }
 
+            if (textInput == null)
+            {
+                throw new ArgumentNullException(nameof(textInput));
+            }
+
             this.canvas = canvas;
             this.input = input;
             this.viewport = new RectF(0.0f, 0.0f, viewportSize.X, viewportSize.Y);
             this.dpiScale = dpiScale;
             this.theme = theme;
-            this.textInput = new TextInputState();
+            this.textInput = textInput;
             this.clipboard = NullClipboard.Instance;
             this.idStack = new Stack<ulong>();
             this.zStack = new Stack<float>();
@@ -116,7 +147,6 @@ namespace ScienceFramework.UI
             this.previousTabOrder = new List<ulong>();
             this.currentTabOrder = new List<ulong>();
         }
-
         /// <summary>UI 视口逻辑尺寸。</summary>
         public Vector2 ViewportSize
         {

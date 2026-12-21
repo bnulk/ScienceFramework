@@ -72,6 +72,42 @@ namespace ScienceFramework.UI
                 state.SetRatio(state.Ratio + delta / extent);
             }
 
+            if (interaction.IsFocused && ui.Input.HasKeyboardFocus)
+            {
+                float keyboardStep = 0.02f;
+                if (axis == UiAxis.Vertical)
+                {
+                    if (ui.Input.WasKeyPressed(KeyCode.Left))
+                    {
+                        state.SetRatio(state.Ratio - keyboardStep);
+                    }
+                    else if (ui.Input.WasKeyPressed(KeyCode.Right))
+                    {
+                        state.SetRatio(state.Ratio + keyboardStep);
+                    }
+                }
+                else
+                {
+                    if (ui.Input.WasKeyPressed(KeyCode.Up))
+                    {
+                        state.SetRatio(state.Ratio - keyboardStep);
+                    }
+                    else if (ui.Input.WasKeyPressed(KeyCode.Down))
+                    {
+                        state.SetRatio(state.Ratio + keyboardStep);
+                    }
+                }
+
+                if (ui.Input.WasKeyPressed(KeyCode.Home))
+                {
+                    state.SetRatio(state.MinimumRatio);
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.End))
+                {
+                    state.SetRatio(state.MaximumRatio);
+                }
+            }
+
             SplitterLayout layout = CalculateLayout(bounds, state.Ratio, axis, thickness);
             Color fill = ui.Theme.Palette.ControlBackground;
             if (interaction.IsActive)

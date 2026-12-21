@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScienceFramework.Core\ScienceFramework.Core.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Data\ScienceFramework.Data.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Graphics\ScienceFramework.Graphics.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Input\ScienceFramework.Input.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Platform.SDL\ScienceFramework.Platform.SDL.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Resource\ScienceFramework.Resource.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.UI\ScienceFramework.UI.csproj" />
+    <ProjectReference Include="..\ScienceFramework.Samples.HelloWorld\ScienceFramework.Samples.HelloWorld.csproj" />
+    <ProjectReference Include="..\ScienceFramework.Samples.ScienceAtlas\ScienceFramework.Samples.ScienceAtlas.csproj" />
+    <ProjectReference Include="..\ScienceFramework.Samples.SimpleCanvas\ScienceFramework.Samples.SimpleCanvas.csproj" />
+  </ItemGroup>
+
+</Project>

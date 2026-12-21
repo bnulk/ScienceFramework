@@ -42,10 +42,40 @@ namespace ScienceFramework.UI
                 throw new ArgumentOutOfRangeException(nameof(contentHeight), contentHeight, "内容高度不能为负数。");
             }
 
-            UiInteraction interaction = ui.Interact(bounds, false);
+            UiInteraction interaction = ui.Interact(bounds, true);
             if (interaction.IsHot && ui.Input.WheelDelta != 0.0f)
             {
                 state.OffsetY = state.OffsetY - ui.Input.WheelDelta * 32.0f;
+            }
+
+            if (interaction.IsFocused && ui.Input.HasKeyboardFocus)
+            {
+                float lineStep = ui.Theme.Metrics.RowHeight;
+                float pageStep = bounds.Height * 0.9f;
+                if (ui.Input.WasKeyPressed(KeyCode.Up))
+                {
+                    state.OffsetY = state.OffsetY - lineStep;
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.Down))
+                {
+                    state.OffsetY = state.OffsetY + lineStep;
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.PageUp))
+                {
+                    state.OffsetY = state.OffsetY - pageStep;
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.PageDown))
+                {
+                    state.OffsetY = state.OffsetY + pageStep;
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.Home))
+                {
+                    state.OffsetY = 0.0f;
+                }
+                else if (ui.Input.WasKeyPressed(KeyCode.End))
+                {
+                    state.OffsetY = contentHeight;
+                }
             }
 
             state.Clamp(contentHeight, bounds.Height);
