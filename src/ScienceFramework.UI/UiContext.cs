@@ -30,6 +30,8 @@ namespace ScienceFramework.UI
         private readonly RectF viewport;
         private readonly float dpiScale;
         private UiTheme theme;
+        private readonly TextInputState textInput;
+        private IClipboard clipboard;
         private readonly Stack<ulong> idStack;
         private readonly Stack<float> zStack;
         private readonly Stack<RectF> clipStack;
@@ -103,6 +105,8 @@ namespace ScienceFramework.UI
             this.viewport = new RectF(0.0f, 0.0f, viewportSize.X, viewportSize.Y);
             this.dpiScale = dpiScale;
             this.theme = theme;
+            this.textInput = new TextInputState();
+            this.clipboard = NullClipboard.Instance;
             this.idStack = new Stack<ulong>();
             this.zStack = new Stack<float>();
             this.clipStack = new Stack<RectF>();
@@ -148,6 +152,44 @@ namespace ScienceFramework.UI
                 }
 
                 this.theme = value;
+            }
+        }
+
+        /// <summary>当前输入快照，供控件读取键盘、鼠标和滚轮。</summary>
+        public InputState Input
+        {
+            get
+            {
+                return this.input;
+            }
+        }
+
+        /// <summary>文本输入状态，供 TextBox 读取 IME 预编辑与上屏文本。</summary>
+        public TextInputState TextInput
+        {
+            get
+            {
+                return this.textInput;
+            }
+        }
+
+        /// <summary>文本剪贴板；默认使用 NullClipboard，可在应用启动时替换。</summary>
+        /// <exception cref="ArgumentNullException">赋值为 null 时抛出。</exception>
+        public IClipboard Clipboard
+        {
+            get
+            {
+                return this.clipboard;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(this.Clipboard));
+                }
+
+                this.clipboard = value;
             }
         }
 

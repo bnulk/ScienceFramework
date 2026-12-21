@@ -144,6 +144,7 @@ namespace ScienceFramework.Platform.SDL
         public void PumpEvents()
         {
             this.input.BeginFrame();
+            this.textInput.BeginFrame();
             if (this.window == null)
             {
                 return;
@@ -285,6 +286,7 @@ namespace ScienceFramework.Platform.SDL
                 if (committedText != null && committedText.Length > 0)
                 {
                     this.textInput.Clear();
+                    this.textInput.AppendCommittedText(committedText);
                     this.eventBus.Publish(new TextInputEvent(committedText));
                 }
 

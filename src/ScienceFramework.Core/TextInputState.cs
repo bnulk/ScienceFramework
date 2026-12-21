@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace ScienceFramework.Core
 {
@@ -21,6 +22,7 @@ namespace ScienceFramework.Core
         private int compositionLength;
         private string[] candidates;
         private int selectedCandidateIndex;
+        private readonly StringBuilder committedText;
 
         /// <summary>
         /// 创建空状态：没有预编辑串与候选词。
@@ -32,6 +34,44 @@ namespace ScienceFramework.Core
             this.compositionLength = 0;
             this.candidates = Array.Empty<string>();
             this.selectedCandidateIndex = -1;
+            this.committedText = new StringBuilder();
+        }
+
+        /// <summary>本帧已上屏、尚未被界面消费的文本。</summary>
+        public string CommittedText
+        {
+            get
+            {
+                return this.committedText.ToString();
+            }
+        }
+
+        /// <summary>开始新的一帧：清空已上屏文本，保留输入法预编辑状态。</summary>
+        public void BeginFrame()
+        {
+            this.committedText.Clear();
+        }
+
+        /// <summary>追加一段已上屏文本，供本帧界面消费。</summary>
+        /// <param name="text">已上屏文本，不能为 null。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="text"/> 为 null 时抛出。</exception>
+        public void AppendCommittedText(string text)
+        {
+            if (text == null)
+            {
+                throw new ArgumentNullException(nameof(text));
+            }
+
+            this.committedText.Append(text);
+        }
+
+        /// <summary>取走并清空本帧已上屏文本。</summary>
+        /// <returns>已上屏文本。</returns>
+        public string TakeCommittedText()
+        {
+            string result = this.committedText.ToString();
+            this.committedText.Clear();
+            return result;
         }
 
         /// <summary>当前预编辑串（输入法尚未上屏的文本）；为空表示没有正在输入。</summary>
