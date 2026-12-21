@@ -11,6 +11,7 @@
     <Project Path="src/ScienceFramework.Graphics/ScienceFramework.Graphics.csproj" />
     <Project Path="src/ScienceFramework.Input/ScienceFramework.Input.csproj" />
     <Project Path="src/ScienceFramework.Platform.SDL/ScienceFramework.Platform.SDL.csproj" />
+    <Project Path="src/ScienceFramework.Plotting/ScienceFramework.Plotting.csproj" Id="79772b61-d314-4db7-a10a-d17aee9bf8c8" />
     <Project Path="src/ScienceFramework.Resource/ScienceFramework.Resource.csproj" />
     <Project Path="src/ScienceFramework.UI/ScienceFramework.UI.csproj" />
   </Folder>
