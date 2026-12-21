@@ -59,11 +59,12 @@ namespace ScienceFramework.Plotting
             }
 
             RenderCounters counters = new RenderCounters();
+            List<MapPolygonFeature> polygonCandidates = new List<MapPolygonFeature>();
             canvas.FillRectangle(viewport.ScreenBounds, options.BackgroundColor);
             canvas.PushClip(viewport.ScreenBounds);
             try
             {
-                DrawPolygonLayers(canvas, viewport, layers, options, counters);
+                DrawPolygonLayers(canvas, viewport, layers, options, polygonCandidates, counters);
                 DrawLineLayers(canvas, viewport, layers, counters);
                 DrawPointLayers(canvas, viewport, layers, options, counters);
             }
@@ -146,6 +147,7 @@ namespace ScienceFramework.Plotting
             MapViewport viewport,
             IReadOnlyList<MapLayer> layers,
             Map2DOptions options,
+            List<MapPolygonFeature> candidates,
             RenderCounters counters)
         {
             for (int layerIndex = 0; layerIndex < layers.Count; layerIndex++)
@@ -165,9 +167,31 @@ namespace ScienceFramework.Plotting
 
                 counters.LayersDrawn = counters.LayersDrawn + 1;
                 MapPolygonLayer polygonLayer = (MapPolygonLayer)layer;
-                for (int featureIndex = 0; featureIndex < polygonLayer.Features.Count; featureIndex++)
+                bool useSpatialIndex = polygonLayer.HasSpatialIndexFor(viewport.Projection);
+                if (useSpatialIndex)
                 {
-                    if (DrawPolygonFeature(canvas, viewport, polygonLayer, polygonLayer.Features[featureIndex]))
+                    polygonLayer.QueryVisibleFeatures(viewport, candidates);
+                }
+                else
+                {
+                    candidates.Clear();
+                    for (int index = 0; index < polygonLayer.Features.Count; index++)
+                    {
+                        candidates.Add(polygonLayer.Features[index]);
+                    }
+                }
+
+                int candidateCount = candidates.Count;
+                int stride = 1;
+                if (candidateCount > options.MaximumPolygonRenderingBudget)
+                {
+                    stride = (int)Math.Ceiling((double)candidateCount / options.MaximumPolygonRenderingBudget);
+                    counters.FeaturesSkippedByBudget = counters.FeaturesSkippedByBudget + (candidateCount - (int)Math.Ceiling((double)candidateCount / stride));
+                }
+
+                for (int candidateIndex = 0; candidateIndex < candidateCount; candidateIndex += stride)
+                {
+                    if (DrawPolygonFeature(canvas, viewport, polygonLayer, options, candidates[candidateIndex]))
                     {
                         counters.PolygonsDrawn = counters.PolygonsDrawn + 1;
                     }
@@ -178,7 +202,6 @@ namespace ScienceFramework.Plotting
                 }
             }
         }
-
         /// <summary>绘制所有可见线图层。</summary>
         private static void DrawLineLayers(
             Canvas canvas,
@@ -266,6 +289,7 @@ namespace ScienceFramework.Plotting
             Canvas canvas,
             MapViewport viewport,
             MapPolygonLayer layer,
+            Map2DOptions options,
             MapPolygonFeature feature)
         {
             if (layer.FillColor.A == 0 && layer.BorderThickness <= 0.0f)
@@ -281,6 +305,11 @@ namespace ScienceFramework.Plotting
 
             List<Vector2> clipped = MapGeometry.ClipPolygonToRectangle(projected, viewport.ScreenBounds);
             if (clipped.Count < 3)
+            {
+                return false;
+            }
+
+            if (MapGeometry.PolygonArea(clipped) < options.MinimumPolygonScreenArea)
             {
                 return false;
             }
@@ -485,6 +514,9 @@ namespace ScienceFramework.Plotting
             /// <summary>因视口裁剪而未绘制的要素数。</summary>
             public int FeaturesCulled;
 
+            /// <summary>因多边形预算被抽样的候选要素数。</summary>
+            public int FeaturesSkippedByBudget;
+
             /// <summary>实际绘制的点数。</summary>
             public int PointsDrawn;
 
@@ -505,6 +537,7 @@ namespace ScienceFramework.Plotting
                     this.LayersSkippedByLod,
                     this.FeaturesSkippedByLod,
                     this.FeaturesCulled,
+                    this.FeaturesSkippedByBudget,
                     this.PointsDrawn,
                     this.LinesDrawn,
                     this.PolygonsDrawn,

@@ -7,6 +7,7 @@ namespace ScienceFramework.Plotting
         private readonly int layersSkippedByLod;
         private readonly int featuresSkippedByLod;
         private readonly int featuresCulled;
+        private readonly int featuresSkippedByBudget;
         private readonly int pointsDrawn;
         private readonly int linesDrawn;
         private readonly int polygonsDrawn;
@@ -18,6 +19,7 @@ namespace ScienceFramework.Plotting
             int layersSkippedByLod,
             int featuresSkippedByLod,
             int featuresCulled,
+            int featuresSkippedByBudget,
             int pointsDrawn,
             int linesDrawn,
             int polygonsDrawn,
@@ -27,6 +29,7 @@ namespace ScienceFramework.Plotting
             this.layersSkippedByLod = layersSkippedByLod;
             this.featuresSkippedByLod = featuresSkippedByLod;
             this.featuresCulled = featuresCulled;
+            this.featuresSkippedByBudget = featuresSkippedByBudget;
             this.pointsDrawn = pointsDrawn;
             this.linesDrawn = linesDrawn;
             this.polygonsDrawn = polygonsDrawn;
@@ -57,6 +60,15 @@ namespace ScienceFramework.Plotting
             get
             {
                 return this.featuresCulled;
+            }
+        }
+
+        /// <summary>因多边形渲染预算而被跳过的候选要素数量。</summary>
+        public int FeaturesSkippedByBudget
+        {
+            get
+            {
+                return this.featuresSkippedByBudget;
             }
         }
 

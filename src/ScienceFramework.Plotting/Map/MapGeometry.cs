@@ -93,6 +93,28 @@ namespace ScienceFramework.Plotting
             return current;
         }
 
+        /// <summary>计算简单多边形的有向面积绝对值，单位为屏幕像素平方。</summary>
+        /// <param name="polygon">多边形顶点。</param>
+        /// <returns>面积；顶点不足三个时为 0。</returns>
+        internal static float PolygonArea(IReadOnlyList<Vector2> polygon)
+        {
+            if (polygon.Count < 3)
+            {
+                return 0.0f;
+            }
+
+            double twiceArea = 0.0;
+            int previous = polygon.Count - 1;
+            for (int index = 0; index < polygon.Count; index++)
+            {
+                Vector2 first = polygon[previous];
+                Vector2 second = polygon[index];
+                twiceArea += (double)first.X * (double)second.Y - (double)second.X * (double)first.Y;
+                previous = index;
+            }
+
+            return (float)Math.Abs(twiceArea * 0.5);
+        }
         /// <summary>判断点是否落在多边形内部或边界上。</summary>
         /// <param name="point">待测试点。</param>
         /// <param name="polygon">多边形顶点。</param>

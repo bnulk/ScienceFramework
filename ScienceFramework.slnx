@@ -17,6 +17,7 @@
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/ScienceFramework.Benchmarks.Data/ScienceFramework.Benchmarks.Data.csproj" Id="7975995a-79cf-46a4-94c9-7a985f90f3b9" />
+    <Project Path="tools/ScienceFramework.Benchmarks.Plotting/ScienceFramework.Benchmarks.Plotting.csproj" Id="8127a284-425c-475e-801d-49aac8592f35" />
   </Folder>
   <Folder Name="/解决方案项/">
     <File Path="README.md" />
