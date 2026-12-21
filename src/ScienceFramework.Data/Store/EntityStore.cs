@@ -198,7 +198,7 @@ namespace ScienceFramework.Data.Store
                 throw new ArgumentNullException(nameof(query));
             }
 
-            IndexBucket candidate = this.allIds;
+            IndexBucket? candidate = null;
             if (query.TypeId != null)
             {
                 IndexBucket typeBucket = GetBucket(this.types, query.TypeId);
@@ -209,7 +209,8 @@ namespace ScienceFramework.Data.Store
 
                 candidate = typeBucket;
             }
-            else if (query.Name != null)
+
+            if (query.Name != null)
             {
                 IndexBucket nameBucket = GetBucket(this.names, query.Name);
                 if (nameBucket.Count == 0)
@@ -217,17 +218,29 @@ namespace ScienceFramework.Data.Store
                     return new List<EntityStoreItem>(0);
                 }
 
-                candidate = nameBucket;
+                if (candidate == null || nameBucket.Count < candidate.Count)
+                {
+                    candidate = nameBucket;
+                }
             }
-            else if (query.Tags.Count > 0)
+
+            for (int tagIndex = 0; tagIndex < query.Tags.Count; tagIndex++)
             {
-                IndexBucket tagBucket = GetBucket(this.tags, query.Tags[0]);
+                IndexBucket tagBucket = GetBucket(this.tags, query.Tags[tagIndex]);
                 if (tagBucket.Count == 0)
                 {
                     return new List<EntityStoreItem>(0);
                 }
 
-                candidate = tagBucket;
+                if (candidate == null || tagBucket.Count < candidate.Count)
+                {
+                    candidate = tagBucket;
+                }
+            }
+
+            if (candidate == null)
+            {
+                candidate = this.allIds;
             }
 
             List<EntityStoreItem> result = new List<EntityStoreItem>(candidate.Count);
