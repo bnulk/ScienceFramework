@@ -9,4 +9,26 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+	<ItemGroup>
+		<Content Include="..\..\content\fonts\**\*">
+			<Link>content\fonts\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="..\..\content\scienceatlas\v1\**\*">
+			<Link>content\scienceatlas\v1\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScienceFramework.Core\ScienceFramework.Core.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Data\ScienceFramework.Data.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Graphics\ScienceFramework.Graphics.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Input\ScienceFramework.Input.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Platform.SDL\ScienceFramework.Platform.SDL.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Plotting\ScienceFramework.Plotting.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.Resource\ScienceFramework.Resource.csproj" />
+    <ProjectReference Include="..\..\src\ScienceFramework.UI\ScienceFramework.UI.csproj" />
+  </ItemGroup>
+
 </Project>
