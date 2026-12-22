@@ -1,0 +1,3196 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sf:person:x001",
+      "names": {
+        "zh": "玻尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "archive": {
+        "number": "X001",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "大王",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 1,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x002",
+      "names": {
+        "zh": "卢瑟福"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "archive": {
+        "number": "X002",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "大王",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 2,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x003",
+      "names": {
+        "zh": "爱因斯坦"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "archive": {
+        "number": "X003",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "小王",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 3,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x004",
+      "names": {
+        "zh": "哈密顿"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "archive": {
+        "number": "X004",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "小王",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 4,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x005",
+      "names": {
+        "zh": "薛定谔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立波动力学，提出薛定谔方程。"
+      },
+      "archive": {
+        "number": "X005",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 5,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x006",
+      "names": {
+        "zh": "海森堡"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立矩阵力学，提出不确定性原理。"
+      },
+      "archive": {
+        "number": "X006",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 6,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x007",
+      "names": {
+        "zh": "波恩"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出波函数的概率解释。"
+      },
+      "archive": {
+        "number": "X007",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 7,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x008",
+      "names": {
+        "zh": "泡利"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出不相容原理，推动自旋理论的量子力学描述。"
+      },
+      "archive": {
+        "number": "X008",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 8,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x009",
+      "names": {
+        "zh": "门捷列夫"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立元素周期律和周期表。"
+      },
+      "archive": {
+        "number": "X009",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 9,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x010",
+      "names": {
+        "zh": "玛丽·居里"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "放射性研究先驱，发现钋和镭。"
+      },
+      "archive": {
+        "number": "X010",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 10,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x011",
+      "names": {
+        "zh": "普朗克"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出能量量子假说，开启量子论。"
+      },
+      "archive": {
+        "number": "X011",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 11,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x012",
+      "names": {
+        "zh": "德布罗意"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出物质波假说。"
+      },
+      "archive": {
+        "number": "X012",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "A♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 12,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x013",
+      "names": {
+        "zh": "狄拉克"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立相对论量子力学，提出狄拉克方程。"
+      },
+      "archive": {
+        "number": "X013",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 13,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x014",
+      "names": {
+        "zh": "费米"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展费米–狄拉克统计、费米理论及核物理。"
+      },
+      "archive": {
+        "number": "X014",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 14,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x015",
+      "names": {
+        "zh": "冯·诺伊曼"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "将希尔伯特空间算子理论系统引入量子力学。"
+      },
+      "archive": {
+        "number": "X015",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 15,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x016",
+      "names": {
+        "zh": "洪特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "洪特规则、原子光谱和分子轨道理论的重要贡献者。"
+      },
+      "archive": {
+        "number": "X016",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 16,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x017",
+      "names": {
+        "zh": "伽罗瓦"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "创立群论的重要基础，为现代数学结构提供根基。"
+      },
+      "archive": {
+        "number": "X017",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 17,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x018",
+      "names": {
+        "zh": "慕利肯"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "分子轨道理论的重要奠基者，发展分子光谱研究。"
+      },
+      "archive": {
+        "number": "X018",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 18,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:pauling-linus",
+      "names": {
+        "zh": "鲍林",
+        "en": "Linus Pauling"
+      },
+      "born": {
+        "start": "1901-02-28",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1994-08-19",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "化学键理论、杂化轨道和电负性理论的重要代表。"
+      },
+      "archive": {
+        "number": "X019",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 19,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q48983",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:kohn-walter",
+      "names": {
+        "zh": "科恩",
+        "en": "Walter Kohn"
+      },
+      "born": {
+        "start": "1923-03-09",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2016-04-19",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "computational-chemistry",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "Hohenberg–Kohn定理和Kohn–Sham密度泛函理论的核心人物。"
+      },
+      "archive": {
+        "number": "X020",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "K♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 20,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q78510",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:heitler-walter",
+      "names": {
+        "zh": "海特勒",
+        "en": "Walter Heitler"
+      },
+      "born": {
+        "start": "1904-01-02",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1981-11-15",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与伦敦共同建立早期量子化学的价键理论。"
+      },
+      "archive": {
+        "number": "X021",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 21,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q60287",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:london-fritz",
+      "names": {
+        "zh": "伦敦",
+        "en": "Fritz London"
+      },
+      "born": {
+        "start": "1900-03-07",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1954-03-30",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "量子化学、分子间作用及色散力理论的重要奠基者。"
+      },
+      "archive": {
+        "number": "X022",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 22,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q57938",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:fukui-kenichi",
+      "names": {
+        "zh": "福井谦一",
+        "en": "Kenichi Fukui"
+      },
+      "born": {
+        "start": "1918-10-04",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1998-01-09",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "前线轨道理论的重要创立者，发展化学反应理论。"
+      },
+      "archive": {
+        "number": "X023",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 23,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q217734",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:pople-john",
+      "names": {
+        "zh": "约翰·波普尔",
+        "en": "John Pople"
+      },
+      "born": {
+        "start": "1925-10-31",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2004-03-15",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "推动从头算量子化学计算方法和Gaussian软件体系的发展。"
+      },
+      "archive": {
+        "number": "X024",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 24,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q233973",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:slater-john",
+      "names": {
+        "zh": "斯雷特",
+        "en": "John C. Slater"
+      },
+      "born": {
+        "start": "1900-12-22",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1976-07-25",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "原子轨道、行列式方法和电子结构理论的重要人物。"
+      },
+      "archive": {
+        "number": "X025",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 25,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q711519",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:hartree-douglas",
+      "names": {
+        "zh": "哈垂",
+        "en": "Douglas Hartree"
+      },
+      "born": {
+        "start": "1897-03-27",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1958-02-12",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "mathematics",
+        "physics",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "Hartree自洽场方法的创立者。"
+      },
+      "archive": {
+        "number": "X026",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 26,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q451770",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:fock-vladimir",
+      "names": {
+        "zh": "福克",
+        "en": "Vladimir Fock"
+      },
+      "born": {
+        "start": "1898-12-10",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1974-12-27",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "Hartree–Fock方法的重要发展者。"
+      },
+      "archive": {
+        "number": "X027",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 27,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q553176",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:roothaan-clemens",
+      "names": {
+        "zh": "罗汤",
+        "en": "Clemens Roothaan"
+      },
+      "born": {
+        "start": "1918-08-29",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2019-06-17",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "Roothaan–Hall方程的提出者之一，推动基组展开的自洽场计算。"
+      },
+      "archive": {
+        "number": "X028",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "Q♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 28,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q2978871",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:boys-s-francis",
+      "names": {
+        "zh": "Boys",
+        "en": "S. Francis Boys"
+      },
+      "born": {
+        "start": "1911-12-20",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1972-10-16",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "高斯轨道积分方法的关键奠基者，推动现代量子化学计算。"
+      },
+      "archive": {
+        "number": "X029",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 29,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q3471116",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:pulay-peter",
+      "names": {
+        "zh": "Pulay",
+        "en": "Peter Pulay"
+      },
+      "born": {
+        "start": "1941-09-20",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": null,
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出并发展DIIS自洽场加速方法，推动几何优化与电子结构计算。"
+      },
+      "archive": {
+        "number": "X030",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 30,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q7176468",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x031",
+      "names": {
+        "zh": "斯图姆"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "Sturm–Liouville理论的重要创立者，与微分方程谱理论密切相关。"
+      },
+      "archive": {
+        "number": "X031",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 31,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x032",
+      "names": {
+        "zh": "刘维尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "刘维尔定理及微分方程、动力系统数学理论的重要奠基者。"
+      },
+      "archive": {
+        "number": "X032",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 32,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x033",
+      "names": {
+        "zh": "劳厄"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过X射线衍射揭示晶体结构，开创X射线晶体学。"
+      },
+      "archive": {
+        "number": "X033",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 33,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x034",
+      "names": {
+        "zh": "王守竞"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "中国早期理论物理学家，参与原子和分子理论研究。"
+      },
+      "archive": {
+        "number": "X034",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 34,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x035",
+      "names": {
+        "zh": "奥本海默"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "量子力学、理论物理和核物理的重要人物。"
+      },
+      "archive": {
+        "number": "X035",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 35,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x036",
+      "names": {
+        "zh": "约尔当"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "矩阵力学创立者之一，参与量子力学数学体系的建立。"
+      },
+      "archive": {
+        "number": "X036",
+        "group": "108神星",
+        "category": "天罡",
+        "card": "J♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 36,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x037",
+      "names": {
+        "zh": "诺特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "诺特定理将连续对称性与守恒定律联系起来，是现代理论物理的重要数学基础。"
+      },
+      "archive": {
+        "number": "X037",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 37,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x038",
+      "names": {
+        "zh": "朗道"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "理论物理学家，在凝聚态物理、超流、相变等领域作出开创性贡献。"
+      },
+      "archive": {
+        "number": "X038",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 38,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x039",
+      "names": {
+        "zh": "维格纳"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "将群论系统引入量子力学，发展对称性与量子态理论。"
+      },
+      "archive": {
+        "number": "X039",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 39,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x040",
+      "names": {
+        "zh": "外尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对称性、群表示、规范理论和数学物理的重要奠基者。"
+      },
+      "archive": {
+        "number": "X040",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 40,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x041",
+      "names": {
+        "zh": "欧拉"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对数学分析、微分方程、力学和数学物理作出广泛贡献。"
+      },
+      "archive": {
+        "number": "X041",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 41,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x042",
+      "names": {
+        "zh": "拉格朗日"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立分析力学体系，发展变分法和广义坐标方法。"
+      },
+      "archive": {
+        "number": "X042",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 42,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x043",
+      "names": {
+        "zh": "泊松"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "泊松方程、泊松括号和概率论等方面的重要贡献者。"
+      },
+      "archive": {
+        "number": "X043",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 43,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x044",
+      "names": {
+        "zh": "开普勒"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现行星运动三定律，为牛顿力学和天体力学奠定基础。"
+      },
+      "archive": {
+        "number": "X044",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "10♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 44,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x045",
+      "names": {
+        "zh": "高斯"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对数论、数学分析、最小二乘法和数学物理作出奠基性贡献。"
+      },
+      "archive": {
+        "number": "X045",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 45,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x046",
+      "names": {
+        "zh": "柯西"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "严格化数学分析，发展复变函数、积分理论和微分方程理论。"
+      },
+      "archive": {
+        "number": "X046",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 46,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x047",
+      "names": {
+        "zh": "傅里叶"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立傅里叶分析，为波动、热传导和谱分析提供重要工具。"
+      },
+      "archive": {
+        "number": "X047",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 47,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x048",
+      "names": {
+        "zh": "雅可比"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对椭圆函数、矩阵理论、变分法和哈密顿力学作出重要贡献。"
+      },
+      "archive": {
+        "number": "X048",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 48,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x049",
+      "names": {
+        "zh": "罗森塔尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与墨菲合著多原子分子振动群论研究，系统整理点群在分子振动分析中的应用。"
+      },
+      "archive": {
+        "number": "X049",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 49,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x050",
+      "names": {
+        "zh": "墨菲"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与罗森塔尔合作发展多原子分子振动的群论处理。"
+      },
+      "archive": {
+        "number": "X050",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 50,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x051",
+      "names": {
+        "zh": "洛温"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对电子结构理论、正交化方法、电子相关和量子化学计算作出重要贡献。"
+      },
+      "archive": {
+        "number": "X051",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 51,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x052",
+      "names": {
+        "zh": "沙维特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对组态相互作用、电子相关理论和量子化学计算方法作出重要贡献。"
+      },
+      "archive": {
+        "number": "X052",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "9♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 52,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x053",
+      "names": {
+        "zh": "莫塞莱"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过X射线特征谱确立原子序数的物理意义，推动现代周期表建立。"
+      },
+      "archive": {
+        "number": "X053",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 53,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x054",
+      "names": {
+        "zh": "劳伦斯·布拉格"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立X射线晶体结构分析理论，提出布拉格定律。"
+      },
+      "archive": {
+        "number": "X054",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 54,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x055",
+      "names": {
+        "zh": "威廉·亨利·布拉格"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展X射线晶体学实验方法和仪器，与儿子共同获得诺贝尔奖。"
+      },
+      "archive": {
+        "number": "X055",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 55,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x056",
+      "names": {
+        "zh": "德拜"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对分子偶极矩、X射线散射、固体比热和分子结构理论作出重要贡献。"
+      },
+      "archive": {
+        "number": "X056",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 56,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x057",
+      "names": {
+        "zh": "拉比"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展分子束磁共振方法，为核磁共振技术奠定基础。"
+      },
+      "archive": {
+        "number": "X057",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 57,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x058",
+      "names": {
+        "zh": "珀塞尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "参与发现核磁共振现象，推动磁共振技术发展。"
+      },
+      "archive": {
+        "number": "X058",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 58,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x059",
+      "names": {
+        "zh": "朗之万"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对顺磁性理论、磁性和统计物理作出重要贡献。"
+      },
+      "archive": {
+        "number": "X059",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 59,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x060",
+      "names": {
+        "zh": "玻色"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出光子统计方法，经爱因斯坦推广形成玻色–爱因斯坦统计。"
+      },
+      "archive": {
+        "number": "X060",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "8♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 60,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x061",
+      "names": {
+        "zh": "伦琴"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现X射线，开启现代X射线物理与医学成像。"
+      },
+      "archive": {
+        "number": "X061",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 61,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x062",
+      "names": {
+        "zh": "塞曼"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现塞曼效应，揭示磁场对原子光谱的影响。"
+      },
+      "archive": {
+        "number": "X062",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 62,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x063",
+      "names": {
+        "zh": "贝可勒尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现铀盐的自发放射性。"
+      },
+      "archive": {
+        "number": "X063",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 63,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x064",
+      "names": {
+        "zh": "J. J. 汤姆逊"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过阴极射线实验发现电子，揭示原子内部结构。"
+      },
+      "archive": {
+        "number": "X064",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 64,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x065",
+      "names": {
+        "zh": "鲁姆科夫"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "改进感应线圈，提供高电压，是早期放电和真空实验的重要技术基础。"
+      },
+      "archive": {
+        "number": "X065",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 65,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x066",
+      "names": {
+        "zh": "盖斯勒"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展玻璃真空放电管，推动气体放电和光谱实验。"
+      },
+      "archive": {
+        "number": "X066",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 66,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x067",
+      "names": {
+        "zh": "罗兰"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展凹面光栅和精密光谱测量技术。"
+      },
+      "archive": {
+        "number": "X067",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 67,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x068",
+      "names": {
+        "zh": "威尔逊"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发明云室，使带电粒子的径迹能够被直接观察。"
+      },
+      "archive": {
+        "number": "X068",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "7♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 68,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:thomas-llewellyn",
+      "names": {
+        "zh": "托马斯",
+        "en": "Llewellyn Thomas"
+      },
+      "born": {
+        "start": "1903-10-21",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1992-04-20",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "mathematics",
+        "physics",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "独立发展早期电子密度理论，为现代DFT提供先驱性基础。"
+      },
+      "archive": {
+        "number": "X069",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 69,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q93002",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:hohenberg-pierre",
+      "names": {
+        "zh": "霍恩伯格",
+        "en": "Pierre Hohenberg"
+      },
+      "born": {
+        "start": "1934-10-03",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2017-12-15",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与科恩共同提出Hohenberg–Kohn定理，奠定现代DFT的理论基础。"
+      },
+      "archive": {
+        "number": "X070",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 70,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q833685",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:sham-lu-jeu",
+      "names": {
+        "zh": "沈吕九",
+        "en": "Lu Jeu Sham"
+      },
+      "born": {
+        "start": "1938-04-28",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": null,
+      "fields": [
+        "physics",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与科恩共同发展Kohn–Sham方法，建立现代DFT的实际计算框架。"
+      },
+      "archive": {
+        "number": "X071",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 71,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q1872743",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:becke-axel",
+      "names": {
+        "zh": "贝克",
+        "en": "Axel D. Becke"
+      },
+      "born": {
+        "start": "1953-06-10",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2025-10-23",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展重要交换泛函和杂化泛函，推动现代DFT计算方法。"
+      },
+      "archive": {
+        "number": "X072",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 72,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q96596",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x073",
+      "names": {
+        "zh": "海莱拉斯"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过显式包含电子间距离的波函数研究氦原子，推动电子相关理论。"
+      },
+      "archive": {
+        "number": "X073",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 73,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x074",
+      "names": {
+        "zh": "内斯贝特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对多电子波函数、组态相互作用和电子结构计算作出重要贡献。"
+      },
+      "archive": {
+        "number": "X074",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 74,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:shull-harrison",
+      "names": {
+        "zh": "舒尔",
+        "en": "Harrison Shull"
+      },
+      "born": {
+        "start": "1923-08-17",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "2003-07-28",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "早期从头算量子化学和多电子波函数理论的重要研究者。"
+      },
+      "archive": {
+        "number": "X075",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 75,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q6175290",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:yang-weitao",
+      "names": {
+        "zh": "杨伟涛",
+        "en": "Weitao Yang"
+      },
+      "born": {
+        "start": "1961-03-31",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": null,
+      "fields": [
+        "chemistry",
+        "computational-chemistry",
+        "density-functional-theory"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对密度泛函理论、电子相关和现代电子结构方法作出重要贡献。"
+      },
+      "archive": {
+        "number": "X076",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "6♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 76,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q7980418",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x077",
+      "names": {
+        "zh": "索末菲"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发展旧量子论，引入精细结构和更复杂的量子化条件。"
+      },
+      "archive": {
+        "number": "X077",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 77,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x078",
+      "names": {
+        "zh": "布洛赫"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立晶体周期势场中的电子波函数理论，提出布洛赫定理。"
+      },
+      "archive": {
+        "number": "X078",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 78,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x079",
+      "names": {
+        "zh": "斯特恩"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过分子束实验推动原子磁矩和空间量子化研究。"
+      },
+      "archive": {
+        "number": "X079",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 79,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x080",
+      "names": {
+        "zh": "盖拉赫"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与斯特恩合作完成斯特恩–盖拉赫实验。"
+      },
+      "archive": {
+        "number": "X080",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 80,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x081",
+      "names": {
+        "zh": "乌伦贝克"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与高斯密特共同提出电子自旋假说。"
+      },
+      "archive": {
+        "number": "X081",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 81,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x082",
+      "names": {
+        "zh": "高斯密特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与乌伦贝克共同提出电子自旋，推动原子光谱理论发展。"
+      },
+      "archive": {
+        "number": "X082",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 82,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x083",
+      "names": {
+        "zh": "莫勒"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与普勒赛特共同提出Møller–Plesset微扰理论。"
+      },
+      "archive": {
+        "number": "X083",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 83,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:plesset-milton",
+      "names": {
+        "zh": "普勒赛特",
+        "en": "Milton S. Plesset"
+      },
+      "born": {
+        "start": "1908-02-07",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1991-02-19",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与莫勒共同建立微扰理论框架，形成MP系列电子结构计算方法。"
+      },
+      "archive": {
+        "number": "X084",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "5♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 84,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q537705",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:huckel-erich",
+      "names": {
+        "zh": "休克尔",
+        "en": "Erich Hückel"
+      },
+      "born": {
+        "start": "1896-08-09",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1980-02-16",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "chemistry",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立休克尔分子轨道理论，推动共轭分子电子结构研究。"
+      },
+      "archive": {
+        "number": "X085",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 85,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q61314",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x086",
+      "names": {
+        "zh": "杜瓦"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "推动分子轨道理论与半经验量子化学方法的发展。"
+      },
+      "archive": {
+        "number": "X086",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 86,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x087",
+      "names": {
+        "zh": "帕尔"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "现代密度泛函理论的重要推动者，发展概念DFT和化学反应性理论。"
+      },
+      "archive": {
+        "number": "X087",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 87,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:lennard-jones-john",
+      "names": {
+        "zh": "伦纳德-琼斯",
+        "en": "John Lennard-Jones"
+      },
+      "born": {
+        "start": "1894-10-27",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1954-11-01",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "对分子轨道理论、分子间作用势和量子化学作出重要贡献。"
+      },
+      "archive": {
+        "number": "X088",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 88,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q983380",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x089",
+      "names": {
+        "zh": "克劳修斯"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立热力学第二定律的经典表述，提出熵概念。"
+      },
+      "archive": {
+        "number": "X089",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 89,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:hellmann-hans",
+      "names": {
+        "zh": "赫尔曼",
+        "en": "Hans Hellmann"
+      },
+      "born": {
+        "start": "1903-10-14",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": {
+        "start": "1938-05-29",
+        "end": null,
+        "certainty": "exact"
+      },
+      "fields": [
+        "physics",
+        "quantum-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与Hellmann–Feynman定理相关的重要理论人物，推动原子和分子计算理论发展。"
+      },
+      "archive": {
+        "number": "X090",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 90,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q89754",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:hoffmann-roald",
+      "names": {
+        "zh": "霍夫曼",
+        "en": "Roald Hoffmann"
+      },
+      "born": {
+        "start": "1937-07-18",
+        "end": null,
+        "certainty": "exact"
+      },
+      "died": null,
+      "fields": [
+        "chemistry",
+        "computational-chemistry"
+      ],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与伍德沃德共同提出Woodward–Hoffmann规则，发展分子轨道和化学反应理论。"
+      },
+      "archive": {
+        "number": "X091",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 91,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:wikidata-q273279",
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "partial"
+    },
+    {
+      "id": "sf:person:x092",
+      "names": {
+        "zh": "小谷"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "参与早期分子积分计算研究，推动分子能量计算所需积分方法与数据整理。"
+      },
+      "archive": {
+        "number": "X092",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "4♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 92,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x093",
+      "names": {
+        "zh": "沃拉斯顿"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "早期观察太阳光谱暗线，推动光谱研究。"
+      },
+      "archive": {
+        "number": "X093",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 93,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x094",
+      "names": {
+        "zh": "夫琅和费"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "系统研究太阳光谱暗线，发展精密光谱测量技术。"
+      },
+      "archive": {
+        "number": "X094",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 94,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x095",
+      "names": {
+        "zh": "基尔霍夫"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与本生合作发展光谱分析，建立光谱与元素识别之间的联系。"
+      },
+      "archive": {
+        "number": "X095",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 95,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x096",
+      "names": {
+        "zh": "本生"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与基尔霍夫合作发展光谱分析技术。"
+      },
+      "archive": {
+        "number": "X096",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 96,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x097",
+      "names": {
+        "zh": "杨"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过双缝干涉实验揭示光的波动性。"
+      },
+      "archive": {
+        "number": "X097",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 97,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x098",
+      "names": {
+        "zh": "巴耳末"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "提出氢原子可见光谱线的经验公式。"
+      },
+      "archive": {
+        "number": "X098",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 98,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x099",
+      "names": {
+        "zh": "里德伯"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "建立描述原子光谱线规律的里德伯公式。"
+      },
+      "archive": {
+        "number": "X099",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 99,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x100",
+      "names": {
+        "zh": "康普顿"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现康普顿效应，为光子动量提供重要实验依据。"
+      },
+      "archive": {
+        "number": "X100",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "3♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 100,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x101",
+      "names": {
+        "zh": "查德威克"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "发现中子，揭示原子核的重要组成部分。"
+      },
+      "archive": {
+        "number": "X101",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♠",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 101,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x102",
+      "names": {
+        "zh": "玻特"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与贝克尔开展中性穿透辐射实验，为中子发现提供关键前奏。"
+      },
+      "archive": {
+        "number": "X102",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♥",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 102,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x103",
+      "names": {
+        "zh": "约里奥-居里"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与伊伦·居里共同发现人工放射性。"
+      },
+      "archive": {
+        "number": "X103",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♣",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 103,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x104",
+      "names": {
+        "zh": "伊伦·居里"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与约里奥共同发现人工放射性，推动核化学发展。"
+      },
+      "archive": {
+        "number": "X104",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♦",
+        "subdeck": "第一副（玻尔领衔）",
+        "rank": 104,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x105",
+      "names": {
+        "zh": "戴维森"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "通过电子衍射实验验证电子的波动性。"
+      },
+      "archive": {
+        "number": "X105",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♠",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 105,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x106",
+      "names": {
+        "zh": "革末"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "与戴维森合作完成电子衍射实验。"
+      },
+      "archive": {
+        "number": "X106",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♥",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 106,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x107",
+      "names": {
+        "zh": "G. P. 汤姆生"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "独立完成电子衍射实验，验证物质波理论。"
+      },
+      "archive": {
+        "number": "X107",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♣",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 107,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:person:x108",
+      "names": {
+        "zh": "密立根"
+      },
+      "born": null,
+      "died": null,
+      "fields": [],
+      "affiliations": [],
+      "places": [],
+      "summary": {
+        "zh": "精确测量基本电荷，并对光电效应开展重要实验研究。"
+      },
+      "archive": {
+        "number": "X108",
+        "group": "108神星",
+        "category": "地煞",
+        "card": "2♦",
+        "subdeck": "第二副（卢瑟福领衔）",
+        "rank": 108,
+        "status": "卡面【已定】；细节【讨论中】"
+      },
+      "sources": [
+        "sf:source:internal-108-archive"
+      ],
+      "verificationStatus": "archive-only"
+    }
+  ]
+}

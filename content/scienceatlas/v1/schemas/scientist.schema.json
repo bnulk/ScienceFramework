@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ScienceAtlas v1 - scientists file",
+  "title": "ScienceAtlas v1 - scientists file (event-first aggregate)",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "items"],
@@ -15,7 +15,7 @@
     "Entity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "names", "fields", "sources"],
+      "required": ["id", "names", "fields", "affiliations", "sources", "verificationStatus"],
       "properties": {
         "id": { "type": "string", "pattern": "^sf:person:[a-z0-9][a-z0-9-]{0,63}$" },
         "names": { "$ref": "common.schema.json#/$defs/LocalizedText" },
@@ -23,16 +23,21 @@
         "died": { "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }] },
         "fields": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "uniqueItems": true,
-          "description": "Controlled vocabulary is defined in content/scienceatlas/v1/README.md.",
+          "description": "Controlled vocabulary is defined in content/scienceatlas/v1/README.md. Empty is allowed only for archive-only records.",
           "items": { "type": "string", "minLength": 1 }
         },
-        "affiliations": { "$ref": "common.schema.json#/$defs/OrgRefList" },
+        "affiliations": {
+          "type": "array",
+          "description": "Time-bounded affiliations. One row per relationship interval, not one row per year.",
+          "items": { "$ref": "common.schema.json#/$defs/AffiliationRecord" }
+        },
         "places": { "$ref": "common.schema.json#/$defs/PlaceRefList" },
         "summary": { "$ref": "common.schema.json#/$defs/LocalizedText" },
-        "events": { "$ref": "common.schema.json#/$defs/EventRefList" },
-        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+        "archive": { "$ref": "common.schema.json#/$defs/ArchiveRecord" },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" },
+        "verificationStatus": { "$ref": "common.schema.json#/$defs/VerificationStatus" }
       }
     }
   }

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sf:org:university-of-cambridge",
+      "names": {
+        "zh": "剑桥大学",
+        "en": "University of Cambridge"
+      },
+      "summary": {
+        "zh": "英国剑桥的公立研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q35794"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-oxford",
+      "names": {
+        "zh": "牛津大学",
+        "en": "University of Oxford"
+      },
+      "summary": {
+        "zh": "英国牛津的学院制研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q34433"
+      ]
+    },
+    {
+      "id": "sf:org:humboldt-university-of-berlin",
+      "names": {
+        "zh": "柏林洪堡大学",
+        "en": "Humboldt-Universität zu Berlin"
+      },
+      "summary": {
+        "zh": "德国柏林的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q152087"
+      ]
+    },
+    {
+      "id": "sf:org:eth-zurich",
+      "names": {
+        "zh": "苏黎世联邦理工学院",
+        "en": "ETH Zurich"
+      },
+      "summary": {
+        "zh": "瑞士苏黎世的公立研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q11942"
+      ]
+    },
+    {
+      "id": "sf:org:princeton-university",
+      "names": {
+        "zh": "普林斯顿大学",
+        "en": "Princeton University"
+      },
+      "summary": {
+        "zh": "美国新泽西州的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q21578"
+      ]
+    },
+    {
+      "id": "sf:org:harvard-university",
+      "names": {
+        "zh": "哈佛大学",
+        "en": "Harvard University"
+      },
+      "summary": {
+        "zh": "美国马萨诸塞州的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q13371"
+      ]
+    },
+    {
+      "id": "sf:org:royal-society",
+      "names": {
+        "zh": "英国皇家学会",
+        "en": "Royal Society of London"
+      },
+      "summary": {
+        "zh": "英国科学学术团体。"
+      },
+      "kind": "society",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q123885"
+      ]
+    },
+    {
+      "id": "sf:org:french-academy-of-sciences",
+      "names": {
+        "zh": "法国科学院",
+        "en": "French Academy of Sciences"
+      },
+      "summary": {
+        "zh": "法国科学学术机构。"
+      },
+      "kind": "academy",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q188771"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-bologna",
+      "names": {
+        "zh": "博洛尼亚大学",
+        "en": "University of Bologna"
+      },
+      "summary": {
+        "zh": "意大利博洛尼亚的大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q131262"
+      ]
+    },
+    {
+      "id": "sf:org:leiden-university",
+      "names": {
+        "zh": "莱顿大学",
+        "en": "Leiden University"
+      },
+      "summary": {
+        "zh": "荷兰莱顿的公立研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q156598"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-copenhagen",
+      "names": {
+        "zh": "哥本哈根大学",
+        "en": "University of Copenhagen"
+      },
+      "summary": {
+        "zh": "丹麦哥本哈根的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q186285"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-vienna",
+      "names": {
+        "zh": "维也纳大学",
+        "en": "University of Vienna"
+      },
+      "summary": {
+        "zh": "奥地利维也纳的大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q165980"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-edinburgh",
+      "names": {
+        "zh": "爱丁堡大学",
+        "en": "University of Edinburgh"
+      },
+      "summary": {
+        "zh": "英国苏格兰爱丁堡的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q160302"
+      ]
+    },
+    {
+      "id": "sf:org:mit",
+      "names": {
+        "zh": "麻省理工学院",
+        "en": "Massachusetts Institute of Technology"
+      },
+      "summary": {
+        "zh": "美国马萨诸塞州的研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q49108"
+      ]
+    },
+    {
+      "id": "sf:org:university-of-manchester",
+      "names": {
+        "zh": "曼彻斯特大学",
+        "en": "University of Manchester"
+      },
+      "summary": {
+        "zh": "英国曼彻斯特的公立研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q230899"
+      ]
+    },
+    {
+      "id": "sf:org:uc-berkeley",
+      "names": {
+        "zh": "加州大学伯克利分校",
+        "en": "University of California, Berkeley"
+      },
+      "summary": {
+        "zh": "美国加利福尼亚州的公立研究型大学。"
+      },
+      "kind": "university",
+      "founded": null,
+      "dissolved": null,
+      "places": [],
+      "parent": null,
+      "sources": [
+        "sf:source:wikidata-q168756"
+      ]
+    }
+  ]
+}

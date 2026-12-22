@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sf:narrative:spectrum-puzzle",
+      "title": {
+        "zh": "光谱之谜"
+      },
+      "coreQuestion": {
+        "zh": "原子为什么只能发出特定颜色的光？如何从实验事实走向量子理论？"
+      },
+      "threads": [
+        {
+          "id": "sf:thread:spectrum-observation",
+          "title": {
+            "zh": "从白光到光谱线"
+          },
+          "eventIds": [
+            "sf:event:newton-dispersion-1666",
+            "sf:event:fraunhofer-spectral-lines-1814",
+            "sf:event:kirchhoff-spectral-analysis-1859",
+            "sf:event:balmer-formula-1885"
+          ]
+        },
+        {
+          "id": "sf:thread:quantum-response",
+          "title": {
+            "zh": "量子解释"
+          },
+          "eventIds": [
+            "sf:event:planck-quantum-hypothesis-1900",
+            "sf:event:einstein-photoelectric-effect-1905",
+            "sf:event:bohr-atomic-model-1913",
+            "sf:event:schrodinger-wave-mechanics-1926"
+          ]
+        }
+      ],
+      "startEventIds": [
+        "sf:event:newton-dispersion-1666",
+        "sf:event:planck-quantum-hypothesis-1900"
+      ],
+      "terminalEventIds": [
+        "sf:event:balmer-formula-1885",
+        "sf:event:schrodinger-wave-mechanics-1926"
+      ]
+    },
+    {
+      "id": "sf:narrative:chemical-bond-puzzle",
+      "title": {
+        "zh": "化学键之谜"
+      },
+      "coreQuestion": {
+        "zh": "原子如何相互作用形成物质世界？如何用量子力学解释化学键？"
+      },
+      "threads": [
+        {
+          "id": "sf:thread:atom-structure",
+          "title": {
+            "zh": "从原子到电子排布"
+          },
+          "eventIds": [
+            "sf:event:democritus-atom-conjecture-bce",
+            "sf:event:dalton-atomic-theory-1808",
+            "sf:event:rutherford-nucleus-1911",
+            "sf:event:lewis-electron-pairing-1916"
+          ]
+        },
+        {
+          "id": "sf:thread:quantum-bonding",
+          "title": {
+            "zh": "量子化学键"
+          },
+          "eventIds": [
+            "sf:event:heitler-london-valence-bond-1927",
+            "sf:event:hund-rules-1925",
+            "sf:event:pauling-valence-bond-1931",
+            "sf:event:mulliken-molecular-orbital-1932"
+          ]
+        }
+      ],
+      "startEventIds": [
+        "sf:event:democritus-atom-conjecture-bce",
+        "sf:event:heitler-london-valence-bond-1927"
+      ],
+      "terminalEventIds": [
+        "sf:event:lewis-electron-pairing-1916",
+        "sf:event:mulliken-molecular-orbital-1932"
+      ]
+    }
+  ]
+}

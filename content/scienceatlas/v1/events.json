@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sf:event:newton-dispersion-1666",
+      "title": {
+        "zh": "牛顿分解白光"
+      },
+      "kind": "experiment",
+      "time": {
+        "start": "1666",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "label": "牛顿"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "通过棱镜把白光分解为不同颜色的光，开启光谱研究。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:fraunhofer-spectral-lines-1814",
+      "title": {
+        "zh": "夫琅和费光谱线"
+      },
+      "kind": "observation",
+      "time": {
+        "start": "1814",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x094"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "在太阳光谱中系统记录暗线，推动光谱成为可测量的实验对象。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:kirchhoff-spectral-analysis-1859",
+      "title": {
+        "zh": "基尔霍夫光谱分析"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1859",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x095"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "建立光谱线与元素组成之间的联系，形成光谱分析方法。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:balmer-formula-1885",
+      "title": {
+        "zh": "巴耳末经验公式"
+      },
+      "kind": "discovery",
+      "time": {
+        "start": "1885",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x098"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "用经验公式描述氢原子可见光谱线，暴露出经典理论无法解释的规律。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:planck-quantum-hypothesis-1900",
+      "title": {
+        "zh": "普朗克量子假说"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1900",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x011"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "提出能量量子化假设，解释黑体辐射中的离散能量交换。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:einstein-photoelectric-effect-1905",
+      "title": {
+        "zh": "爱因斯坦光电效应"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1905",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x003"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "用光量子解释光电效应，推动光的粒子性与量子理论发展。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:bohr-atomic-model-1913",
+      "title": {
+        "zh": "玻尔原子模型"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1913",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x001"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "把量子条件引入原子结构，解释氢原子的离散光谱线。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:schrodinger-wave-mechanics-1926",
+      "title": {
+        "zh": "薛定谔量子力学"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1926",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x005"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "建立波动力学和薛定谔方程，为原子与分子计算提供基础。"
+      },
+      "tags": [
+        "spectrum-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:democritus-atom-conjecture-bce",
+      "title": {
+        "zh": "德谟克利特原子猜测"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "-0400",
+        "end": null,
+        "certainty": "circa"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "label": "德谟克利特"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "提出物质由不可分割的原子构成的哲学猜想。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:dalton-atomic-theory-1808",
+      "title": {
+        "zh": "道尔顿原子论"
+      },
+      "kind": "publication",
+      "time": {
+        "start": "1808",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "label": "道尔顿"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "用原子论解释元素化合与定比定律，使原子成为化学理论对象。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:rutherford-nucleus-1911",
+      "title": {
+        "zh": "卢瑟福原子核"
+      },
+      "kind": "experiment",
+      "time": {
+        "start": "1911",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x002"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "通过散射实验提出原子核模型，改变对原子内部结构的认识。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:lewis-electron-pairing-1916",
+      "title": {
+        "zh": "路易斯电子排布"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1916",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "label": "路易斯"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "提出电子对和八隅体思想，开始用电子结构解释化学键。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:heitler-london-valence-bond-1927",
+      "title": {
+        "zh": "海特勒—伦敦量子解键"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1927",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "co-originator",
+          "entityId": "sf:person:heitler-walter"
+        },
+        {
+          "role": "co-originator",
+          "entityId": "sf:person:london-fritz"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "用量子力学处理氢分子，建立早期价键理论。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:hund-rules-1925",
+      "title": {
+        "zh": "洪特规则"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1925",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x016"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "总结电子在原子轨道中的填充规律，为电子结构分析提供规则。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:pauling-valence-bond-1931",
+      "title": {
+        "zh": "鲍林价键理论"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1931",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:pauling-linus"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "用量子力学和杂化轨道解释共价键，推动化学键理论系统化。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    },
+    {
+      "id": "sf:event:mulliken-molecular-orbital-1932",
+      "title": {
+        "zh": "慕利肯分子轨道"
+      },
+      "kind": "theory",
+      "time": {
+        "start": "1932",
+        "end": null,
+        "certainty": "year-only"
+      },
+      "participants": [
+        {
+          "role": "originator",
+          "entityId": "sf:person:x018"
+        }
+      ],
+      "place": null,
+      "summary": {
+        "zh": "发展分子轨道理论，用离域轨道解释分子电子结构。"
+      },
+      "tags": [
+        "chemical-bond-puzzle"
+      ],
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ],
+      "verificationStatus": "archive-only"
+    }
+  ]
+}

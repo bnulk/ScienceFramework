@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sf:edge:spectrum-newton-fraunhofer",
+      "prerequisiteEventId": "sf:event:newton-dispersion-1666",
+      "dependentEventId": "sf:event:fraunhofer-spectral-lines-1814",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:spectrum-fraunhofer-kirchhoff",
+      "prerequisiteEventId": "sf:event:fraunhofer-spectral-lines-1814",
+      "dependentEventId": "sf:event:kirchhoff-spectral-analysis-1859",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:spectrum-kirchhoff-balmer",
+      "prerequisiteEventId": "sf:event:kirchhoff-spectral-analysis-1859",
+      "dependentEventId": "sf:event:balmer-formula-1885",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:spectrum-planck-einstein",
+      "prerequisiteEventId": "sf:event:planck-quantum-hypothesis-1900",
+      "dependentEventId": "sf:event:einstein-photoelectric-effect-1905",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:spectrum-einstein-bohr",
+      "prerequisiteEventId": "sf:event:einstein-photoelectric-effect-1905",
+      "dependentEventId": "sf:event:bohr-atomic-model-1913",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:spectrum-bohr-schrodinger",
+      "prerequisiteEventId": "sf:event:bohr-atomic-model-1913",
+      "dependentEventId": "sf:event:schrodinger-wave-mechanics-1926",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-democritus-dalton",
+      "prerequisiteEventId": "sf:event:democritus-atom-conjecture-bce",
+      "dependentEventId": "sf:event:dalton-atomic-theory-1808",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-dalton-rutherford",
+      "prerequisiteEventId": "sf:event:dalton-atomic-theory-1808",
+      "dependentEventId": "sf:event:rutherford-nucleus-1911",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-rutherford-lewis",
+      "prerequisiteEventId": "sf:event:rutherford-nucleus-1911",
+      "dependentEventId": "sf:event:lewis-electron-pairing-1916",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-heitler-hund",
+      "prerequisiteEventId": "sf:event:heitler-london-valence-bond-1927",
+      "dependentEventId": "sf:event:hund-rules-1925",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-hund-pauling",
+      "prerequisiteEventId": "sf:event:hund-rules-1925",
+      "dependentEventId": "sf:event:pauling-valence-bond-1931",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    },
+    {
+      "id": "sf:edge:bond-pauling-mulliken",
+      "prerequisiteEventId": "sf:event:pauling-valence-bond-1931",
+      "dependentEventId": "sf:event:mulliken-molecular-orbital-1932",
+      "kind": "requires",
+      "basis": "progression",
+      "sources": [
+        "sf:source:internal-spectrum-chemistry-routes"
+      ]
+    }
+  ]
+}

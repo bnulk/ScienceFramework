@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ScienceAtlas v1 - events file",
+  "title": "ScienceAtlas v1 - events file (event-first)",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "items"],
@@ -15,26 +15,22 @@
     "Entity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "time", "kind", "sources"],
+      "required": ["id", "title", "kind", "time", "participants", "sources", "verificationStatus"],
       "properties": {
         "id": { "type": "string", "pattern": "^sf:event:[a-z0-9][a-z0-9-]{0,63}$" },
         "title": { "$ref": "common.schema.json#/$defs/LocalizedText" },
-        "time": { "$ref": "common.schema.json#/$defs/TimeInterval" },
         "kind": {
-          "enum": [
-            "birth",
-            "death",
-            "discovery",
-            "publication",
-            "appointment",
-            "award",
-            "institution-founding",
-            "correspondence",
-            "other"
-          ]
+          "type": "string",
+          "minLength": 1,
+          "description": "Open event kind vocabulary: observation, experiment, publication, theory, discovery, award, controversy, other..."
         },
-        "people": { "$ref": "common.schema.json#/$defs/PersonRefList" },
-        "organisations": { "$ref": "common.schema.json#/$defs/OrgRefList" },
+        "subtype": { "type": "string", "minLength": 1 },
+        "time": { "anyOf": [{ "$ref": "common.schema.json#/$defs/TimeInterval" }, { "type": "null" }] },
+        "participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/EventParticipant" }
+        },
         "place": {
           "anyOf": [
             { "type": "string", "pattern": "^sf:place:[a-z0-9][a-z0-9-]{0,63}$" },
@@ -42,7 +38,13 @@
           ]
         },
         "summary": { "$ref": "common.schema.json#/$defs/LocalizedText" },
-        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" }
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" },
+        "verificationStatus": { "$ref": "common.schema.json#/$defs/VerificationStatus" }
       }
     }
   }

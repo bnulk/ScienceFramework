@@ -1,19 +1,28 @@
 # ScienceAtlas 数据格式 v1
 
-本目录**只定义结构，不包含数据**。数据文件（`scientists.json` 等）在后续里程碑中逐步填充。
+本目录保存 v1 结构定义和首批可溯源数据。数据以事件为第一实体，科学家与机构作为事件参与者；同时保留科学家档案视图。
 
 ## 文件
 
 | 文件 | 内容 |
 | --- | --- |
-| `schemas/common.schema.json` | 共用值类型：Id、LocalizedText、TimeInterval、引用列表 |
+| `schemas/common.schema.json` | 共用值类型：Id、LocalizedText、TimeInterval、ArchiveRecord、AffiliationRecord、EventParticipant、引用列表 |
 | `schemas/scientist.schema.json` | 科学家 |
 | `schemas/org.schema.json` | 机构（大学、研究所、学会、学院、公司） |
 | `schemas/place.schema.json` | 地点（含坐标与历史名称时段） |
-| `schemas/event.schema.json` | 事件（出生、逝世、发现、发表、任职、获奖、建校……） |
+| `schemas/event.schema.json` | 事件事实与参与者 |
+| `schemas/event_edge.schema.json` | 事件之间的先后、影响、启用和依赖边 |
+| `schemas/narrative.schema.json` | 叙事主题和展示线程 |
 | `schemas/relation.schema.json` | 人物/机构之间的关系边 |
 | `schemas/source.schema.json` | 引用来源 |
 | `schemas/dataset.schema.json` | 可选的合并文件格式（便于整包校验） |
+| `scientists.json` | 全部 108 位科学家（23 位已完成外部初步核对，85 位保留档案信息并留白历史字段） |
+| `organisations.json` | 首批 16 个大学、学会和科学院 |
+| `events.json` | 光谱之谜和化学键之谜两组路线的 16 个事件 |
+| `event_edges.json` | 12 条 `requires + progression` 事件关系边 |
+| `narratives.json` | 2 个叙事主题、4 条展示线程 |
+| `sources.json` | 41 个来源记录（39 个 Wikidata QID + 2 个项目内部来源） |
+| `SOURCES.md` | 来源、授权判断和后续确认清单 |
 
 数据文件一律采用统一信封：
 
@@ -68,17 +77,30 @@
 | `member-of` | from 是 to 的成员 |
 | `employed-by` | from 受雇于 to |
 
-### 6. 字段词表（`scientist.fields`）
+### 6. 档案状态
+
+科学家记录包含 `archive` 对象，保存 108 神星档案的编号、类别、牌面、副别、排名和状态。该对象是项目内部元数据，不是历史事实。
+
+`verificationStatus` 用于区分 `partial`（有 Wikidata 来源和档案信息）与 `archive-only`（只有内部档案信息，历史字段留白）。
+
+## 7. 字段词表（`scientist.fields`）
 
 先保持开放字符串，常用值：
 
 `physics` `chemistry` `mathematics` `astronomy` `biology` `medicine`
 `geology` `philosophy` `engineering` `computer-science` `economics` `psychology`
+`quantum-chemistry` `computational-chemistry` `density-functional-theory`
 
 规模扩大后再收敛为枚举并写入 schema（届时升到 v2）。
 
+## 数据编辑与校验
+
+- 游戏外维护使用 `tools/ScienceFramework.ScienceAtlas.Editor`，启动方式和字段边界见该目录的 README。
+- 编辑器保存前会检查信封、必填字段、枚举和主要交叉引用，并先生成 `.editor-backups/` 时间戳备份。
+- 该检查不是完整的 JSON Schema 引擎；`place` 等尚无独立数据文件的对象目前只检查 id 前缀。
+
 ## 未来要做
 
-- `content/scienceatlas/v1/*.json` 首批数据（每类 3–5 条真实可查条目）
-- 数据校验工具：`ScienceFramework.Data` 中的 schema 校验器 + CI 检查
-- 交叉引用完整性检查（`affiliations` / `places` / `sources` 引用的 id 必须存在）
+- 继续补充事件级一手来源、地点和关系数据
+- 为编辑器补充完整 JSON Schema 校验器 + CI 检查
+- 继续扩展 `affiliations` / `places` / `sources` 等嵌套字段的结构化编辑能力

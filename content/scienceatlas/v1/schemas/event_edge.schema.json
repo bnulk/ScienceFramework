@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScienceAtlas v1 - event relationship edges",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Edge" }
+    }
+  },
+  "$defs": {
+    "Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prerequisiteEventId", "dependentEventId", "kind", "basis"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/EdgeId" },
+        "prerequisiteEventId": { "type": "string", "pattern": "^sf:event:[a-z0-9][a-z0-9-]{0,63}$" },
+        "dependentEventId": { "type": "string", "pattern": "^sf:event:[a-z0-9][a-z0-9-]{0,63}$" },
+        "kind": {
+          "enum": ["precedes", "influences", "enables", "requires", "evidences", "contradicts", "alternative-to"]
+        },
+        "basis": {
+          "enum": ["historical", "narrative", "progression"]
+        },
+        "sources": { "$ref": "common.schema.json#/$defs/SourceRefList" },
+        "condition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "eventIds"],
+          "properties": {
+            "mode": { "enum": ["all", "any"] },
+            "eventIds": { "$ref": "common.schema.json#/$defs/EventRefList" }
+          }
+        },
+        "note": { "$ref": "common.schema.json#/$defs/LocalizedText" }
+      }
+    }
+  }
+}
