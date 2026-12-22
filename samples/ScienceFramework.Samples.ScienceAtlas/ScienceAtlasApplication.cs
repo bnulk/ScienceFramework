@@ -75,6 +75,15 @@ namespace ScienceFramework.Samples.ScienceAtlas
         private float viewportDpiScale;
         private int renderCount;
         private AtlasSelectionKind selectionKind;
+        private string hoveredNodeIdentity;
+        private string keyboardNodeIdentity;
+        private string keyboardEventId;
+        private string pendingTooltipKey;
+        private string pendingTooltipText;
+        private string activeTooltipKey;
+        private RectF? pendingTooltipAnchor;
+        private bool pendingTooltipTarget;
+        private TooltipState tooltipState;
         private string selectedNodeIdentity;
         private string selectedEventId;
 
@@ -106,6 +115,15 @@ namespace ScienceFramework.Samples.ScienceAtlas
             this.baseLayers = new List<MapLayer>();
             this.selectedNodeIdentity = string.Empty;
             this.selectedEventId = string.Empty;
+            this.hoveredNodeIdentity = string.Empty;
+            this.keyboardNodeIdentity = string.Empty;
+            this.keyboardEventId = string.Empty;
+            this.pendingTooltipKey = string.Empty;
+            this.pendingTooltipText = string.Empty;
+            this.activeTooltipKey = string.Empty;
+            this.pendingTooltipAnchor = null;
+            this.pendingTooltipTarget = false;
+            this.tooltipState = new TooltipState();
             this.selectionKind = AtlasSelectionKind.None;
             this.viewportWidth = 0.0f;
             this.viewportHeight = 0.0f;
@@ -308,15 +326,77 @@ namespace ScienceFramework.Samples.ScienceAtlas
             ui.PushId("science-atlas-workspace");
             try
             {
+                this.ResetPendingTooltip();
                 this.DrawHeader(ui, canvas, headerBounds, activeFont, time);
                 this.DrawTimeline(ui, canvas, timelineBounds, activeFont);
                 this.DrawMap(ui, canvas, mapBounds, activeFont);
                 this.DrawInspector(ui, canvas, inspectorBounds, activeFont);
+                this.DrawPendingTooltip(ui, canvas, activeFont, time);
             }
             finally
             {
                 ui.PopId();
             }
+        }
+
+
+        /// <summary>清空本帧待绘制提示。</summary>
+        private void ResetPendingTooltip()
+        {
+            this.pendingTooltipKey = string.Empty;
+            this.pendingTooltipText = string.Empty;
+            this.pendingTooltipAnchor = null;
+            this.pendingTooltipTarget = false;
+        }
+
+        /// <summary>登记本帧唯一的悬停或键盘提示。</summary>
+        private void SetPendingTooltip(string key, string text, RectF anchor)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                throw new ArgumentException("提示键不能为空。", nameof(key));
+            }
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                throw new ArgumentException("提示文字不能为空。", nameof(text));
+            }
+
+            this.pendingTooltipKey = key;
+            this.pendingTooltipText = text;
+            this.pendingTooltipAnchor = anchor;
+            this.pendingTooltipTarget = true;
+        }
+
+        /// <summary>在所有面板之后绘制提示，避免被后续内容覆盖。</summary>
+        private void DrawPendingTooltip(UiContext ui, Canvas canvas, IFont activeFont, FrameTime time)
+        {
+            float deltaSeconds = (float)time.DeltaSeconds;
+            if (this.pendingTooltipTarget == false
+                || this.pendingTooltipText.Length == 0
+                || this.pendingTooltipAnchor.HasValue == false)
+            {
+                this.tooltipState.Update(false, deltaSeconds, 0.25f);
+                return;
+            }
+
+            if (string.Equals(this.activeTooltipKey, this.pendingTooltipKey, StringComparison.Ordinal) == false)
+            {
+                this.activeTooltipKey = this.pendingTooltipKey;
+                this.tooltipState = new TooltipState();
+            }
+
+            RectF anchor = this.pendingTooltipAnchor.GetValueOrDefault();
+            UiTooltip.Draw(
+                ui,
+                canvas,
+                anchor,
+                true,
+                this.tooltipState,
+                this.pendingTooltipText,
+                activeFont,
+                deltaSeconds,
+                0.25f);
         }
 
         /// <summary>
@@ -371,7 +451,7 @@ namespace ScienceFramework.Samples.ScienceAtlas
         }
 
         /// <summary>
-        /// 绘制经纬网底图、参与者节点与节点标签。
+        /// 绘制经纬网底图、参与者节点与节点标签，并处理悬停与键盘焦点。
         /// </summary>
         private void DrawMap(UiContext ui, Canvas canvas, RectF bounds, IFont activeFont)
         {
@@ -396,7 +476,6 @@ namespace ScienceFramework.Samples.ScienceAtlas
                 this.mapViewState = new Map2DViewState(resized, this.mapViewState.Options);
             }
 
-            Map2DViewState viewState = this.mapViewState;
             MapPointLayer nodeLayer = AtlasMapLayerFactory.CreateNodeLayer(this.nodes, this.visibleNodeIds);
             List<MapLayer> layers = new List<MapLayer>(this.baseLayers.Count + 1);
             for (int index = 0; index < this.baseLayers.Count; index++)
@@ -405,12 +484,57 @@ namespace ScienceFramework.Samples.ScienceAtlas
             }
 
             layers.Add(nodeLayer);
-            this.HandleMapInput(bounds, viewState, layers);
 
+            ui.PushId("atlas-map-keyboard");
+            UiInteraction mapInteraction = ui.Interact(bounds, true);
+            ui.PopId();
+
+            Map2DViewState viewState = this.mapViewState;
+            this.HandleMapInput(bounds, viewState, layers);
+            this.HandleMapKeyboard(mapInteraction);
             Map2DViewState activeState = this.mapViewState;
             Map2D.Draw(canvas, activeState.Viewport, layers, activeState.Options);
-            this.DrawMapOverlay(canvas, bounds, activeState.Viewport, activeFont);
-            this.DrawNodeLabels(canvas, bounds, activeState.Viewport, activeFont);
+
+            AtlasMapNode? hoveredNode = null;
+            Vector2 mouse = this.Input.MousePosition;
+            if (bounds.Contains(mouse) && this.Input.HasMouseFocus)
+            {
+                hoveredNode = this.HitTestNode(activeState.Viewport, layers, mouse);
+            }
+
+            if (hoveredNode == null)
+            {
+                this.hoveredNodeIdentity = string.Empty;
+            }
+            else
+            {
+                this.hoveredNodeIdentity = hoveredNode.IdentityKey;
+            }
+
+            bool mapFocused = mapInteraction.IsFocused;
+            this.DrawMapOverlay(canvas, bounds, activeState.Viewport, activeFont, mapFocused);
+            this.DrawNodeLabels(canvas, bounds, activeState.Viewport, activeFont, mapFocused);
+            if (mapFocused)
+            {
+                canvas.DrawRectangle(bounds, 2.0f, ui.Theme.Palette.Focus);
+            }
+
+            AtlasMapNode? tooltipNode = hoveredNode;
+            if (tooltipNode == null && mapFocused && this.keyboardNodeIdentity.Length > 0)
+            {
+                tooltipNode = this.FindNode(this.keyboardNodeIdentity);
+            }
+
+            if (tooltipNode != null)
+            {
+                Vector2 projected = activeState.Viewport.Projection.Project(
+                    new GeoCoordinate(tooltipNode.Longitude, tooltipNode.Latitude));
+                Vector2 screen = activeState.Viewport.ProjectedToScreen(projected);
+                RectF anchor = new RectF(screen.X - 7.0f, screen.Y - 7.0f, 14.0f, 14.0f);
+                string tooltip = tooltipNode.Name + " · " + tooltipNode.ArchiveNumber +
+                    " · " + tooltipNode.EventIds.Count.ToString(CultureInfo.InvariantCulture) + " 个关联事件";
+                this.SetPendingTooltip("node:" + tooltipNode.IdentityKey, tooltip, anchor);
+            }
         }
 
         /// <summary>
@@ -422,16 +546,12 @@ namespace ScienceFramework.Samples.ScienceAtlas
             bool inside = bounds.Contains(mouse) && this.Input.HasMouseFocus;
             if (this.Input.WasMouseButtonPressed(MouseButton.Left) && inside)
             {
-                MapHitResult? hit = Map2D.HitTest(viewState.Viewport, layers, mouse, 8.0f);
+                AtlasMapNode? hitNode = this.HitTestNode(viewState.Viewport, layers, mouse);
                 bool selected = false;
-                if (hit != null)
+                if (hitNode != null)
                 {
-                    AtlasMapNode? node;
-                    if (this.nodeByIdentity.TryGetValue(hit.FeatureId, out node))
-                    {
-                        this.SelectNode(node);
-                        selected = true;
-                    }
+                    this.SelectNode(hitNode);
+                    selected = true;
                 }
 
                 if (selected == false)
@@ -482,10 +602,192 @@ namespace ScienceFramework.Samples.ScienceAtlas
             }
         }
 
+
+        /// <summary>按当前视口命中一个可见地图节点。</summary>
+        private AtlasMapNode? HitTestNode(
+            MapViewport viewport,
+            IReadOnlyList<MapLayer> layers,
+            Vector2 screenPoint)
+        {
+            MapHitResult? hit = Map2D.HitTest(viewport, layers, screenPoint, 8.0f);
+            if (hit == null)
+            {
+                return null;
+            }
+
+            AtlasMapNode? node;
+            if (this.nodeByIdentity.TryGetValue(hit.FeatureId, out node))
+            {
+                return node;
+            }
+
+            return null;
+        }
+
         /// <summary>
-        /// 在地图上绘制标题与数据边界提示。
+        /// 地图获得焦点后，用方向键浏览可见节点，Enter 或 Space 选中。
         /// </summary>
-        private void DrawMapOverlay(Canvas canvas, RectF bounds, MapViewport viewport, IFont activeFont)
+        private void HandleMapKeyboard(UiInteraction interaction)
+        {
+            if (interaction.IsFocused == false)
+            {
+                return;
+            }
+
+            List<AtlasMapNode> navigationNodes = this.BuildNavigationNodes();
+            if (navigationNodes.Count == 0)
+            {
+                this.keyboardNodeIdentity = string.Empty;
+                return;
+            }
+
+            int currentIndex = FindNavigationNodeIndex(navigationNodes, this.keyboardNodeIdentity);
+            if (currentIndex < 0)
+            {
+                currentIndex = FindNavigationNodeIndex(navigationNodes, this.selectedNodeIdentity);
+                if (currentIndex < 0)
+                {
+                    currentIndex = 0;
+                }
+
+                this.keyboardNodeIdentity = navigationNodes[currentIndex].IdentityKey;
+                this.RevealMapNode(navigationNodes[currentIndex]);
+            }
+
+            int nextIndex = currentIndex;
+            if (this.Input.WasKeyPressed(KeyCode.Left) || this.Input.WasKeyPressed(KeyCode.Up))
+            {
+                nextIndex = currentIndex - 1;
+                if (nextIndex < 0)
+                {
+                    nextIndex = navigationNodes.Count - 1;
+                }
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Right) || this.Input.WasKeyPressed(KeyCode.Down))
+            {
+                nextIndex = currentIndex + 1;
+                if (nextIndex >= navigationNodes.Count)
+                {
+                    nextIndex = 0;
+                }
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Home))
+            {
+                nextIndex = 0;
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.End))
+            {
+                nextIndex = navigationNodes.Count - 1;
+            }
+
+            if (nextIndex != currentIndex)
+            {
+                AtlasMapNode nextNode = navigationNodes[nextIndex];
+                this.keyboardNodeIdentity = nextNode.IdentityKey;
+                this.RevealMapNode(nextNode);
+            }
+
+            AtlasMapNode currentNode = navigationNodes[nextIndex];
+            if (this.Input.WasKeyPressed(KeyCode.Enter) || this.Input.WasKeyPressed(KeyCode.Space))
+            {
+                this.SelectNode(currentNode);
+            }
+        }
+
+        /// <summary>构建按经度、纬度稳定排序的可见节点列表。</summary>
+        private List<AtlasMapNode> BuildNavigationNodes()
+        {
+            List<AtlasMapNode> result = new List<AtlasMapNode>(this.visibleNodeIds.Count);
+            for (int index = 0; index < this.nodes.Count; index++)
+            {
+                AtlasMapNode node = this.nodes[index];
+                if (this.visibleNodeIds.Contains(node.IdentityKey))
+                {
+                    result.Add(node);
+                }
+            }
+
+            result.Sort(CompareNavigationNodes);
+            return result;
+        }
+
+        /// <summary>比较两个节点的稳定键盘顺序。</summary>
+        private static int CompareNavigationNodes(AtlasMapNode first, AtlasMapNode second)
+        {
+            int longitudeComparison = first.Longitude.CompareTo(second.Longitude);
+            if (longitudeComparison != 0)
+            {
+                return longitudeComparison;
+            }
+
+            int latitudeComparison = first.Latitude.CompareTo(second.Latitude);
+            if (latitudeComparison != 0)
+            {
+                return latitudeComparison;
+            }
+
+            return string.CompareOrdinal(first.IdentityKey, second.IdentityKey);
+        }
+
+        /// <summary>查找键盘节点在导航列表中的下标。</summary>
+        private static int FindNavigationNodeIndex(IReadOnlyList<AtlasMapNode> navigationNodes, string identityKey)
+        {
+            if (identityKey.Length == 0)
+            {
+                return -1;
+            }
+
+            for (int index = 0; index < navigationNodes.Count; index++)
+            {
+                if (string.Equals(navigationNodes[index].IdentityKey, identityKey, StringComparison.Ordinal))
+                {
+                    return index;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>键盘移动到视口外节点时，将该节点重新移入可见区域。</summary>
+        private void RevealMapNode(AtlasMapNode node)
+        {
+            Map2DViewState? state = this.mapViewState;
+            if (state == null)
+            {
+                return;
+            }
+
+            GeoCoordinate coordinate = new GeoCoordinate(node.Longitude, node.Latitude);
+            Vector2 screen = state.Viewport.GeoToScreen(coordinate);
+            RectF bounds = state.Viewport.ScreenBounds;
+            const float margin = 24.0f;
+            bool visible = screen.X >= bounds.X + margin
+                && screen.X <= bounds.Right - margin
+                && screen.Y >= bounds.Y + margin
+                && screen.Y <= bounds.Bottom - margin;
+            if (visible)
+            {
+                return;
+            }
+
+            Vector2 projected = state.Viewport.Projection.Project(coordinate);
+            MapViewport revealed = new MapViewport(
+                state.Viewport.Projection,
+                bounds,
+                projected,
+                state.Viewport.Zoom);
+            this.mapViewState = new Map2DViewState(revealed, state.Options);
+        }
+
+        /// <summary>
+        /// 在地图上绘制标题、数据边界与键盘操作提示。
+        /// </summary>
+        private void DrawMapOverlay(
+            Canvas canvas,
+            RectF bounds,
+            MapViewport viewport,
+            IFont activeFont,
+            bool mapFocused)
         {
             Color overlay = new Color(18, 24, 32, 215);
             float titleWidth = MathF.Max(0.0f, MathF.Min(520.0f, bounds.Width - 24.0f));
@@ -509,17 +811,45 @@ namespace ScienceFramework.Samples.ScienceAtlas
                     centerProjected.X.ToString("F2", CultureInfo.InvariantCulture) + " / " +
                     centerProjected.Y.ToString("F2", CultureInfo.InvariantCulture);
             }
+
             Vector2 size = activeFont.MeasureText(center);
             float labelY = bounds.Bottom - size.Y - 10.0f;
             RectF centerBox = new RectF(bounds.X + 12.0f, labelY - 4.0f, size.X + 16.0f, size.Y + 8.0f);
             canvas.FillRectangle(centerBox, overlay);
             canvas.DrawText(center, new Vector2(centerBox.X + 8.0f, labelY), activeFont, Color.FromRgb(166, 185, 199));
+
+            string controls = mapFocused
+                ? "方向键浏览 · Enter/Space 选中 · Tab 离开地图"
+                : "拖动平移 · 滚轮缩放 · Tab 聚焦地图";
+            Vector2 controlsSize = activeFont.MeasureText(controls);
+            float controlsX = bounds.Right - controlsSize.X - 20.0f;
+            float controlsY = bounds.Bottom - controlsSize.Y - 10.0f;
+            if (controlsX > centerBox.Right + 8.0f)
+            {
+                RectF controlsBox = new RectF(
+                    controlsX - 6.0f,
+                    controlsY - 4.0f,
+                    controlsSize.X + 12.0f,
+                    controlsSize.Y + 8.0f);
+                Color controlsBackground = mapFocused ? new Color(35, 67, 91, 225) : overlay;
+                canvas.FillRectangle(controlsBox, controlsBackground);
+                canvas.DrawText(
+                    controls,
+                    new Vector2(controlsX, controlsY),
+                    activeFont,
+                    mapFocused ? Color.FromRgb(199, 229, 255) : Color.FromRgb(166, 185, 199));
+            }
         }
 
         /// <summary>
-        /// 绘制可见节点名称、档案号和选择高亮。
+        /// 绘制可见节点名称、档案号、悬停状态和键盘导航高亮。
         /// </summary>
-        private void DrawNodeLabels(Canvas canvas, RectF bounds, MapViewport viewport, IFont activeFont)
+        private void DrawNodeLabels(
+            Canvas canvas,
+            RectF bounds,
+            MapViewport viewport,
+            IFont activeFont,
+            bool mapFocused)
         {
             canvas.PushClip(bounds);
             try
@@ -540,8 +870,39 @@ namespace ScienceFramework.Samples.ScienceAtlas
                     }
 
                     bool emphasized = this.selectedNodeIds.Contains(node.IdentityKey);
-                    Color ringColor = emphasized ? Color.FromRgb(255, 224, 138) : Color.FromRgb(235, 248, 255);
-                    canvas.DrawCircle(screen, emphasized ? 9.0f : 7.0f, emphasized ? 2.0f : 1.0f, ringColor);
+                    bool hovered = string.Equals(this.hoveredNodeIdentity, node.IdentityKey, StringComparison.Ordinal);
+                    bool keyboardCurrent = mapFocused
+                        && string.Equals(this.keyboardNodeIdentity, node.IdentityKey, StringComparison.Ordinal);
+                    Color ringColor = Color.FromRgb(235, 248, 255);
+                    if (keyboardCurrent)
+                    {
+                        ringColor = Color.FromRgb(117, 220, 255);
+                    }
+                    else if (emphasized)
+                    {
+                        ringColor = Color.FromRgb(255, 224, 138);
+                    }
+                    else if (hovered)
+                    {
+                        ringColor = Color.White;
+                    }
+
+                    if (hovered)
+                    {
+                        canvas.DrawCircle(screen, 9.0f, 1.5f, Color.White);
+                    }
+
+                    if (emphasized)
+                    {
+                        canvas.DrawCircle(screen, 10.0f, 2.0f, Color.FromRgb(255, 224, 138));
+                    }
+
+                    if (keyboardCurrent)
+                    {
+                        canvas.DrawCircle(screen, 13.0f, 2.0f, Color.FromRgb(117, 220, 255));
+                    }
+
+                    canvas.DrawCircle(screen, 7.0f, 1.0f, ringColor);
 
                     string label = node.Name + " · " + node.ArchiveNumber;
                     Vector2 labelSize = activeFont.MeasureText(label);
@@ -558,7 +919,20 @@ namespace ScienceFramework.Samples.ScienceAtlas
                     }
 
                     RectF labelBox = new RectF(labelX - 4.0f, labelY - 2.0f, labelSize.X + 8.0f, labelSize.Y + 4.0f);
-                    Color background = emphasized ? new Color(89, 69, 24, 225) : new Color(18, 24, 32, 200);
+                    Color background = new Color(18, 24, 32, 200);
+                    if (keyboardCurrent)
+                    {
+                        background = new Color(24, 59, 78, 235);
+                    }
+                    else if (emphasized)
+                    {
+                        background = new Color(89, 69, 24, 225);
+                    }
+                    else if (hovered)
+                    {
+                        background = new Color(40, 48, 58, 235);
+                    }
+
                     canvas.FillRectangle(labelBox, background);
                     canvas.DrawText(label, new Vector2(labelX, labelY), activeFont, ringColor);
                 }
@@ -583,7 +957,7 @@ namespace ScienceFramework.Samples.ScienceAtlas
         }
 
         /// <summary>
-        /// 绘制四个叙事线程和事件时间区间。
+        /// 绘制四个叙事线程、事件时间区间、键盘焦点和悬停状态。
         /// </summary>
         private void DrawTimeline(UiContext ui, Canvas canvas, RectF bounds, IFont activeFont)
         {
@@ -598,18 +972,22 @@ namespace ScienceFramework.Samples.ScienceAtlas
                 return;
             }
 
-            UiContext activeUi = ui;
-            canvas.FillRectangle(bounds, activeUi.Theme.Palette.PanelBackground);
-            canvas.DrawRectangle(bounds, activeUi.Theme.Metrics.BorderThickness, activeUi.Theme.Palette.Border);
+            canvas.FillRectangle(bounds, ui.Theme.Palette.PanelBackground);
+            canvas.DrawRectangle(bounds, ui.Theme.Metrics.BorderThickness, ui.Theme.Palette.Border);
 
             RectF header = new RectF(bounds.X, bounds.Y, bounds.Width, 32.0f);
             RectF headerContent = UiPadding.Symmetric(10.0f, 4.0f).Apply(header);
             RectF resetButton = new RectF(headerContent.Right - 96.0f, headerContent.Y + 1.0f, 96.0f, headerContent.Height - 2.0f);
             RectF titleBounds = new RectF(headerContent.X, headerContent.Y, MathF.Max(0.0f, resetButton.X - headerContent.X - 8.0f), headerContent.Height);
-            UiLabel.Draw(activeUi, canvas, titleBounds, "时间轴 · 点击事件选择，空白处拖动刷选", activeFont);
-            activeUi.PushId("atlas-reset-brush");
-            bool reset = UiButton.Draw(activeUi, canvas, resetButton, "清除刷选", activeFont);
-            activeUi.PopId();
+            UiLabel.Draw(
+                ui,
+                canvas,
+                titleBounds,
+                "时间轴 · 点击选择，空白拖动刷选；空格按当前事件过滤",
+                activeFont);
+            ui.PushId("atlas-reset-brush");
+            bool reset = UiButton.Draw(ui, canvas, resetButton, "清除刷选", activeFont);
+            ui.PopId();
             if (reset)
             {
                 this.SetBrush(null);
@@ -634,15 +1012,16 @@ namespace ScienceFramework.Samples.ScienceAtlas
             options.TickCount = 9;
             options.ShowGrid = true;
             options.ShowLabels = true;
-            options.BackgroundColor = activeUi.Theme.Palette.ControlBackground;
-            options.HeaderBackgroundColor = activeUi.Theme.Palette.ControlBackground;
-            options.PlotBackgroundColor = activeUi.Theme.Palette.PanelBackground;
-            options.AxisColor = activeUi.Theme.Palette.Border;
+            options.BackgroundColor = ui.Theme.Palette.ControlBackground;
+            options.HeaderBackgroundColor = ui.Theme.Palette.ControlBackground;
+            options.PlotBackgroundColor = ui.Theme.Palette.PanelBackground;
+            options.AxisColor = ui.Theme.Palette.Border;
             options.GridColor = new Color(70, 82, 98, 120);
-            options.TextColor = activeUi.Theme.Palette.Text;
-            options.IntervalBorderColor = activeUi.Theme.Palette.PanelBackground;
+            options.TextColor = ui.Theme.Palette.Text;
+            options.IntervalBorderColor = ui.Theme.Palette.PanelBackground;
             options.BrushFillColor = new Color(80, 145, 235, 65);
-            options.BrushBorderColor = activeUi.Theme.Palette.Focus;
+            options.BrushBorderColor = ui.Theme.Palette.Focus;
+
             TimelineViewState? previousViewState = this.timelineViewState;
             TimelineBrush? brush = null;
             if (previousViewState != null)
@@ -657,8 +1036,11 @@ namespace ScienceFramework.Samples.ScienceAtlas
                 options,
                 activeFont,
                 brush);
-            this.DrawTimelineGutter(ui, canvas, body, renderResult, options, model, activeFont);
-            this.DrawTimelineSelection(canvas, renderResult, options, model, activeFont);
+
+            ui.PushId("atlas-timeline-keyboard");
+            UiInteraction timelineInteraction = ui.Interact(renderResult.PlotArea, true);
+            ui.PopId();
+
             TimelineViewState nextViewState = new TimelineViewState();
             nextViewState.Brush = brush;
             if (previousViewState != null)
@@ -668,7 +1050,312 @@ namespace ScienceFramework.Samples.ScienceAtlas
             }
 
             this.timelineViewState = nextViewState;
+            this.HandleTimelineKeyboard(timelineInteraction, renderResult, options, model);
             this.HandleTimelineInput(renderResult, options);
+            this.DrawTimelineGutter(ui, canvas, body, renderResult, options, model, activeFont);
+            this.DrawTimelineSelection(canvas, renderResult, options, model, activeFont, timelineInteraction.IsFocused);
+            if (timelineInteraction.IsFocused)
+            {
+                canvas.DrawRectangle(renderResult.PlotArea, 2.0f, ui.Theme.Palette.Focus);
+            }
+
+            Vector2 mouse = this.Input.MousePosition;
+            string hoveredEventId = string.Empty;
+            bool inside = renderResult.PlotArea.Contains(mouse) && this.Input.HasMouseFocus;
+            if (inside && this.timelineViewState != null && this.timelineViewState.IsDragging == false)
+            {
+                hoveredEventId = this.HitTimelineEvent(renderResult, options, mouse);
+            }
+
+            if (hoveredEventId.Length > 0)
+            {
+                this.SetTimelineTooltip(hoveredEventId, renderResult, options, model);
+            }
+            else if (timelineInteraction.IsFocused && this.keyboardEventId.Length > 0)
+            {
+                this.SetTimelineTooltip(this.keyboardEventId, renderResult, options, model);
+            }
+        }
+
+
+        /// <summary>
+        /// 时间轴获得焦点后，用左右键浏览本泳道事件、上下键切换泳道。
+        /// Enter 选中当前事件，Space 切换单事件时间过滤，Delete 清除过滤。
+        /// </summary>
+        private void HandleTimelineKeyboard(
+            UiInteraction interaction,
+            TimelineRenderResult renderResult,
+            Timeline2DOptions options,
+            AtlasTimelineModel model)
+        {
+            if (interaction.IsFocused == false)
+            {
+                return;
+            }
+
+            this.EnsureKeyboardEvent(model);
+            if (this.keyboardEventId.Length == 0)
+            {
+                return;
+            }
+
+            if (this.Input.WasKeyPressed(KeyCode.Left))
+            {
+                this.MoveKeyboardEventInLane(model, -1);
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Right))
+            {
+                this.MoveKeyboardEventInLane(model, 1);
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Up))
+            {
+                this.MoveKeyboardEventAcrossLane(model, -1);
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Down))
+            {
+                this.MoveKeyboardEventAcrossLane(model, 1);
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.Home))
+            {
+                List<AtlasTimelineEntry> entries = this.GetAllTimelineEntries(model);
+                if (entries.Count > 0)
+                {
+                    this.keyboardEventId = entries[0].EventId;
+                }
+            }
+            else if (this.Input.WasKeyPressed(KeyCode.End))
+            {
+                List<AtlasTimelineEntry> entries = this.GetAllTimelineEntries(model);
+                if (entries.Count > 0)
+                {
+                    this.keyboardEventId = entries[entries.Count - 1].EventId;
+                }
+            }
+
+            AtlasTimelineEntry? currentEntry = model.FindEntry(this.keyboardEventId);
+            if (currentEntry == null)
+            {
+                return;
+            }
+
+            if (this.Input.WasKeyPressed(KeyCode.Enter))
+            {
+                AtlasEvent? atlasEvent = this.FindEvent(this.keyboardEventId);
+                if (atlasEvent != null)
+                {
+                    this.SelectEvent(atlasEvent);
+                }
+            }
+
+            if (this.Input.WasKeyPressed(KeyCode.Space))
+            {
+                this.ToggleKeyboardEventFilter(currentEntry);
+            }
+
+            if (this.Input.WasKeyPressed(KeyCode.Delete))
+            {
+                this.SetBrush(null);
+            }
+
+            this.SetTimelineTooltip(this.keyboardEventId, renderResult, options, model);
+        }
+
+        /// <summary>确保时间轴键盘游标指向一个现存事件。</summary>
+        private void EnsureKeyboardEvent(AtlasTimelineModel model)
+        {
+            if (this.keyboardEventId.Length > 0 && model.FindEntry(this.keyboardEventId) != null)
+            {
+                return;
+            }
+
+            if (this.selectionKind == AtlasSelectionKind.Event
+                && this.selectedEventId.Length > 0
+                && model.FindEntry(this.selectedEventId) != null)
+            {
+                this.keyboardEventId = this.selectedEventId;
+                return;
+            }
+
+            List<AtlasTimelineEntry> entries = this.GetAllTimelineEntries(model);
+            if (entries.Count > 0)
+            {
+                this.keyboardEventId = entries[0].EventId;
+            }
+        }
+
+        /// <summary>在同一泳道内移动到前一个或后一个事件。</summary>
+        private void MoveKeyboardEventInLane(AtlasTimelineModel model, int direction)
+        {
+            AtlasTimelineEntry? current = model.FindEntry(this.keyboardEventId);
+            if (current == null)
+            {
+                return;
+            }
+
+            List<AtlasTimelineEntry> laneEntries = this.GetLaneEntries(model, current.Lane);
+            if (laneEntries.Count == 0)
+            {
+                return;
+            }
+
+            int currentIndex = FindTimelineEntryIndex(laneEntries, this.keyboardEventId);
+            if (currentIndex < 0)
+            {
+                currentIndex = 0;
+            }
+
+            int nextIndex = currentIndex + direction;
+            if (nextIndex < 0)
+            {
+                nextIndex = laneEntries.Count - 1;
+            }
+            else if (nextIndex >= laneEntries.Count)
+            {
+                nextIndex = 0;
+            }
+
+            this.keyboardEventId = laneEntries[nextIndex].EventId;
+        }
+
+        /// <summary>切换到相邻泳道，并选择时间上最接近的事件。</summary>
+        private void MoveKeyboardEventAcrossLane(AtlasTimelineModel model, int direction)
+        {
+            AtlasTimelineEntry? current = model.FindEntry(this.keyboardEventId);
+            if (current == null || model.Lanes.Count == 0)
+            {
+                return;
+            }
+
+            int lane = current.Lane + direction;
+            if (lane < 0)
+            {
+                lane = model.Lanes.Count - 1;
+            }
+            else if (lane >= model.Lanes.Count)
+            {
+                lane = 0;
+            }
+
+            AtlasTimelineEntry? nearest = this.FindNearestLaneEntry(model, lane, current.Interval.Start);
+            if (nearest != null)
+            {
+                this.keyboardEventId = nearest.EventId;
+            }
+        }
+
+        /// <summary>返回某一泳道内按时间排序的事件。</summary>
+        private List<AtlasTimelineEntry> GetLaneEntries(AtlasTimelineModel model, int lane)
+        {
+            List<AtlasTimelineEntry> result = new List<AtlasTimelineEntry>(model.Entries.Count);
+            for (int index = 0; index < model.Entries.Count; index++)
+            {
+                if (model.Entries[index].Lane == lane)
+                {
+                    result.Add(model.Entries[index]);
+                }
+            }
+
+            result.Sort(CompareTimelineEntries);
+            return result;
+        }
+
+        /// <summary>返回全部按时间排序的事件。</summary>
+        private List<AtlasTimelineEntry> GetAllTimelineEntries(AtlasTimelineModel model)
+        {
+            List<AtlasTimelineEntry> result = new List<AtlasTimelineEntry>(model.Entries.Count);
+            for (int index = 0; index < model.Entries.Count; index++)
+            {
+                result.Add(model.Entries[index]);
+            }
+
+            result.Sort(CompareTimelineEntries);
+            return result;
+        }
+
+        /// <summary>在指定泳道内寻找最接近目标时间的事件。</summary>
+        private AtlasTimelineEntry? FindNearestLaneEntry(
+            AtlasTimelineModel model,
+            int lane,
+            double targetTime)
+        {
+            List<AtlasTimelineEntry> entries = this.GetLaneEntries(model, lane);
+            AtlasTimelineEntry? result = null;
+            double bestDistance = double.MaxValue;
+            for (int index = 0; index < entries.Count; index++)
+            {
+                double distance = Math.Abs(entries[index].Interval.Start - targetTime);
+                if (result == null || distance < bestDistance)
+                {
+                    result = entries[index];
+                    bestDistance = distance;
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>比较两个时间轴事件的时间顺序。</summary>
+        private static int CompareTimelineEntries(AtlasTimelineEntry first, AtlasTimelineEntry second)
+        {
+            int timeComparison = first.Interval.Start.CompareTo(second.Interval.Start);
+            if (timeComparison != 0)
+            {
+                return timeComparison;
+            }
+
+            return string.CompareOrdinal(first.EventId, second.EventId);
+        }
+
+        /// <summary>查找事件在有序列表中的下标。</summary>
+        private static int FindTimelineEntryIndex(IReadOnlyList<AtlasTimelineEntry> entries, string eventId)
+        {
+            for (int index = 0; index < entries.Count; index++)
+            {
+                if (string.Equals(entries[index].EventId, eventId, StringComparison.Ordinal))
+                {
+                    return index;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>Space 对当前事件执行可逆的单事件时间过滤。</summary>
+        private void ToggleKeyboardEventFilter(AtlasTimelineEntry entry)
+        {
+            bool alreadyFiltered = this.brushEventIds.Count == 1
+                && this.brushEventIds.Contains(entry.EventId);
+            if (alreadyFiltered)
+            {
+                this.SetBrush(null);
+                return;
+            }
+
+            TimelineBrush brush = new TimelineBrush(entry.Interval.Start, entry.Interval.End);
+            this.SetBrush(brush);
+        }
+
+        /// <summary>为事件点登记时间与标题提示。</summary>
+        private void SetTimelineTooltip(
+            string eventId,
+            TimelineRenderResult renderResult,
+            Timeline2DOptions options,
+            AtlasTimelineModel model)
+        {
+            AtlasTimelineEntry? entry = model.FindEntry(eventId);
+            AtlasEvent? atlasEvent = this.FindEvent(eventId);
+            if (entry == null || atlasEvent == null)
+            {
+                return;
+            }
+
+            float x = renderResult.Scale.TimeToX(entry.Interval.Start);
+            float y = renderResult.PlotArea.Y
+                + entry.Lane * options.LaneHeight
+                + options.LaneHeight * 0.5f;
+            RectF anchor = new RectF(x - 7.0f, y - 7.0f, 14.0f, 14.0f);
+            string text = atlasEvent.Title + " · " + atlasEvent.FormatTime();
+            this.SetPendingTooltip("event:" + eventId, text, anchor);
         }
 
         /// <summary>
@@ -713,51 +1400,71 @@ namespace ScienceFramework.Samples.ScienceAtlas
         }
 
         /// <summary>
-        /// 在当前选中事件的时间位置绘制高亮。
+        /// 绘制选中事件与时间轴键盘游标。
         /// </summary>
         private void DrawTimelineSelection(
             Canvas canvas,
             TimelineRenderResult renderResult,
             Timeline2DOptions options,
             AtlasTimelineModel model,
-            IFont activeFont)
+            IFont activeFont,
+            bool timelineFocused)
         {
-            if (this.selectionKind != AtlasSelectionKind.Event || this.selectedEventId.Length == 0)
+            AtlasTimelineEntry? selectedEntry = null;
+            if (this.selectionKind == AtlasSelectionKind.Event && this.selectedEventId.Length > 0)
             {
-                return;
+                selectedEntry = model.FindEntry(this.selectedEventId);
             }
 
-            AtlasTimelineEntry? entry = model.FindEntry(this.selectedEventId);
-            if (entry == null)
+            if (selectedEntry != null)
             {
-                return;
-            }
-
-            float x = renderResult.Scale.TimeToX(entry.Interval.Start);
-            float y = renderResult.PlotArea.Y + entry.Lane * options.LaneHeight + options.LaneHeight * 0.5f;
-            Color highlight = Color.FromRgb(255, 224, 138);
-            canvas.DrawLine(
-                new Vector2(x, renderResult.PlotArea.Y),
-                new Vector2(x, renderResult.PlotArea.Bottom),
-                1.5f,
-                highlight);
-            canvas.DrawCircle(new Vector2(x, y), 7.0f, 2.0f, highlight);
-            AtlasEvent? atlasEvent = this.FindEvent(entry.EventId);
-            if (atlasEvent != null)
-            {
-                string label = atlasEvent.Title;
-                Vector2 size = activeFont.MeasureText(label);
-                float labelX = x + 8.0f;
-                if (labelX + size.X + 8.0f > renderResult.PlotArea.Right)
+                float selectedX = renderResult.Scale.TimeToX(selectedEntry.Interval.Start);
+                float selectedY = renderResult.PlotArea.Y
+                    + selectedEntry.Lane * options.LaneHeight
+                    + options.LaneHeight * 0.5f;
+                Color highlight = Color.FromRgb(255, 224, 138);
+                canvas.DrawLine(
+                    new Vector2(selectedX, renderResult.PlotArea.Y),
+                    new Vector2(selectedX, renderResult.PlotArea.Bottom),
+                    1.5f,
+                    highlight);
+                canvas.DrawCircle(new Vector2(selectedX, selectedY), 7.0f, 2.0f, highlight);
+                AtlasEvent? selectedEvent = this.FindEvent(selectedEntry.EventId);
+                if (selectedEvent != null)
                 {
-                    labelX = x - size.X - 8.0f;
-                }
+                    string label = selectedEvent.Title;
+                    Vector2 size = activeFont.MeasureText(label);
+                    float labelX = selectedX + 8.0f;
+                    if (labelX + size.X + 8.0f > renderResult.PlotArea.Right)
+                    {
+                        labelX = selectedX - size.X - 8.0f;
+                    }
 
-                float labelY = y - size.Y - 7.0f;
-                RectF box = new RectF(labelX - 4.0f, labelY - 2.0f, size.X + 8.0f, size.Y + 4.0f);
-                canvas.FillRectangle(box, new Color(82, 65, 23, 225));
-                canvas.DrawText(label, new Vector2(labelX, labelY), activeFont, highlight);
+                    float labelY = selectedY - size.Y - 7.0f;
+                    RectF box = new RectF(labelX - 4.0f, labelY - 2.0f, size.X + 8.0f, size.Y + 4.0f);
+                    canvas.FillRectangle(box, new Color(82, 65, 23, 225));
+                    canvas.DrawText(label, new Vector2(labelX, labelY), activeFont, highlight);
+                }
             }
+
+            if (timelineFocused == false || this.keyboardEventId.Length == 0)
+            {
+                return;
+            }
+
+            AtlasTimelineEntry? keyboardEntry = model.FindEntry(this.keyboardEventId);
+            if (keyboardEntry == null)
+            {
+                return;
+            }
+
+            float keyboardX = renderResult.Scale.TimeToX(keyboardEntry.Interval.Start);
+            float keyboardY = renderResult.PlotArea.Y
+                + keyboardEntry.Lane * options.LaneHeight
+                + options.LaneHeight * 0.5f;
+            Color keyboardColor = Color.FromRgb(117, 220, 255);
+            canvas.DrawCircle(new Vector2(keyboardX, keyboardY), 11.0f, 2.0f, keyboardColor);
+            canvas.DrawCircle(new Vector2(keyboardX, keyboardY), 5.0f, 1.5f, keyboardColor);
         }
 
         /// <summary>
@@ -1307,6 +2014,7 @@ namespace ScienceFramework.Samples.ScienceAtlas
 
             this.selectionKind = AtlasSelectionKind.Event;
             this.selectedEventId = atlasEvent.Id;
+            this.keyboardEventId = atlasEvent.Id;
             this.selectedNodeIdentity = string.Empty;
             this.selectedNodeIds.Clear();
             for (int index = 0; index < atlasEvent.Participants.Count; index++)
@@ -1331,6 +2039,7 @@ namespace ScienceFramework.Samples.ScienceAtlas
 
             this.selectionKind = AtlasSelectionKind.Person;
             this.selectedNodeIdentity = node.IdentityKey;
+            this.keyboardNodeIdentity = node.IdentityKey;
             this.selectedEventId = string.Empty;
             this.selectedNodeIds.Clear();
             this.selectedNodeIds.Add(node.IdentityKey);
